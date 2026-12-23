@@ -448,7 +448,7 @@
             </div>
             <div>
               <label for="fPhone" class="block text-xs font-bold text-slate-700 mb-1">H : เบอร์โทรศัพท์ <span class="text-rose-500">*</span></label>
-              <input id="fPhone" type="tel" required placeholder="08xxxxxxxx"
+              <input id="fPhone" type="tel" required maxlength="12" inputmode="numeric" pattern="\d{3}-\d{3}-\d{4}" placeholder="000-000-0000"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
             </div>
             <div>
@@ -739,6 +739,12 @@
         return el;
       };
       const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      const formatThaiPhone = (val) => {
+        const d = String(val || '').replace(/\D/g, '').slice(0, 10);
+        if (d.length > 6) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+        if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+        return d;
+      };
 
       function showToast(msg, type = 'info') {
         const c = document.getElementById('toastContainer');
@@ -763,6 +769,7 @@
         const d1 = document.getElementById('stepDot1');
         const d2 = document.getElementById('stepDot2');
         const d3 = document.getElementById('stepDot3');
+        if (!d1 || !d2 || !d3) return;
         const on = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-craNavy text-white';
         const done = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 text-white';
         const off = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-500';
@@ -772,7 +779,7 @@
       }
 
       // ============================================================
-      // 3. Demo Database (localStorage)
+      // 3. ระบบเก็บข้อมูลจำลองใน localStorage (Demo Mode)
       // ============================================================
       function loadDemoDb() {
         try {
@@ -915,7 +922,7 @@
         if (user.defaultFirstName && !document.getElementById('fFirstName').value) document.getElementById('fFirstName').value = user.defaultFirstName;
         if (user.defaultLastName && !document.getElementById('fLastName').value) document.getElementById('fLastName').value = user.defaultLastName;
         if (user.defaultPosition && !document.getElementById('fPosition').value) document.getElementById('fPosition').value = user.defaultPosition;
-        if (user.defaultPhone && !document.getElementById('fPhone').value) document.getElementById('fPhone').value = user.defaultPhone;
+        if (user.defaultPhone && !document.getElementById('fPhone').value) document.getElementById('fPhone').value = formatThaiPhone(user.defaultPhone);
         if (user.defaultLine && !document.getElementById('fLine').value) document.getElementById('fLine').value = user.defaultLine;
         updateFullNamePreview();
 
@@ -1160,9 +1167,8 @@
         document.getElementById(id).addEventListener('change', updateFullNamePreview);
       });
 
-      document.getElementById('fStaffCount').addEventListener('input', (e) => {
-        const v = Number(e.target.value || 0);
-        document.getElementById('lunchAlertBox').classList.toggle('hidden', v <= 3);
+      document.getElementById('fPhone').addEventListener('input', (e) => {
+        e.target.value = formatThaiPhone(e.target.value);
       });
 
       document.querySelectorAll('input[name="inviteChannel"]').forEach((r) => {
@@ -1285,6 +1291,13 @@
           showToast('กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน', 'warning');
           return;
         }
+        const formattedPhone = formatThaiPhone(phone);
+        if (formattedPhone.replace(/\D/g, '').length !== 10) {
+          showToast('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก (000-000-0000)', 'warning');
+          document.getElementById('fPhone').focus();
+          return;
+        }
+        document.getElementById('fPhone').value = formattedPhone;
         if (inviteChannel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inviteEmail)) {
           showToast('กรุณากรอกอีเมลสำหรับรับหนังสือเชิญให้ถูกต้อง', 'warning');
           return;
@@ -1314,7 +1327,7 @@
           firstName,
           lastName,
           position,
-          phone,
+          phone: formattedPhone,
           lineId,
           staffCount,
           extraChairNote,
