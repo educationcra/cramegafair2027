@@ -311,7 +311,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์</label>
-            <input id="ePhone" type="tel" required class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            <input id="ePhone" type="tel" required maxlength="12" inputmode="numeric" pattern="\d{3}-\d{3}-\d{4}" placeholder="000-000-0000" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Line ID</label>
@@ -465,6 +465,12 @@
         return el;
       };
       const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      const formatThaiPhone = (val) => {
+        const d = String(val || '').replace(/\D/g, '').slice(0, 10);
+        if (d.length > 6) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+        if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+        return d;
+      };
 
       function showToast(msg, type = 'info') {
         const c = document.getElementById('toastContainer');
@@ -485,41 +491,39 @@
         }, 3200);
       }
 
+      // ============================================================
+      // 2. Demo DB & การเข้าสู่ระบบ Google Sign-In
+      // ============================================================
       function loadDemoDb() {
         try {
           const raw = localStorage.getItem(CONFIG.DEMO_STORAGE_KEY);
           if (raw) return JSON.parse(raw);
         } catch (_) {}
-        return { user: null, booths: {}, bookings: [] };
-      }
-      function saveDemoDb(db) {
-        try { localStorage.setItem(CONFIG.DEMO_STORAGE_KEY, JSON.stringify(db)); } catch (_) {}
+        const booths = {};
+        BOOTHS.forEach((b) => {
+          booths[b.id] = {
+            id: b.id,
+            zone: b.zone,
+            status: (b.zone === 'CRA' || b.zone === 'B' || b.zone === 'W') ? 'LOCKED' : 'AVAILABLE',
+            displayName: '',
+            shortText: '',
+            logoUrl: '',
+            holdExpiresAt: '',
+          };
+        });
+        return { user: null, booths, bookings: [] };
       }
 
-      // ============================================================
-      // 2. Auth & ดึง Settings สาธารณะ
-      // ============================================================
-      async function syncPublicSettingsForDemo() {
-        if (!HAS_GAS_API) return;
+      function saveDemoDb(db) {
         try {
-          const res = await fetch(`${CONFIG.GAS_API_URL}?action=getPublicData&t=${Date.now()}`);
-          const data = await res.json();
-          if (data.ok && data.publicSettings) {
-            state.publicSettings = Object.assign(state.publicSettings, data.publicSettings);
-            renderLineOpenChat();
-          }
+          localStorage.setItem(CONFIG.DEMO_STORAGE_KEY, JSON.stringify(db));
         } catch (_) {}
       }
 
       function initAuth() {
         if (IS_DEMO_MODE) {
-          const banner = document.getElementById('demoBanner');
-          banner.classList.remove('hidden');
-          if (HAS_GAS_API && !HAS_GOOGLE_CLIENT) {
-            banner.innerHTML = 'เชื่อมต่อ Web App URL จริงแล้ว — กรุณาใส่ <code class="bg-black/20 px-1.5 py-0.5 rounded">CONFIG.GOOGLE_CLIENT_ID</code> (และแท็บ Settings) เพื่อดึงรายการจองจริงของบัญชี Google';
-          }
+          document.getElementById('demoBanner').classList.remove('hidden');
           document.getElementById('btnDemoLogin').classList.remove('hidden');
-          syncPublicSettingsForDemo();
           const db = loadDemoDb();
           if (db.user) {
             state.user = db.user;
@@ -534,10 +538,7 @@
             clearInterval(waitGsi);
             window.google.accounts.id.initialize({
               client_id: CONFIG.GOOGLE_CLIENT_ID,
-              callback: (res) => {
-                state.idToken = res.credential;
-                loadMyBookings();
-              },
+              callback: handleGoogleCredential,
             });
             window.google.accounts.id.renderButton(document.getElementById('googleBtnSlot'), {
               theme: 'filled_blue',
@@ -551,11 +552,17 @@
         setTimeout(() => clearInterval(waitGsi), 10000);
       }
 
+      function handleGoogleCredential(response) {
+        state.idToken = response.credential;
+        loadMyBookings();
+      }
+
       document.getElementById('btnDemoLogin').addEventListener('click', () => {
         const db = loadDemoDb();
-        db.user = {
+        db.user = db.user || {
           email: 'demo.exhibitor@example.com',
           name: 'ผู้ประกอบการทดสอบ (Demo)',
+          picture: 'https://placehold.co/64x64/0f2d6b/ffffff?text=D',
         };
         saveDemoDb(db);
         state.user = db.user;
@@ -832,13 +839,17 @@
       // ============================================================
       // 4. แก้ไขข้อมูลเพิ่มเติม & ยกเลิกการจอง
       // ============================================================
+      document.getElementById('ePhone').addEventListener('input', (e) => {
+        e.target.value = formatThaiPhone(e.target.value);
+      });
+
       document.getElementById('btnOpenEdit').addEventListener('click', () => {
         const b = state.activeBooking;
         if (!b) return;
         document.getElementById('eCompany').value = b.companyName || '';
         document.getElementById('eContactName').value = b.contactFullName || '';
         document.getElementById('ePosition').value = b.position || '';
-        document.getElementById('ePhone').value = b.phone || '';
+        document.getElementById('ePhone').value = formatThaiPhone(b.phone || '');
         document.getElementById('eLine').value = b.lineId || '';
         document.getElementById('eStaff').value = b.staffCount || 1;
         document.getElementById('eExtraChair').value = b.extraChairNote || '';
@@ -859,10 +870,21 @@
       document.getElementById('btnCloseEdit').addEventListener('click', closeEdit);
       document.getElementById('btnCancelEdit').addEventListener('click', closeEdit);
 
+      document.getElementById('ePhone').addEventListener('input', (e) => {
+        e.target.value = formatThaiPhone(e.target.value);
+      });
+
       document.getElementById('editForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const b = state.activeBooking;
         if (!b) return;
+        const formattedPhone = formatThaiPhone(document.getElementById('ePhone').value);
+        if (formattedPhone.replace(/\D/g, '').length !== 10) {
+          showToast('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก (000-000-0000)', 'warning');
+          document.getElementById('ePhone').focus();
+          return;
+        }
+        document.getElementById('ePhone').value = formattedPhone;
         const btn = document.getElementById('btnSaveEdit');
         btn.disabled = true;
         btn.textContent = 'กำลังบันทึก...';
@@ -886,7 +908,7 @@
             companyName: document.getElementById('eCompany').value.trim(),
             contactFullName: document.getElementById('eContactName').value.trim(),
             position: document.getElementById('ePosition').value.trim(),
-            phone: document.getElementById('ePhone').value.trim(),
+            phone: formattedPhone,
             lineId: document.getElementById('eLine').value.trim(),
             staffCount: Number(document.getElementById('eStaff').value || 1),
             extraChairNote: document.getElementById('eExtraChair').value.trim(),
