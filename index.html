@@ -6,7 +6,6 @@
   <title>CRA MEGA FAIR 2027 — Unlock Your Career. Expand Your Mind.</title>
   <meta name="description" content="มหกรรมที่รวม 3 งานสำคัญของราชวิทยาลัยจุฬาภรณ์ไว้ในที่เดียว: CRA Job Fair, CRA Book Fair และ CRA FAIR วันที่ 3 กุมภาพันธ์ 2570 ณ Convention Hall อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์" />
 
-  <!-- โหลด Tailwind CSS และฟอนต์ Noto Sans Thai + Inter -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,13 +15,10 @@
   />
 
   <script>
-    // กำหนด Design Tokens สีหลักประจำงาน (โทนน้ำเงินทรงพลัง - ส้มสร้างสรรค์)
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'] },
           colors: {
             craNavy: '#0f2d6b',
             craBlue: '#1b3d7a',
@@ -41,15 +37,9 @@
   </script>
 
   <style>
-    body {
-      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
-    }
+    body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
+    svg text { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
 
-    svg text {
-      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
-    }
-
-    /* ลวดลายพื้นหลัง Hero Section แบบเรขาคณิตสะอาดตา */
     .hero-pattern {
       background-image:
         radial-gradient(circle at 12% 20%, rgba(242, 92, 36, 0.24) 0%, transparent 42%),
@@ -57,70 +47,43 @@
         radial-gradient(circle at 75% 85%, rgba(242, 92, 36, 0.16) 0%, transparent 40%),
         linear-gradient(135deg, #0b2254 0%, #0f2d6b 46%, #1b3d7a 100%);
     }
-
     .grid-overlay {
       background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
       background-size: 36px 36px;
     }
-
-    /* แอนิเมชันลอยเบาๆ ของกราฟิกโลโก้ใน Hero */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
     }
-    .float-slow {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
+    .float-slow { animation: floatSlow 5s ease-in-out infinite; }
 
-    /* สไตล์บูธในแผนผัง Preview พร้อมเอฟเฟกต์ขยายนุ่มนวลเมื่อชี้หรือกดเลือก */
     .booth-group {
       transform-box: view-box;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, filter 0.2s ease;
       cursor: pointer;
     }
-    /* กันไม่ให้ตัวหนังสือหรือโลโก้ภายในขัดจังหวะการตรวจจับ hover บนรูปทรงบูธ */
-    .booth-group text,
-    .booth-group image,
-    .booth-group .no-pointer {
-      pointer-events: none;
-    }
-    .booth-group.booth-dimmed {
-      opacity: 0.22;
-      filter: grayscale(40%);
-    }
+    .booth-group text, .booth-group image, .booth-group .no-pointer { pointer-events: none; }
+    .booth-group.booth-dimmed { opacity: 0.22; filter: grayscale(40%); }
     .booth-group.booth-hovered {
       transform: scale(var(--booth-hover-scale, 1.09));
       opacity: 1 !important;
       filter: drop-shadow(0 6px 12px rgba(15, 45, 107, 0.34));
     }
-    .booth-group.booth-hovered .booth-shape {
-      filter: brightness(1.06);
-      stroke: #0f172a;
-      stroke-width: 2.2px;
-    }
-    .booth-group.booth-dimmed.booth-hovered {
-      opacity: 0.85 !important;
-      filter: drop-shadow(0 6px 12px rgba(15, 45, 107, 0.25));
-    }
-    .booth-group:active {
-      transform: scale(var(--booth-selected-scale, 1.12));
-    }
+    .booth-group.booth-hovered .booth-shape { filter: brightness(1.06); stroke: #0f172a; stroke-width: 2.2px; }
+    .booth-group.booth-dimmed.booth-hovered { opacity: 0.85 !important; filter: drop-shadow(0 6px 12px rgba(15, 45, 107, 0.25)); }
+    .booth-group:active { transform: scale(var(--booth-selected-scale, 1.12)); }
     .booth-group.booth-selected {
       transform: scale(var(--booth-selected-scale, 1.12));
       opacity: 1 !important;
       filter: drop-shadow(0 8px 16px rgba(242, 92, 36, 0.52));
     }
-    .booth-group.booth-selected .booth-shape {
-      stroke: #0f172a !important;
-      stroke-width: 2.8px !important;
-    }
+    .booth-group.booth-selected .booth-shape { stroke: #0f172a !important; stroke-width: 2.8px !important; }
 
     .map-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
     .map-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
     .map-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 
-    /* Accordion */
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     details[open] .faq-chevron { transform: rotate(180deg); }
@@ -131,7 +94,6 @@
   <!-- ===================== แถบนำทางหลัก (Sticky Navbar) ===================== -->
   <header class="sticky top-0 z-40 bg-craNavy/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- โลโก้หนังสือเปิดคู่แว่นขยาย -->
       <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
         <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center group-hover:bg-white/20 transition-colors">
           <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -147,7 +109,6 @@
         </div>
       </a>
 
-      <!-- เมนู Desktop -->
       <nav class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold text-blue-100">
         <a href="#highlights" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">3 โซนไฮไลต์</a>
         <a href="#agenda" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">กำหนดการ</a>
@@ -157,7 +118,6 @@
         <a href="#faq" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">คำถามที่พบบ่อย</a>
       </nav>
 
-      <!-- ปุ่ม Action ขวา -->
       <div class="flex items-center gap-2 shrink-0">
         <a href="usercomjob.html" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition-colors">
           สถานะการจอง
@@ -166,7 +126,6 @@
           <span>จองบูธออกงาน</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <!-- Hamburger Mobile -->
         <button id="btnMobileMenu" type="button" aria-label="เปิดเมนู" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">
           <svg id="iconMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           <svg id="iconMenuClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -174,7 +133,6 @@
       </div>
     </div>
 
-    <!-- เมนูเลื่อนลงบนมือถือ -->
     <div id="mobileMenuPanel" class="hidden lg:hidden bg-[#0b2254] border-t border-white/10 px-4 py-3 space-y-1.5 text-sm font-semibold">
       <a href="#highlights" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">3 โซนไฮไลต์</a>
       <a href="#agenda" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">กำหนดการ</a>
@@ -196,7 +154,6 @@
       <div class="absolute inset-0 grid-overlay opacity-60 pointer-events-none"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- ข้อความหลักด้านซ้าย -->
         <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
           <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-3.5 py-1.5 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-craOrange animate-pulse"></span>
@@ -206,20 +163,15 @@
           <div>
             <h1 class="text-3xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight leading-[1.12]">
               CRA MEGA FAIR
-              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-craOrangeLight to-amber-300 mt-1">
-                2027
-              </span>
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-craOrangeLight to-amber-300 mt-1">2027</span>
             </h1>
-            <p class="text-base sm:text-xl font-bold text-blue-100 mt-3 tracking-wide">
-              “Unlock Your Career. Expand Your Mind.”
-            </p>
+            <p class="text-base sm:text-xl font-bold text-blue-100 mt-3 tracking-wide">“Unlock Your Career. Expand Your Mind.”</p>
           </div>
 
           <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
             มหกรรมที่ยกระดับความยิ่งใหญ่ด้วยการรวม <strong class="text-white">3 งานสำคัญของราชวิทยาลัยจุฬาภรณ์</strong> มาไว้ในที่เดียวแบบจัดเต็ม! พื้นที่ที่เปิดประตูสู่เส้นทางอนาคต เติมเต็มแรงบันดาลใจผ่านตัวอักษร และปลดปล่อยสีสันแห่งชีวิตวัยเรียน
           </p>
 
-          <!-- สถานที่ -->
           <div class="flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-blue-100/95">
             <svg class="w-4 h-4 text-craOrangeLight shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
@@ -228,7 +180,6 @@
             <span id="heroVenueText">ห้องประชุม Convention Hall อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</span>
           </div>
 
-          <!-- ปุ่ม CTA หลัก -->
           <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
             <a href="resjob.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-craOrange hover:bg-orange-600 text-white font-extrabold text-sm shadow-xl shadow-orange-950/35 transition-all hover:-translate-y-0.5">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -243,10 +194,8 @@
           </div>
         </div>
 
-        <!-- การ์ดภาพสัญลักษณ์ + นับถอยหลังด้านขวา -->
         <div class="lg:col-span-5 flex flex-col gap-4">
           <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
-            <!-- SVG แนวคิดโลโก้: หนังสือเปิดออกคู่กับแว่นขยาย -->
             <div class="relative mx-auto w-full max-w-[280px] aspect-[4/3] flex items-center justify-center float-slow">
               <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="สัญลักษณ์หนังสือเปิดออกคู่กับแว่นขยาย">
                 <circle cx="160" cy="110" r="88" fill="url(#heroGlow)" />
@@ -277,13 +226,11 @@
                   </radialGradient>
                 </defs>
               </svg>
-
               <span class="absolute top-1 left-0 px-2.5 py-1 rounded-full bg-craNavy border border-white/25 text-[10px] font-bold shadow-lg">💼 Job Fair</span>
               <span class="absolute top-2 right-0 px-2.5 py-1 rounded-full bg-sky-600 border border-white/25 text-[10px] font-bold shadow-lg">📚 Book Fair</span>
               <span class="absolute bottom-0 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-craOrange border border-white/25 text-[10px] font-extrabold shadow-lg whitespace-nowrap">🎉 CRA FAIR สโมสรนักศึกษา</span>
             </div>
 
-            <!-- Countdown นับถอยหลังสู่วันจัดงาน -->
             <div class="pt-2 border-t border-white/15">
               <p class="text-[11px] font-bold text-orange-200 text-center uppercase tracking-widest mb-2.5" id="countdownHeading">
                 นับถอยหลังสู่วันจัดงาน (3 กุมภาพันธ์ 2570)
@@ -314,7 +261,7 @@
       <div class="h-6 bg-slate-50 rounded-t-[2rem] -mb-px relative z-10"></div>
     </section>
 
-    <!-- ===================== แถบสถิติสด (Live KPIs จาก Google Sheets) ===================== -->
+    <!-- ===================== แถบสถิติสด ===================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
       <div class="bg-white rounded-3xl border border-slate-200/80 shadow-lg p-4 sm:p-5 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
         <div class="p-2">
@@ -336,12 +283,10 @@
       </div>
     </section>
 
-    <!-- ===================== ส่วนแนวคิดงาน & 3 โซนไฮไลต์ ===================== -->
+    <!-- ===================== ส่วน 3 โซนไฮไลต์ ===================== -->
     <section id="highlights" class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 space-y-10">
       <div class="max-w-3xl mx-auto text-center space-y-3">
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-craNavy border border-blue-200">
-          Concept: Unlock Your Career. Expand Your Mind.
-        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-craNavy border border-blue-200">Concept: Unlock Your Career. Expand Your Mind.</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-craNavy">ไฮไลต์ทั้ง 3 โซนภายในงาน</h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           สัญลักษณ์<strong>หนังสือที่เปิดออกคู่กับแว่นขยาย</strong> สะท้อนถึงการค้นหาตัวตนและการเปิดโลกแห่งการเรียนรู้ ผสานโทนสีน้ำเงินและส้มที่ทรงพลังและสร้างสรรค์ เต็มอิ่มกับ 3 กิจกรรมหลักตลอดทั้งวัน
@@ -412,7 +357,7 @@
       </div>
     </section>
 
-    <!-- ===================== กำหนดการกิจกรรม (ดึงสดจากแท็บ Agenda) ===================== -->
+    <!-- ===================== กำหนดการกิจกรรม ===================== -->
     <section id="agenda" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -420,7 +365,6 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-craNavy mt-1">กำหนดการกิจกรรมภายในงาน</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">อัปเดตข้อมูลตรงจากระบบกลาง (อาจมีการปรับเปลี่ยนตามความเหมาะสม)</p>
         </div>
-
         <div id="agendaFilterBar" class="flex flex-wrap gap-1.5 text-xs font-bold">
           <button type="button" data-tag="ALL" class="agenda-tab px-3.5 py-2 rounded-xl bg-craNavy text-white shadow-sm transition-colors">ทั้งหมด</button>
           <button type="button" data-tag="STAGE" class="agenda-tab px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">เวทีกลาง</button>
@@ -428,11 +372,10 @@
           <button type="button" data-tag="FAIR" class="agenda-tab px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Workshop / CRA Fair</button>
         </div>
       </div>
-
       <div id="agendaList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ===================== แบนเนอร์เชิญชวนผู้ประกอบการออกบูธ ===================== -->
+    <!-- ===================== แบนเนอร์เชิญชวนผู้ประกอบการ ===================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20">
       <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-craNavy via-craBlue to-[#c94715] text-white p-6 sm:p-10 shadow-xl">
         <div class="absolute inset-0 grid-overlay opacity-40 pointer-events-none"></div>
@@ -488,11 +431,9 @@
         </button>
       </div>
 
-      <!-- ปุ่มกรองโซนสี -->
       <div id="zoneFilterRow" class="flex flex-wrap gap-1.5"></div>
 
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <!-- SVG Floorplan v3 (62 จุด, ทางเข้า-ออกเฉพาะจุดลูกศรสีส้มด้านบนขวา) -->
         <div class="xl:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
             <div class="flex flex-wrap items-center gap-3">
@@ -516,7 +457,6 @@
                 <g id="homeClipPaths"></g>
               </defs>
 
-              <!-- โครงสร้างห้องประชุม Convention Hall (ปิดผนังด้านล่างต่อเนื่อง มีทางเข้า-ออกเฉพาะจุดลูกศรสีส้มด้านบนขวา) -->
               <g id="homeHallStructure">
                 <line x1="75" y1="106" x2="233" y2="106" stroke="#334155" stroke-width="1" marker-start="url(#arrS)" marker-end="url(#arrE)" />
                 <text x="154" y="99" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">6 m</text>
@@ -530,7 +470,6 @@
                 <path d="M 237 120 L 75 120 L 75 224 L 89 224 L 89 246 L 75 246 L 75 438 L 89 438 L 89 462 L 75 462 L 75 642 L 89 642 L 89 666 L 75 666 L 75 850 L 925 850 L 925 186 M 925 138 L 925 100 L 237 100 L 237 120"
                   fill="#ffffff" stroke="#1b3d7a" stroke-width="1.8" stroke-linejoin="round" />
 
-                <!-- ทางเข้า-ออก จุดเดียวของฮอลล์ (ด้านบนขวาเหนือ CRA4) -->
                 <polygon points="920,162 938,151 938,173" fill="#f25c24" />
                 <text x="944" y="159" text-anchor="start" font-size="10.5" font-weight="800" fill="#f25c24">ทางเข้า-</text>
                 <text x="944" y="172" text-anchor="start" font-size="10.5" font-weight="800" fill="#f25c24">ออก</text>
@@ -591,7 +530,6 @@
           </div>
         </div>
 
-        <!-- ฝั่งขวา: ข้อมูลบูธที่แตะ + Legend สีโซนแบบเต็มไม่ย่อ -->
         <aside class="xl:col-span-4 space-y-4">
           <div id="boothPreviewCard" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-3">
             <h3 class="text-sm font-extrabold text-craNavy">รายละเอียดบูธที่เลือก</h3>
@@ -610,7 +548,6 @@
         </aside>
       </div>
 
-      <!-- กริดโลโก้ & รายชื่อผู้ประกอบการที่ยืนยันแล้ว -->
       <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -619,7 +556,6 @@
           </div>
           <span id="exhibitorCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-craNavy border border-blue-200">0 หน่วยงาน</span>
         </div>
-
         <div id="confirmedExhibitorsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
       </div>
     </section>
@@ -697,13 +633,12 @@
       </div>
     </section>
 
-    <!-- ===================== คำถามที่พบบ่อย (FAQ) ===================== -->
+    <!-- ===================== FAQ ===================== -->
     <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-16 space-y-6">
       <div class="text-center space-y-2">
         <span class="text-xs font-bold text-craOrange uppercase tracking-wider">FAQ</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-craNavy">คำถามที่พบบ่อย</h2>
       </div>
-
       <div class="space-y-3">
         <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group" open>
           <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-craNavy hover:bg-slate-50 transition-colors">
@@ -714,7 +649,6 @@
             เมื่อผู้ประกอบการกดส่งฟอร์มจองบูธ ระบบจะกันสิทธิ์พื้นที่นั้นให้ทันทีเป็นเวลา 48 ชั่วโมง เพื่อให้เจ้าหน้าที่ตรวจสอบข้อมูลและกดยืนยันสิทธิ์ หากพ้นกำหนด 48 ชั่วโมงโดยยังไม่ได้รับการยืนยัน ระบบจะปล่อยบูธกลับสู่ผังกลางอัตโนมัติ
           </div>
         </details>
-
         <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-craNavy hover:bg-slate-50 transition-colors">
             <span>พื้นที่ออกบูธ 2×2 เมตร มีอะไรจัดเตรียมให้บ้าง และต้องนำอะไรมาเอง?</span>
@@ -725,7 +659,6 @@
             <strong>ผู้ประกอบการต้องเตรียมมาเอง:</strong> ของตกแต่งบูธ, โบรชัวร์, ของที่ระลึก, ปลั๊กต่อพ่วง และ Wi-Fi ส่วนตัว
           </div>
         </details>
-
         <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-craNavy hover:bg-slate-50 transition-colors">
             <span>หากต้องการแก้ไขทะเบียนรถ เปลี่ยนโลโก้ หรือตรวจสอบหนังสือเชิญ ทำได้ที่ไหน?</span>
@@ -735,7 +668,6 @@
             เข้าสู่ระบบด้วยบัญชี Google เดียวกับที่ลงทะเบียนที่หน้า <a href="usercomjob.html" class="text-craNavy font-bold underline">สถานะการจองของฉัน (usercomjob.html)</a> เพื่อดูสถานะ แก้ไขข้อมูลเพิ่มเติม พิมพ์ใบสรุป หรือเข้ากลุ่ม Line OpenChat สำหรับผู้ประกอบการได้ตลอดเวลา
           </div>
         </details>
-
         <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-craNavy hover:bg-slate-50 transition-colors">
             <span>สามารถจอดรถได้กี่คันต่อ 1 บูธ?</span>
@@ -749,7 +681,6 @@
     </section>
   </main>
 
-  <!-- ===================== Footer ===================== -->
   <footer class="bg-craNavy text-blue-100 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
       <div class="md:col-span-5 space-y-3">
@@ -770,7 +701,6 @@
           มหกรรมรวมพลัง 3 งานสำคัญของราชวิทยาลัยจุฬาภรณ์: CRA Job Fair, CRA Book Fair และ CRA FAIR (โดยสโมสรนักศึกษา)
         </p>
       </div>
-
       <div class="md:col-span-4 space-y-2 text-xs">
         <div class="font-extrabold text-white uppercase tracking-wider mb-2">เมนูลัด</div>
         <ul class="space-y-1.5">
@@ -780,7 +710,6 @@
           <li><a href="#floorplan" class="hover:text-orange-300 transition-colors">• แผนผังงาน & รายชื่อองค์กรเข้าร่วม</a></li>
         </ul>
       </div>
-
       <div class="md:col-span-3 space-y-2 text-xs">
         <div class="font-extrabold text-white uppercase tracking-wider mb-2">วัน & สถานที่</div>
         <p class="text-blue-200/90 leading-relaxed">
@@ -790,81 +719,33 @@
         </p>
       </div>
     </div>
-
     <div class="border-t border-white/10 py-4 px-4 text-center text-[11px] text-blue-200/70">
       © 2027 CRA MEGA FAIR 2027 — ราชวิทยาลัยจุฬาภรณ์
     </div>
   </footer>
 
-  <!-- Tooltip ลอยบนแผนผัง -->
   <div id="homeTooltip" class="fixed pointer-events-none z-50 hidden bg-slate-900/95 text-white rounded-xl px-3 py-2 shadow-xl border border-white/10 max-w-xs text-xs"></div>
 
-  <!-- ===================== JavaScript ===================== -->
   <script>
     (function () {
       'use strict';
 
-      // ============================================================
-      // 1. ตั้งค่า API URL จริง (เชื่อมข้อมูลสดจาก Code.gs)
-      // ============================================================
       const CONFIG = {
         GAS_API_URL: 'https://script.google.com/macros/s/AKfycbzdeUJ8pJLayyiYbZb5Hj6-iKPFSPl3wff1ph9ToFzZSQnljlHmpFnnUBME-qghzzw5/exec',
         EVENT_START_ISO: '2027-02-03T08:30:00+07:00',
       };
 
-      // ข้อมูลโซนสีทั้ง 8 โซน (แสดงความหมายเต็มไม่ย่อ ตรงกับ Code.gs)
       const ZONES = {
-        A: {
-          code: 'A',
-          label: 'หน่วยงานด้านเทคโนโลยี ดาต้า ธนาคาร การวิจัย อุตสาหกรรมด้านเครื่องมือแพทย์และอาหารต่าง ๆ',
-          color: '#f25c24',
-          bookable: true,
-        },
-        H: {
-          code: 'H',
-          label: 'โรงพยาบาลรัฐและเอกชน',
-          color: '#1b3d7a',
-          bookable: true,
-        },
-        T: {
-          code: 'T',
-          label: 'หน่วยงานรัฐและเอกชน องค์กรเกี่ยวกับด้านการแพทย์ Healthcare',
-          color: '#2eb84a',
-          bookable: true,
-        },
-        E: {
-          code: 'E',
-          label: 'หน่วยงานด้านการศึกษาต่อต่างประเทศ และการแนะแนวอาชีพ',
-          color: '#ec008c',
-          bookable: true,
-        },
-        S: {
-          code: 'S',
-          label: 'หน่วยงานสปอนเซอร์',
-          color: '#ed1c24',
-          bookable: true,
-        },
-        CRA: {
-          code: 'CRA',
-          label: 'พื้นที่ราชวิทยาลัยจุฬาภรณ์ (ไม่เปิดจอง)',
-          color: '#549fda',
-          bookable: false,
-        },
-        B: {
-          code: 'B',
-          label: 'พื้นที่โซน B (ไม่เปิดจอง)',
-          color: '#7c3694',
-          bookable: false,
-        },
-        W: {
-          code: 'W',
-          label: 'โซน Workshop ทำกำไลจากวัสดุ Recycle และจุดเก็บขวดแลกชั่วโมงกิจกรรม (ไม่เปิดจอง)',
-          color: '#ffd21e',
-          bookable: false,
-        },
+        A: { code: 'A', label: 'หน่วยงานด้านเทคโนโลยี ดาต้า ธนาคาร การวิจัย อุตสาหกรรมด้านเครื่องมือแพทย์และอาหารต่าง ๆ', color: '#f25c24', bookable: true },
+        H: { code: 'H', label: 'โรงพยาบาลรัฐและเอกชน', color: '#1b3d7a', bookable: true },
+        T: { code: 'T', label: 'หน่วยงานรัฐและเอกชน องค์กรเกี่ยวกับด้านการแพทย์ Healthcare', color: '#2eb84a', bookable: true },
+        E: { code: 'E', label: 'หน่วยงานด้านการศึกษาต่อต่างประเทศ และการแนะแนวอาชีพ', color: '#ec008c', bookable: true },
+        S: { code: 'S', label: 'หน่วยงานสปอนเซอร์', color: '#ed1c24', bookable: true },
+        CRA: { code: 'CRA', label: 'พื้นที่ราชวิทยาลัยจุฬาภรณ์ (ไม่เปิดจอง)', color: '#549fda', bookable: false },
+        B: { code: 'B', label: 'พื้นที่โซน B (ไม่เปิดจอง)', color: '#7c3694', bookable: false },
+        W: { code: 'W', label: 'โซน Workshop ทำกำไลจากวัสดุ Recycle และจุดเก็บขวดแลกชั่วโมงกิจกรรม (ไม่เปิดจอง)', color: '#ffd21e', bookable: false },
       };
 
-      // พิกัดผังงาน v3 ครบทั้ง 62 จุด (ตรงกับ ผังงาน-CRA-JobFair_3.jpg)
       const BW = 54, BH = 52;
       const std = (id, zone, x, y, note = '') => ({ id, zone, x, y, w: BW, h: BH, cx: x + BW / 2, cy: y + BH / 2, sizeText: '2×2 ม.', note });
       const BOOTHS = [
@@ -908,8 +789,8 @@
       let activeZoneFilter = 'ALL';
       let selectedBoothId = null;
       let hoveredBoothId = null;
+      const logoProxyCache = {}; // Cache Promise<dataUrl|null> ต่อ fileId
 
-      // ตัวช่วยสร้าง SVG & Escape ข้อความป้องกัน XSS
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const XLINK_NS = 'http://www.w3.org/1999/xlink';
       const svgEl = (tag, attrs = {}) => {
@@ -921,30 +802,119 @@
       };
       const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
-      // แปลงและสร้าง URL สำรองสำหรับรูปโลโก้บน Google Drive
+      // --- ระบบโหลดโลโก้แบบคงความโปร่งใส (=s0 -> GAS getLogo Base64 Proxy -> fallback text) ---
       function extractDriveFileId(url) {
         const s = String(url || '').trim();
         if (!s) return '';
         const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         return m ? m[1] : '';
       }
-      function normalizeLogoUrl(url) {
-        const s = String(url || '').trim();
-        if (!s) return '';
-        const fid = extractDriveFileId(s);
-        if (fid && s.includes('drive.google.com')) return `https://drive.google.com/thumbnail?id=${fid}&sz=w600`;
-        return s;
+      function getLogoCandidates(rawUrl, rawFileId) {
+        const url = String(rawUrl || '').trim();
+        const fid = String(rawFileId || '').trim() || extractDriveFileId(url);
+        const list = [];
+        if (fid) {
+          // ใช้ =s0 เพื่อดึงไฟล์ต้นฉบับตรง ๆ ไม่ให้ Google Drive ย่อและแปลง PNG โปร่งใสเป็นพื้นหลังดำ
+          list.push(`https://lh3.googleusercontent.com/d/${fid}=s0`);
+        } else if (url) {
+          list.push(url);
+        }
+        return { candidates: list, fileId: fid };
       }
-      function getBackupLogoUrl(url) {
-        const fid = extractDriveFileId(url);
-        return fid ? `https://lh3.googleusercontent.com/d/${fid}=w400` : '';
+      function fetchLogoDataUrl(fileId) {
+        if (!fileId || !CONFIG.GAS_API_URL) return Promise.resolve('');
+        if (logoProxyCache[fileId]) return logoProxyCache[fileId];
+        logoProxyCache[fileId] = fetch(`${CONFIG.GAS_API_URL}?action=getLogo&id=${encodeURIComponent(fileId)}`)
+          .then(async (r) => {
+            const text = await r.text();
+            try {
+              const d = JSON.parse(text);
+              if (d && d.ok && d.dataUrl) return d.dataUrl;
+              console.warn('[CRA LOGO] getLogo ตอบกลับไม่สำเร็จ:', fileId, d);
+              return '';
+            } catch (_) {
+              console.warn('[CRA LOGO] getLogo ไม่ได้คืนค่า JSON (HTTP ' + r.status + '):', text.slice(0, 200));
+              return '';
+            }
+          })
+          .catch((err) => {
+            console.warn('[CRA LOGO] เรียก getLogo ล้มเหลว:', fileId, err);
+            return '';
+          });
+        return logoProxyCache[fileId];
       }
       function setSvgImgHref(imgEl, url) {
         imgEl.setAttribute('href', url);
         try { imgEl.setAttributeNS(XLINK_NS, 'xlink:href', url); } catch (_) {}
       }
+      function loadSvgImageWithFallback(imgEl, rawUrl, rawFileId, onSuccess, onAllFail) {
+        const { candidates, fileId } = getLogoCandidates(rawUrl, rawFileId);
+        let idx = 0;
+        let usedProxy = false;
 
-      // ตัดบรรทัดชื่อหน่วยงานภาษาไทยโดยไม่ทำให้สระ/วรรณยุกต์ขาด
+        const tryNext = () => {
+          if (idx < candidates.length) {
+            setSvgImgHref(imgEl, candidates[idx++]);
+            return;
+          }
+          if (!usedProxy && fileId) {
+            usedProxy = true;
+            imgEl.removeEventListener('error', tryNext);
+            console.warn('[CRA LOGO] โหลดตรงจาก Drive ไม่ขึ้น ลองดึงผ่าน getLogo Proxy (SVG):', fileId);
+            fetchLogoDataUrl(fileId).then((dataUrl) => {
+              if (dataUrl) {
+                imgEl.addEventListener('error', () => {
+                  console.warn('[CRA LOGO] SVG แสดง dataUrl จาก getLogo ไม่ได้:', fileId);
+                  if (onAllFail) onAllFail();
+                }, { once: true });
+                setSvgImgHref(imgEl, dataUrl);
+                if (onSuccess) onSuccess();
+              } else if (onAllFail) onAllFail();
+            });
+            return;
+          }
+          console.warn('[CRA LOGO] ไม่มีแหล่งรูปที่แสดงได้ (SVG):', { rawUrl, rawFileId });
+          if (onAllFail) onAllFail();
+        };
+
+        imgEl.addEventListener('error', tryNext);
+        if (onSuccess) imgEl.addEventListener('load', onSuccess, { once: true });
+        tryNext();
+      }
+      function attachHtmlLogoLoader(imgEl, rawUrl, rawFileId, onFail) {
+        const { candidates, fileId } = getLogoCandidates(rawUrl, rawFileId);
+        let idx = 0;
+        let usedProxy = false;
+
+        const tryNext = () => {
+          if (idx < candidates.length) {
+            imgEl.src = candidates[idx++];
+            return;
+          }
+          if (!usedProxy && fileId) {
+            usedProxy = true;
+            imgEl.removeEventListener('error', tryNext);
+            console.warn('[CRA LOGO] โหลดตรงจาก Drive ไม่ขึ้น ลองดึงผ่าน getLogo Proxy (HTML):', fileId);
+            fetchLogoDataUrl(fileId).then((dataUrl) => {
+              if (dataUrl) {
+                imgEl.addEventListener('error', () => {
+                  console.warn('[CRA LOGO] HTML <img> แสดง dataUrl จาก getLogo ไม่ได้:', fileId);
+                  if (onFail) onFail();
+                }, { once: true });
+                imgEl.src = dataUrl;
+              } else if (onFail) onFail();
+            });
+            return;
+          }
+          console.warn('[CRA LOGO] ไม่มีแหล่งรูปที่แสดงได้ (HTML):', { rawUrl, rawFileId });
+          if (onFail) onFail();
+        };
+
+        imgEl.addEventListener('error', tryNext);
+        tryNext();
+      }
+
+      // ตัดบรรทัดภาษาไทยโดยไม่ทำให้สระ/วรรณยุกต์ขาด
       const COMBINING_TH_RE = /[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g;
       const visualLen = (s) => String(s || '').replace(COMBINING_TH_RE, '').length;
       function segmentWords(text) {
@@ -962,11 +932,8 @@
             clusters = Array.from(new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(word), (p) => p.segment);
           }
         } catch (_) {}
-        if (!clusters) {
-          clusters = word.match(/[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [word];
-        }
-        const chunks = [];
-        let cur = '';
+        if (!clusters) clusters = word.match(/[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [word];
+        const chunks = []; let cur = '';
         for (const ch of clusters) {
           if (cur && visualLen(cur + ch) > maxVis) { chunks.push(cur); cur = ch; }
           else cur += ch;
@@ -984,13 +951,9 @@
         else if (vis <= 16 * scale) { fontSize = Math.min(12, 7.3 * scale); maxLines = 3; maxVisPerLine = Math.floor(11 * scale); }
         else if (vis <= 28 * scale) { fontSize = Math.min(10.5, 6.2 * scale); maxLines = 4; maxVisPerLine = Math.floor(13 * scale); }
 
-        const lines = [];
-        let cur = '';
+        const lines = []; let cur = '';
         for (const tk of segmentWords(text)) {
-          if (/^\s+$/.test(tk)) {
-            if (cur && visualLen(cur + ' ') <= maxVisPerLine) cur += ' ';
-            continue;
-          }
+          if (/^\s+$/.test(tk)) { if (cur && visualLen(cur + ' ') <= maxVisPerLine) cur += ' '; continue; }
           if (visualLen(cur + tk) <= maxVisPerLine) cur += tk;
           else if (visualLen(tk) > maxVisPerLine) {
             if (cur.trim()) { lines.push(cur.trim()); cur = ''; }
@@ -999,10 +962,7 @@
               if (i < parts.length - 1) lines.push(parts[i]);
               else cur = parts[i];
             }
-          } else {
-            if (cur.trim()) lines.push(cur.trim());
-            cur = tk;
-          }
+          } else { if (cur.trim()) lines.push(cur.trim()); cur = tk; }
         }
         if (cur.trim()) lines.push(cur.trim());
         if (lines.length > maxLines) {
@@ -1021,21 +981,13 @@
         const firstY = areaTop + (areaH - totalH) / 2 + fontSize * 0.85;
         const tg = svgEl('g', clipId ? { 'clip-path': `url(#${clipId})`, class: 'no-pointer' } : { class: 'no-pointer' });
         lines.forEach((ln, idx) => {
-          const t = svgEl('text', {
-            x: cx,
-            y: (firstY + idx * lineH).toFixed(1),
-            'text-anchor': 'middle',
-            'font-size': fontSize.toFixed(1),
-            'font-weight': 700,
-            fill,
-          });
+          const t = svgEl('text', { x: cx, y: (firstY + idx * lineH).toFixed(1), 'text-anchor': 'middle', 'font-size': fontSize.toFixed(1), 'font-weight': 700, fill });
           t.textContent = ln;
           tg.appendChild(t);
         });
         return tg;
       }
 
-      // ยกบูธที่กำลัง hover หรือถูกเลือกขึ้นมาด้านหน้าสุด (ไม่กระทบการสลับ hover)
       function elevateBoothNodes(layer, hoverId, selId) {
         if (hoverId) {
           const hg = layer.querySelector(`.booth-group[data-id="${hoverId}"]`);
@@ -1047,14 +999,11 @@
         }
       }
 
-      // ============================================================
-      // 2. Mobile Menu Toggle
-      // ============================================================
+      // Mobile Menu
       const btnMobile = document.getElementById('btnMobileMenu');
       const mobilePanel = document.getElementById('mobileMenuPanel');
       const iconOpen = document.getElementById('iconMenuOpen');
       const iconClose = document.getElementById('iconMenuClose');
-
       btnMobile.addEventListener('click', () => {
         const isOpen = !mobilePanel.classList.contains('hidden');
         mobilePanel.classList.toggle('hidden', isOpen);
@@ -1069,9 +1018,7 @@
         });
       });
 
-      // ============================================================
-      // 3. Countdown Timer สู่วันงาน (3 กุมภาพันธ์ 2570)
-      // ============================================================
+      // Countdown
       function startEventCountdown() {
         const target = new Date(CONFIG.EVENT_START_ISO).getTime();
         const heading = document.getElementById('countdownHeading');
@@ -1079,7 +1026,6 @@
         const elH = document.getElementById('cdHours');
         const elM = document.getElementById('cdMins');
         const elS = document.getElementById('cdSecs');
-
         const tick = () => {
           const diff = target - Date.now();
           if (diff <= 0) {
@@ -1087,22 +1033,16 @@
             elD.textContent = '00'; elH.textContent = '00'; elM.textContent = '00'; elS.textContent = '00';
             return;
           }
-          const d = Math.floor(diff / 86400000);
-          const h = Math.floor((diff % 86400000) / 3600000);
-          const m = Math.floor((diff % 3600000) / 60000);
-          const s = Math.floor((diff % 60000) / 1000);
-          elD.textContent = String(d).padStart(2, '0');
-          elH.textContent = String(h).padStart(2, '0');
-          elM.textContent = String(m).padStart(2, '0');
-          elS.textContent = String(s).padStart(2, '0');
+          elD.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+          elH.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+          elM.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          elS.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
         };
         tick();
         setInterval(tick, 1000);
       }
 
-      // ============================================================
-      // 4. ดึงข้อมูลสดจาก Google Apps Script (getPublicData)
-      // ============================================================
+      // Fetch live data
       async function fetchLiveData() {
         const syncLbl = document.getElementById('kpiSyncLabel');
         const updLbl = document.getElementById('mapLastUpdate');
@@ -1119,10 +1059,8 @@
             const id = String(b.id || '').trim().toUpperCase();
             if (id) boothsMap[id] = b;
           });
-
-          if (Array.isArray(data.agenda) && data.agenda.length > 0) {
-            agendaData = data.agenda;
-          }
+          console.info('[CRA API]', { apiVersion: data.apiVersion || 'OLD_DEPLOY', h05: boothsMap['H05'] || null });
+          if (Array.isArray(data.agenda) && data.agenda.length > 0) agendaData = data.agenda;
 
           const ps = data.publicSettings || {};
           if (ps.eventDateText) {
@@ -1132,12 +1070,10 @@
           if (ps.eventTimeText) document.getElementById('venueTimeText').textContent = `เวลาจัดงาน: ${ps.eventTimeText}`;
           if (ps.setupTimeText) document.getElementById('venueSetupText').textContent = `เวลาเข้าจัดเตรียมบูธ: ${ps.setupTimeText}`;
           if (ps.venueText) document.getElementById('heroVenueText').textContent = ps.venueText;
-
           if (ps.contactEmail) {
             document.getElementById('contactEmailLine').classList.remove('hidden');
             const a = document.getElementById('contactEmailLink');
-            a.textContent = ps.contactEmail;
-            a.href = 'mailto:' + ps.contactEmail;
+            a.textContent = ps.contactEmail; a.href = 'mailto:' + ps.contactEmail;
             document.getElementById('contactFallbackLine').classList.add('hidden');
           }
           if (ps.contactPhone) {
@@ -1147,8 +1083,7 @@
           }
           if (ps.lineOpenChatUrl) {
             const btn = document.getElementById('venueOpenChatBtn');
-            btn.href = ps.lineOpenChatUrl;
-            btn.classList.remove('hidden');
+            btn.href = ps.lineOpenChatUrl; btn.classList.remove('hidden');
           }
 
           const timeStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
@@ -1168,9 +1103,6 @@
         renderConfirmedExhibitors();
       }
 
-      // ============================================================
-      // 5. เรนเดอร์ KPI, Agenda, Floorplan, Legend & Exhibitors
-      // ============================================================
       function renderKPIs() {
         let totalBookable = 0, available = 0, confirmed = 0;
         BOOTHS.forEach((b) => {
@@ -1193,19 +1125,15 @@
           JOB: { label: 'Job Fair', cls: 'bg-orange-50 text-craOrange border-orange-200' },
           FAIR: { label: 'CRA Fair / Workshop', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
         };
-
         const filtered = activeAgendaTag === 'ALL'
           ? agendaData
           : agendaData.filter((it) => String(it.Zone_Tag || '').toUpperCase() === activeAgendaTag || String(it.Zone_Tag || '').toUpperCase() === 'ALL');
-
         if (filtered.length === 0) {
           list.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">ยังไม่มีรายการกิจกรรมในหมวดนี้</div>`;
           return;
         }
-
         list.innerHTML = filtered.map((it) => {
-          const tag = String(it.Zone_Tag || 'ALL').toUpperCase();
-          const meta = tagMeta[tag] || tagMeta.ALL;
+          const meta = tagMeta[String(it.Zone_Tag || 'ALL').toUpperCase()] || tagMeta.ALL;
           return `
             <article class="bg-white rounded-2xl border border-slate-200 hover:border-craNavy/30 hover:shadow-md transition-all p-5 flex flex-col gap-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1226,8 +1154,7 @@
         btn.addEventListener('click', () => {
           activeAgendaTag = btn.getAttribute('data-tag');
           document.querySelectorAll('.agenda-tab').forEach((b) => {
-            const on = b === btn;
-            b.className = on
+            b.className = b === btn
               ? 'agenda-tab px-3.5 py-2 rounded-xl bg-craNavy text-white shadow-sm transition-colors'
               : 'agenda-tab px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors';
           });
@@ -1250,15 +1177,12 @@
         ];
         row.innerHTML = items.map((it) => {
           const active = activeZoneFilter === it.code;
-          return `
-            <button type="button" data-z="${it.code}" title="${esc(it.title)}"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${active ? 'text-white shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}"
-              style="${active ? `background:${it.color};border-color:${it.color};` : ''}">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${active ? '#fff' : it.color}"></span>
-              <span>${esc(it.label)}</span>
-            </button>`;
+          return `<button type="button" data-z="${it.code}" title="${esc(it.title)}"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${active ? 'text-white shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}"
+            style="${active ? `background:${it.color};border-color:${it.color};` : ''}">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${active ? '#fff' : it.color}"></span>
+            <span>${esc(it.label)}</span></button>`;
         }).join('');
-
         row.querySelectorAll('button[data-z]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeZoneFilter = btn.getAttribute('data-z');
@@ -1279,14 +1203,16 @@
 
           BOOTHS.forEach((b) => {
             const z = ZONES[b.zone];
-            const st = boothsMap[b.id] || { status: z.bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '' };
-            const logoUrl = normalizeLogoUrl(st.logoUrl);
+            const st = boothsMap[b.id] || { status: z.bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '', logoFileId: '' };
+            const hasLogoRef = Boolean(st.logoUrl || st.logoFileId);
             const agencyName = String(st.displayName || st.shortText || '').trim();
             const hScale = b.w > 170 ? 1.025 : (b.w > 70 ? 1.05 : 1.09);
             const sScale = b.w > 170 ? 1.04 : (b.w > 70 ? 1.07 : 1.12);
 
             const clip = svgEl('clipPath', { id: `hclip-${b.id}` });
-            clip.appendChild(b.points ? svgEl('polygon', { points: b.points }) : svgEl('rect', { x: b.x + 1.5, y: b.y + 1.5, width: b.w - 3, height: b.h - 3, rx: 2 }));
+            clip.appendChild(b.points
+              ? svgEl('polygon', { points: b.points })
+              : svgEl('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: b.h - 2 }));
             clips.appendChild(clip);
 
             const g = svgEl('g', {
@@ -1299,11 +1225,12 @@
 
             let fill = z.color, stroke = '#ffffff', sw = '1.2';
             if (st.status === 'HELD') { fill = '#ffffff'; stroke = '#f59e0b'; sw = '2.0'; }
-            if (st.status === 'CONFIRMED') { fill = '#ffffff'; stroke = z.color; sw = '2.2'; }
+            if (st.status === 'CONFIRMED') { fill = '#ffffff'; stroke = z.color; sw = '2.0'; }
 
+            // พื้นหลังรับคลิก/hover
             g.appendChild(b.points
-              ? svgEl('polygon', { points: b.points, fill, stroke, 'stroke-width': sw, class: 'booth-shape' })
-              : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill, stroke, 'stroke-width': sw, class: 'booth-shape' }));
+              ? svgEl('polygon', { points: b.points, fill, stroke: 'none' })
+              : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill, stroke: 'none' }));
 
             if (b.isWorkshop) {
               const cg = svgEl('g', { fill: '#f5b800', opacity: '0.45', class: 'no-pointer' });
@@ -1315,18 +1242,15 @@
               const t2 = svgEl('text', { x: 786, y: 794, 'text-anchor': 'middle', 'font-size': 15.5, 'font-weight': 800, fill: '#111827' }); t2.textContent = 'WORKSHOP'; wsText.appendChild(t2);
               const t3 = svgEl('text', { x: 786, y: 809, 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 700, fill: '#1f2937' }); t3.textContent = 'ทำกำไลจากวัสดุ RECYCLE'; wsText.appendChild(t3);
 
-              if (logoUrl) {
+              if (hasLogoRef) {
                 const logoBg = svgEl('rect', { x: 736, y: 750, width: 108, height: 84, rx: 6, fill: '#fff', 'fill-opacity': '0.96', class: 'no-pointer' });
                 const imgEl = svgEl('image', { x: 742, y: 756, width: 96, height: 72, preserveAspectRatio: 'xMidYMid meet', class: 'no-pointer' });
-                setSvgImgHref(imgEl, logoUrl);
                 wsText.style.display = 'none';
-                imgEl.addEventListener('error', () => {
-                  const bk = getBackupLogoUrl(st.logoUrl);
-                  if (bk && !imgEl.dataset.retried) { imgEl.dataset.retried = '1'; setSvgImgHref(imgEl, bk); }
-                  else { imgEl.remove(); logoBg.remove(); wsText.style.display = ''; }
-                });
-                g.appendChild(logoBg);
-                g.appendChild(imgEl);
+                g.appendChild(logoBg); g.appendChild(imgEl);
+                loadSvgImageWithFallback(imgEl, st.logoUrl, st.logoFileId,
+                  () => { logoBg.style.display = ''; wsText.style.display = 'none'; },
+                  () => { imgEl.remove(); logoBg.remove(); wsText.style.display = ''; }
+                );
               }
               g.appendChild(wsText);
 
@@ -1334,31 +1258,28 @@
               const tb2 = svgEl('text', { x: 897, y: 722, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#111827' }); tb2.textContent = 'ชั่วโมง'; g.appendChild(tb2);
               const tb3 = svgEl('text', { x: 897, y: 736, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#111827' }); tb3.textContent = 'กิจกรรม'; g.appendChild(tb3);
             } else if (st.status === 'CONFIRMED' || st.status === 'HELD') {
-              const headerH = 13;
+              const headerH = 13.5;
               const isHeld = st.status === 'HELD';
-              g.appendChild(svgEl('rect', { x: b.x, y: b.y, width: b.w, height: headerH, fill: isHeld ? '#f59e0b' : z.color, 'clip-path': `url(#hclip-${b.id})`, class: 'no-pointer' }));
-              const top = svgEl('text', { x: b.cx, y: b.y + 9.5, 'text-anchor': 'middle', 'font-size': isHeld ? 6.6 : 7.5, 'font-weight': 800, fill: '#fff' });
+              g.appendChild(svgEl('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: headerH, fill: isHeld ? '#f59e0b' : z.color, class: 'no-pointer' }));
+              const top = svgEl('text', { x: b.cx, y: b.y + 10.2, 'text-anchor': 'middle', 'font-size': isHeld ? 6.6 : 7.5, 'font-weight': 800, fill: '#fff' });
               top.textContent = isHeld ? `${b.id} ติดจอง` : `${b.id} ✓`;
               g.appendChild(top);
 
-              const areaTop = b.y + headerH;
-              const areaH = b.h - headerH;
+              const areaTop = b.y + 1 + headerH;
+              const areaH = b.h - headerH - 2;
               const nameGroup = buildWrappedTextGroup(agencyName || (isHeld ? 'ติดจอง 48 ชม.' : 'ยืนยันแล้ว'), b.cx, areaTop, areaH, b.w, isHeld ? '#b45309' : z.color, `hclip-${b.id}`);
-              if (logoUrl) {
-                const whiteBg = svgEl('rect', { x: b.x + 2, y: areaTop + 1, width: b.w - 4, height: areaH - 3, rx: 2, fill: '#fff', 'clip-path': `url(#hclip-${b.id})`, class: 'no-pointer' });
-                const imgEl = svgEl('image', { x: b.x + 3, y: areaTop + 2, width: b.w - 6, height: areaH - 5, preserveAspectRatio: 'xMidYMid meet', 'clip-path': `url(#hclip-${b.id})`, class: 'no-pointer' });
-                setSvgImgHref(imgEl, logoUrl);
+              if (hasLogoRef) {
+                const whiteBg = svgEl('rect', { x: b.x + 2, y: areaTop + 1, width: b.w - 4, height: areaH - 2, fill: '#fff', class: 'no-pointer' });
+                const imgEl = svgEl('image', { x: b.x + 3.5, y: areaTop + 2, width: b.w - 7, height: areaH - 4, preserveAspectRatio: 'xMidYMid meet', class: 'no-pointer' });
                 nameGroup.style.display = 'none';
-                imgEl.addEventListener('error', () => {
-                  const bk = getBackupLogoUrl(st.logoUrl);
-                  if (bk && !imgEl.dataset.retried) { imgEl.dataset.retried = '1'; setSvgImgHref(imgEl, bk); }
-                  else { imgEl.remove(); whiteBg.remove(); nameGroup.style.display = ''; }
-                });
-                g.appendChild(whiteBg);
-                g.appendChild(imgEl);
+                g.appendChild(whiteBg); g.appendChild(imgEl);
+                loadSvgImageWithFallback(imgEl, st.logoUrl, st.logoFileId,
+                  () => { whiteBg.style.display = ''; nameGroup.style.display = 'none'; },
+                  () => { imgEl.remove(); whiteBg.remove(); nameGroup.style.display = ''; }
+                );
               }
               g.appendChild(nameGroup);
-            } else if (logoUrl) {
+            } else if (hasLogoRef) {
               const bgY = b.id === 'B01' ? b.y + 15 : b.y + 3;
               const bgH = b.id === 'B01' ? b.h - 18 : b.h - 6;
               const fs = b.zone === 'CRA' ? 10.8 : (b.id === 'B01' || b.id === 'B02' ? 16 : 14);
@@ -1366,21 +1287,16 @@
                 ? buildWrappedTextGroup(agencyName, b.cx, b.y + 4, b.h - 8, b.w, '#fff', `hclip-${b.id}`)
                 : (() => {
                     const t = svgEl('text', { x: b.cx, y: b.cy + fs * 0.35, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: '#fff' });
-                    t.textContent = b.id;
-                    return t;
+                    t.textContent = b.id; return t;
                   })();
               const whiteBg = svgEl('rect', { x: b.x + 3, y: bgY, width: b.w - 6, height: bgH, rx: 3, fill: '#fff', 'clip-path': `url(#hclip-${b.id})`, class: 'no-pointer' });
               const imgEl = svgEl('image', { x: b.x + 5, y: bgY + 2, width: b.w - 10, height: bgH - 4, preserveAspectRatio: 'xMidYMid meet', 'clip-path': `url(#hclip-${b.id})`, class: 'no-pointer' });
-              setSvgImgHref(imgEl, logoUrl);
               fallbackLabel.style.display = 'none';
-              imgEl.addEventListener('error', () => {
-                const bk = getBackupLogoUrl(st.logoUrl);
-                if (bk && !imgEl.dataset.retried) { imgEl.dataset.retried = '1'; setSvgImgHref(imgEl, bk); }
-                else { imgEl.remove(); whiteBg.remove(); fallbackLabel.style.display = ''; }
-              });
-              g.appendChild(whiteBg);
-              g.appendChild(imgEl);
-              g.appendChild(fallbackLabel);
+              g.appendChild(whiteBg); g.appendChild(imgEl); g.appendChild(fallbackLabel);
+              loadSvgImageWithFallback(imgEl, st.logoUrl, st.logoFileId,
+                () => { whiteBg.style.display = ''; fallbackLabel.style.display = 'none'; },
+                () => { imgEl.remove(); whiteBg.remove(); fallbackLabel.style.display = ''; }
+              );
             } else if (agencyName) {
               const topY = b.id === 'B01' ? b.y + 14 : b.y + 3;
               const idLbl = svgEl('text', { x: b.cx, y: topY + 8, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: 'rgba(255,255,255,0.92)' });
@@ -1394,6 +1310,11 @@
               g.appendChild(lbl);
             }
 
+            // วาดเส้นขอบด้านบนสุดเสมอเพื่อให้ขอบทุกด้านคมเสมอกัน ไม่เกิดเส้นซ้อน
+            g.appendChild(b.points
+              ? svgEl('polygon', { points: b.points, fill: 'none', stroke, 'stroke-width': sw, class: 'booth-shape no-pointer' })
+              : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill: 'none', stroke, 'stroke-width': sw, class: 'booth-shape no-pointer' }));
+
             layer.appendChild(g);
           });
 
@@ -1404,7 +1325,6 @@
         }
       }
 
-      // Event Delegation ระดับ SVG เพื่อให้ hover / click ขยายขึ้นด้านบนสุดแบบลื่นไหลไม่กระพริบ
       function initFloorplanEvents() {
         const svg = document.getElementById('homeFloorplanSvg');
         const layer = document.getElementById('homeBoothsLayer');
@@ -1413,7 +1333,6 @@
         svg.addEventListener('pointermove', (e) => {
           const g = e.target.closest ? e.target.closest('.booth-group') : null;
           const id = g ? g.getAttribute('data-id') : null;
-
           if (id !== hoveredBoothId) {
             if (hoveredBoothId) {
               const prev = layer.querySelector(`.booth-group[data-id="${hoveredBoothId}"]`);
@@ -1425,14 +1344,12 @@
               void g.getBoundingClientRect();
               g.classList.add('booth-hovered');
               const b = BOOTH_BY_ID[id];
-              const st = boothsMap[id] || { status: ZONES[b.zone].bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '' };
+              const st = boothsMap[id] || { status: ZONES[b.zone].bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '', logoFileId: '' };
               showTooltip(e, b, st);
             } else {
               tooltip.classList.add('hidden');
             }
-          } else if (id) {
-            moveTooltip(e);
-          }
+          } else if (id) moveTooltip(e);
         });
 
         svg.addEventListener('pointerleave', () => {
@@ -1450,7 +1367,6 @@
           const id = g.getAttribute('data-id');
           const b = BOOTH_BY_ID[id];
           if (!b) return;
-
           if (selectedBoothId) {
             const prev = layer.querySelector(`.booth-group[data-id="${selectedBoothId}"]`);
             if (prev) prev.classList.remove('booth-selected');
@@ -1458,8 +1374,7 @@
           selectedBoothId = id;
           g.classList.add('booth-selected');
           elevateBoothNodes(layer, hoveredBoothId, selectedBoothId);
-
-          const st = boothsMap[id] || { status: ZONES[b.zone].bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '' };
+          const st = boothsMap[id] || { status: ZONES[b.zone].bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '', logoFileId: '' };
           showBoothPreview(b, st);
         });
       }
@@ -1468,16 +1383,13 @@
         const z = ZONES[b.zone];
         const statusTxt = { AVAILABLE: 'ว่าง (พร้อมเปิดจอง)', HELD: 'ติดจองชั่วคราว 48 ชม.', CONFIRMED: 'ยืนยันสิทธิ์แล้ว', LOCKED: 'พื้นที่ไม่เปิดจอง' }[st.status] || st.status;
         const badgeCls = {
-          AVAILABLE: 'bg-emerald-100 text-emerald-700',
-          HELD: 'bg-amber-100 text-amber-800',
-          CONFIRMED: 'bg-blue-100 text-craNavy',
-          LOCKED: 'bg-purple-100 text-purple-700',
+          AVAILABLE: 'bg-emerald-100 text-emerald-700', HELD: 'bg-amber-100 text-amber-800',
+          CONFIRMED: 'bg-blue-100 text-craNavy', LOCKED: 'bg-purple-100 text-purple-700',
         }[st.status] || 'bg-slate-100 text-slate-700';
 
-        const logoUrl = normalizeLogoUrl(st.logoUrl);
-        const backupUrl = getBackupLogoUrl(st.logoUrl);
-
-        document.getElementById('boothPreviewBody').innerHTML = `
+        const hasLogoRef = Boolean(st.logoUrl || st.logoFileId);
+        const body = document.getElementById('boothPreviewBody');
+        body.innerHTML = `
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -1487,14 +1399,18 @@
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeCls}">${esc(statusTxt)}</span>
             </div>
             <div class="text-slate-600 leading-relaxed"><strong>โซน:</strong> ${esc(z.label)}</div>
-            ${(st.displayName || logoUrl) ? `
+            ${(st.displayName || hasLogoRef) ? `
               <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center gap-3">
-                ${logoUrl ? `<img src="${esc(logoUrl)}" data-backup="${esc(backupUrl)}" alt="${esc(st.displayName || b.id)}" class="w-12 h-12 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0" onerror="if(this.dataset.backup && !this.dataset.retried){this.dataset.retried='1';this.src=this.dataset.backup;}else{this.style.display='none';}" />` : ''}
+                ${hasLogoRef ? `<img id="previewBoothLogo" referrerpolicy="no-referrer" alt="${esc(st.displayName || b.id)}" class="w-12 h-12 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0" />` : ''}
                 <div class="font-bold text-craNavy leading-snug">${esc(st.displayName || st.shortText || b.id)}</div>
               </div>` : ''}
             ${b.note ? `<div class="text-[11px] text-amber-700">หมายเหตุ: ${esc(b.note)}</div>` : ''}
           </div>
         `;
+        if (hasLogoRef) {
+          const img = document.getElementById('previewBoothLogo');
+          if (img) attachHtmlLogoLoader(img, st.logoUrl, st.logoFileId, () => { img.style.display = 'none'; });
+        }
       }
 
       const tooltip = document.getElementById('homeTooltip');
@@ -1547,7 +1463,7 @@
         const badge = document.getElementById('exhibitorCountBadge');
         const list = BOOTHS
           .map((b) => ({ booth: b, st: boothsMap[b.id] }))
-          .filter(({ st }) => st && (st.status === 'CONFIRMED' || (st.status === 'LOCKED' && (st.displayName || st.logoUrl))));
+          .filter(({ st }) => st && (st.status === 'CONFIRMED' || (st.status === 'LOCKED' && (st.displayName || st.logoUrl || st.logoFileId))));
 
         badge.textContent = `${list.length} หน่วยงาน`;
 
@@ -1563,27 +1479,58 @@
           return;
         }
 
-        grid.innerHTML = list.map(({ booth, st }) => {
+        grid.innerHTML = '';
+        list.forEach(({ booth, st }) => {
           const z = ZONES[booth.zone];
-          const logoUrl = normalizeLogoUrl(st.logoUrl);
-          const backupUrl = getBackupLogoUrl(st.logoUrl);
           const displayName = st.displayName || st.shortText || booth.id;
-          return `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition-all p-3.5 flex flex-col items-center text-center gap-2">
-              <div class="w-full h-16 rounded-xl bg-white border border-slate-100 flex items-center justify-center overflow-hidden p-2">
-                ${logoUrl
-                  ? `<img src="${esc(logoUrl)}" data-backup="${esc(backupUrl)}" data-fallback-name="${esc(displayName)}" alt="${esc(displayName)}" class="max-w-full max-h-full object-contain" onerror="if(this.dataset.backup && !this.dataset.retried){this.dataset.retried='1';this.src=this.dataset.backup;}else{const sp=document.createElement('span');sp.className='text-[11px] font-extrabold text-craNavy leading-snug line-clamp-2';sp.textContent=this.dataset.fallbackName;this.replaceWith(sp);}" />`
-                  : `<span class="text-[11px] font-extrabold text-craNavy leading-snug line-clamp-2">${esc(displayName)}</span>`}
-              </div>
-              <div class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${esc(displayName)}</div>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${z.color}; color:${booth.zone === 'W' ? '#111827' : '#fff'}">บูธ ${esc(booth.id)}</span>
-            </div>`;
-        }).join('');
+          const hasLogoRef = Boolean(st.logoUrl || st.logoFileId);
+
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition-all p-3.5 flex flex-col items-center text-center gap-2';
+
+          const logoBox = document.createElement('div');
+          logoBox.className = 'w-full h-16 rounded-xl bg-white border border-slate-100 flex items-center justify-center overflow-hidden p-2';
+
+          const makeFallbackSpan = () => {
+            const sp = document.createElement('span');
+            sp.className = 'text-[11px] font-extrabold text-craNavy leading-snug line-clamp-2';
+            sp.textContent = displayName;
+            return sp;
+          };
+
+          if (hasLogoRef) {
+            const img = document.createElement('img');
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.alt = displayName;
+            img.className = 'max-w-full max-h-full object-contain';
+            logoBox.appendChild(img);
+            attachHtmlLogoLoader(img, st.logoUrl, st.logoFileId, () => {
+              img.replaceWith(makeFallbackSpan());
+            });
+          } else {
+            console.warn('[CRA LOGO] บูธนี้ไม่มี logoUrl หรือ logoFileId ในข้อมูล API:', booth.id, st);
+            logoBox.appendChild(makeFallbackSpan());
+          }
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'text-xs font-bold text-slate-800 line-clamp-2 leading-snug';
+          titleEl.textContent = displayName;
+
+          const pill = document.createElement('span');
+          pill.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+          pill.style.background = z.color;
+          pill.style.color = booth.zone === 'W' ? '#111827' : '#fff';
+          pill.textContent = `บูธ ${booth.id}`;
+
+          card.appendChild(logoBox);
+          card.appendChild(titleEl);
+          card.appendChild(pill);
+          grid.appendChild(card);
+        });
       }
 
       document.getElementById('btnRefreshLive').addEventListener('click', fetchLiveData);
 
-      // เริ่มทำงานทันที
       startEventCountdown();
       initFloorplanEvents();
       renderKPIs();
