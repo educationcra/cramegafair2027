@@ -69,11 +69,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- แถบแจ้งโหมดจำลอง UI (แสดงเฉพาะเมื่อกด Demo Preview หรือยังไม่ได้ตั้งค่า API) -->
-  <div id="demoBanner" class="hidden bg-amber-500 text-white text-xs py-2 px-4 text-center font-bold shadow-sm">
-    โหมดจำลอง UI (Demo Preview): การกดยืนยันหรือยกเลิกจะอัปเดตเฉพาะข้อมูลจำลองในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่มีการส่งอีเมลหรือแก้ Google Sheets จริง
-  </div>
-
   <!-- ===================== แถบนำทางหลัก (Sticky Header) ===================== -->
   <header class="bg-gradient-to-r from-craNavy via-craBlue to-[#153673] text-white shadow-lg sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -127,10 +122,7 @@
       </div>
       <div class="flex flex-col items-center gap-3 pt-1">
         <div id="googleBtnSlot" class="min-h-[44px] flex items-center justify-center"></div>
-        <button id="btnDemoPreview" type="button" class="px-5 py-2.5 rounded-2xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors">
-          ทดลองดูตัวอย่างหน้าจอ (Demo Preview)
-        </button>
-        <p class="text-[11px] text-slate-400">ปุ่ม Demo Preview ใช้ข้อมูลจำลองในเครื่องเท่านั้น ไม่มีการเชื่อมต่อ Google Sheets หรือส่งอีเมลจริง</p>
+        <p class="text-[11px] text-slate-400">เฉพาะบัญชีผู้ดูแลระบบที่กำหนดไว้เท่านั้น</p>
       </div>
     </section>
 
@@ -582,7 +574,6 @@
         GAS_API_URL: 'https://script.google.com/macros/s/AKfycbzdeUJ8pJLayyiYbZb5Hj6-iKPFSPl3wff1ph9ToFzZSQnljlHmpFnnUBME-qghzzw5/exec',
         GOOGLE_CLIENT_ID: '795713089801-t8qofs73v5hasohp3a0n06jqrt12bled.apps.googleusercontent.com',
         AUTH_STORAGE_KEY: 'CRA_JOBFAIR_2027_AUTH_SESSION',
-        DEMO_ADMIN_KEY: 'CRA_JOBFAIR_2027_ADMIN_DEMO_V1',
         MAX_LOGO_BYTES: 2.5 * 1024 * 1024,
       };
 
@@ -632,7 +623,6 @@
       const BOOTH_BY_ID = Object.fromEntries(BOOTHS.map((b) => [b.id, b]));
 
       const state = {
-        isDemoMode: false,
         idToken: '',
         admin: null,
         bookings: [],
@@ -726,7 +716,7 @@
         return m ? m[1] : '';
       }
       function fetchLogoDataUrl(fileId) {
-        if (!fileId || !HAS_GAS_API || state.isDemoMode) return Promise.resolve('');
+        if (!fileId || !HAS_GAS_API) return Promise.resolve('');
         if (logoProxyCache[fileId]) return logoProxyCache[fileId];
         logoProxyCache[fileId] = fetch(`${CONFIG.GAS_API_URL}?action=getLogo&id=${encodeURIComponent(fileId)}`)
           .then((r) => r.json())
@@ -800,76 +790,12 @@
       }
       function saveAuthSession(user, idToken) {
         try {
-          if (user && idToken && idToken !== 'DEMO_ADMIN') {
+          if (user && idToken) {
             localStorage.setItem(CONFIG.AUTH_STORAGE_KEY, JSON.stringify({ user, idToken, savedAt: Date.now() }));
           }
         } catch (_) {}
       }
       function clearAuthSession() { try { localStorage.removeItem(CONFIG.AUTH_STORAGE_KEY); } catch (_) {} }
-
-      function seedDemoAdminDb() {
-        const now = Date.now();
-        const bookings = [
-          {
-            bookingId: 'JOB27-001-H05', boothId: 'H05', zoneCode: 'H', sizeText: '2×2 ม.', status: 'ยืนยันแล้ว',
-            userEmail: 'hr@samplehospital.co.th', companyName: 'โรงพยาบาลตัวอย่างสุขใจ', orgType: 'H: โรงพยาบาลรัฐและเอกชน',
-            contactFullName: 'นางสาวณัฐริกา ใจดี', position: 'HR Manager', phone: '081-234-5678', lineId: 'nat_hr',
-            staffCount: 4, extraChairCount: 2, extraChairNote: 'ขอเพิ่ม 2 ตัว (รวม 5 ตัว)',
-            inviteAttn: 'ผู้อำนวยการฝ่ายทรัพยากรบุคคล โรงพยาบาลตัวอย่างสุขใจ', inviteDelivery: 'อีเมล: hr@samplehospital.co.th',
-            parkingRequest: 'จอง (2 คัน)', carPlates: '1กข 2570 กรุงเทพมหานคร, 2ขค 8899 นนทบุรี', pdpaConsent: 'ยินยอม',
-            logoUrl: '', timestamp: new Date(now - 26 * 3600000).toISOString(), holdExpiresAt: '', confirmedBy: 'admin@cra.ac.th', confirmedAt: new Date(now - 20 * 3600000).toISOString(), adminNote: 'เอกสารครบถ้วน',
-          },
-          {
-            bookingId: 'JOB27-002-A03', boothId: 'A03', zoneCode: 'A', sizeText: '2×2 ม.', status: 'ติดจอง 48 ชม.',
-            userEmail: 'talent@healthtech.example', companyName: 'บริษัท เมดดาต้า เทคโนโลยี จำกัด', orgType: 'A: เทคโนโลยี/ดาต้า/วิจัย/อาหาร',
-            contactFullName: 'นายธนกร พัฒนา', position: 'People Operations', phone: '089-555-0199', lineId: 'thanakorn.m',
-            staffCount: 3, extraChairCount: 0, extraChairNote: 'ไม่ขอเพิ่ม (ใช้ 3 ตัวมาตรฐาน)',
-            inviteAttn: 'ประธานเจ้าหน้าที่บริหาร บริษัท เมดดาต้า เทคโนโลยี จำกัด', inviteDelivery: 'ไปรษณีย์: 99 อาคารนวัตกรรม ถ.แจ้งวัฒนะ หลักสี่ กรุงเทพฯ 10210',
-            parkingRequest: 'จอง (1 คัน)', carPlates: '4กก 4455 กรุงเทพมหานคร', pdpaConsent: 'ยินยอม',
-            logoUrl: '', timestamp: new Date(now - 41 * 3600000).toISOString(), holdExpiresAt: new Date(now + 7 * 3600000).toISOString(), confirmedBy: '', confirmedAt: '', adminNote: '',
-          },
-          {
-            bookingId: 'JOB27-003-B01', boothId: 'B01', zoneCode: 'B', sizeText: '6×2 ม.', status: 'ติดจอง 48 ชม.',
-            userEmail: 'partner@medalliance.example', companyName: 'MedAlliance Partner Group', orgType: 'B: พาร์ทเนอร์ของงาน (PIN)',
-            contactFullName: 'นางสาวปาริชาติ กิตติพงศ์', position: 'Corporate Relations', phone: '062-111-2233', lineId: 'pari_med',
-            staffCount: 6, extraChairCount: 5, extraChairNote: 'ขอเพิ่ม 5 ตัว (รวม 8 ตัว)',
-            inviteAttn: 'กรรมการผู้จัดการ MedAlliance Partner Group', inviteDelivery: 'อีเมล: partner@medalliance.example',
-            parkingRequest: 'จอง (2 คัน)', carPlates: '9กพ 1001 กรุงเทพมหานคร, 9กพ 1002 กรุงเทพมหานคร', pdpaConsent: 'ยินยอม',
-            logoUrl: '', timestamp: new Date(now - 3 * 3600000).toISOString(), holdExpiresAt: new Date(now + 45 * 3600000).toISOString(), confirmedBy: '', confirmedAt: '', adminNote: '',
-          },
-          {
-            bookingId: 'JOB27-004-E02', boothId: 'E02', zoneCode: 'E', sizeText: '2×2 ม.', status: 'หลุดจอง',
-            userEmail: 'edu@studyglobal.example', companyName: 'StudyGlobal Center', orgType: 'E: ศึกษาต่อต่างประเทศ/แนะแนว',
-            contactFullName: 'นายวรเมธ วงศ์ดี', position: 'Counselor', phone: '085-777-3344', lineId: 'woramet_sg',
-            staffCount: 2, extraChairCount: 0, extraChairNote: 'ไม่ขอเพิ่ม (ใช้ 3 ตัวมาตรฐาน)',
-            inviteAttn: 'ผู้จัดการ StudyGlobal Center', inviteDelivery: 'อีเมล: edu@studyglobal.example',
-            parkingRequest: 'ไม่จอง', carPlates: '-', pdpaConsent: 'ยินยอม',
-            logoUrl: '', timestamp: new Date(now - 72 * 3600000).toISOString(), holdExpiresAt: new Date(now - 24 * 3600000).toISOString(), confirmedBy: '', confirmedAt: '', adminNote: 'ครบกำหนด 48 ชม.',
-          },
-        ];
-        const boothsMap = {};
-        BOOTHS.forEach((b) => {
-          boothsMap[b.id] = { id: b.id, zone: b.zone, sizeText: b.sizeText, status: ZONES[b.zone].bookable ? 'AVAILABLE' : 'LOCKED', displayName: '', shortText: '', logoUrl: '', logoFileId: '', hasActiveBooking: false };
-        });
-        boothsMap['H05'] = Object.assign(boothsMap['H05'], { status: 'CONFIRMED', displayName: 'โรงพยาบาลตัวอย่างสุขใจ', shortText: 'ตัวอย่างสุขใจ', hasActiveBooking: true });
-        boothsMap['A03'] = Object.assign(boothsMap['A03'], { status: 'HELD', displayName: 'บริษัท เมดดาต้า เทคโนโลยี จำกัด', shortText: 'เมดดาต้า', hasActiveBooking: true });
-        boothsMap['B01'] = Object.assign(boothsMap['B01'], { status: 'HELD', displayName: 'MedAlliance Partner Group', shortText: 'MedAlliance', hasActiveBooking: true });
-        boothsMap['CRA1'] = Object.assign(boothsMap['CRA1'], { displayName: 'ศูนย์บริการวิชาการ CRA', shortText: 'CRA EDU' });
-
-        const auditLogs = [
-          { timestamp: new Date(now - 3 * 3600000).toISOString(), actor: 'partner@medalliance.example', action: 'CREATE_BOOKING', targetId: 'JOB27-003-B01', detail: 'จองบูธ B01 (6×2 ม.) ด้วย PIN โซน B' },
-          { timestamp: new Date(now - 20 * 3600000).toISOString(), actor: 'admin@cra.ac.th', action: 'APPROVE_BOOKING', targetId: 'JOB27-001-H05', detail: 'ยืนยันบูธ H05 (โรงพยาบาลตัวอย่างสุขใจ)' },
-          { timestamp: new Date(now - 24 * 3600000).toISOString(), actor: 'SYSTEM_TRIGGER', action: 'AUTO_EXPIRE', targetId: 'JOB27-004-E02', detail: 'ปล่อยบูธ E02 เนื่องจากเกินกำหนด 48 ชม.' },
-        ];
-        return { bookings, boothsMap, auditLogs };
-      }
-      function loadDemoDb() {
-        try { const raw = localStorage.getItem(CONFIG.DEMO_ADMIN_KEY); if (raw) return JSON.parse(raw); } catch (_) {}
-        const seeded = seedDemoAdminDb();
-        saveDemoDb(seeded);
-        return seeded;
-      }
-      function saveDemoDb(db) { try { localStorage.setItem(CONFIG.DEMO_ADMIN_KEY, JSON.stringify(db)); } catch (_) {} }
 
       // --- ควบคุมหน้าจอหลัก ---
       function showScreen(name) {
@@ -883,10 +809,6 @@
 
       // --- Auth Initialization ---
       function initAuth() {
-        if (!HAS_GAS_API || !HAS_GOOGLE_CLIENT) {
-          startDemoPreview();
-          return;
-        }
         const cached = loadAuthSession();
         if (cached && cached.idToken) {
           state.idToken = cached.idToken;
@@ -901,8 +823,6 @@
               client_id: CONFIG.GOOGLE_CLIENT_ID,
               callback: (res) => {
                 if (!res || !res.credential) return;
-                state.isDemoMode = false;
-                document.getElementById('demoBanner').classList.add('hidden');
                 state.idToken = res.credential;
                 fetchAdminDashboard(false);
               },
@@ -914,22 +834,6 @@
         }, 200);
         setTimeout(() => clearInterval(waitGsi), 10000);
       }
-
-      function startDemoPreview() {
-        state.isDemoMode = true;
-        state.idToken = 'DEMO_ADMIN';
-        state.admin = { name: 'ผู้ดูแลระบบจำลอง (Demo Admin)', email: 'demo.admin@cra.ac.th', picture: 'https://placehold.co/64x64/0f2d6b/ffffff?text=A' };
-        document.getElementById('demoBanner').classList.remove('hidden');
-        const db = loadDemoDb();
-        state.bookings = db.bookings;
-        state.boothsMap = db.boothsMap;
-        state.auditLogs = db.auditLogs;
-        state.settingsSummary = { bookingOpen: true, holdHours: 48 };
-        showScreen('adminDashboard');
-        renderAll();
-      }
-
-      document.getElementById('btnDemoPreview').addEventListener('click', startDemoPreview);
 
       async function callAdminApi(op, extraPayload = {}) {
         const res = await fetch(CONFIG.GAS_API_URL, {
@@ -945,15 +849,6 @@
       }
 
       async function fetchAdminDashboard(silentFromCache) {
-        if (state.isDemoMode) {
-          const db = loadDemoDb();
-          state.bookings = db.bookings;
-          state.boothsMap = db.boothsMap;
-          state.auditLogs = db.auditLogs;
-          showScreen('adminDashboard');
-          renderAll();
-          return;
-        }
         showScreen('loadingSkeleton');
         try {
           const data = await callAdminApi('listBookings');
@@ -993,11 +888,9 @@
 
       function logout() {
         if (state.countdownTimer) { clearInterval(state.countdownTimer); state.countdownTimer = null; }
-        if (!state.isDemoMode) clearAuthSession();
-        state.isDemoMode = false;
+        clearAuthSession();
         state.idToken = '';
         state.admin = null;
-        document.getElementById('demoBanner').classList.add('hidden');
         showScreen('loginGate');
         showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
       }
@@ -1571,26 +1464,6 @@
         btn.disabled = true;
         btn.textContent = 'กำลังยืนยัน...';
         try {
-          if (state.isDemoMode) {
-            const db = loadDemoDb();
-            const tb = db.bookings.find((x) => x.bookingId === b.bookingId);
-            if (tb) {
-              tb.status = 'ยืนยันแล้ว';
-              tb.confirmedBy = state.admin.email;
-              tb.confirmedAt = new Date().toISOString();
-              tb.adminNote = note;
-            }
-            if (db.boothsMap[b.boothId]) {
-              db.boothsMap[b.boothId].status = 'CONFIRMED';
-              db.boothsMap[b.boothId].displayName = b.companyName;
-            }
-            db.auditLogs.unshift({ timestamp: new Date().toISOString(), actor: state.admin.email, action: 'APPROVE_BOOKING', targetId: b.bookingId, detail: `ยืนยันบูธ ${b.boothId} (${b.companyName}) [DEMO]` });
-            saveDemoDb(db);
-            closeApprove();
-            fetchAdminDashboard(true);
-            showToast(`ยืนยันบูธ ${b.boothId} เรียบร้อยแล้ว (Demo Mode)`, 'success');
-            return;
-          }
           const res = await callAdminApi('approve', { bookingId: b.bookingId, note });
           if (!res.ok) throw new Error(res.error || 'ยืนยันไม่สำเร็จ');
           closeApprove();
@@ -1634,25 +1507,6 @@
         btn.disabled = true;
         btn.textContent = 'กำลังยกเลิก...';
         try {
-          if (state.isDemoMode) {
-            const db = loadDemoDb();
-            const tb = db.bookings.find((x) => x.bookingId === b.bookingId);
-            if (tb) { tb.status = 'ยกเลิก'; tb.adminNote = reason; }
-            const meta = getBoothMeta(b.boothId);
-            if (db.boothsMap[b.boothId]) {
-              db.boothsMap[b.boothId].status = meta.zone.bookable ? 'AVAILABLE' : 'LOCKED';
-              db.boothsMap[b.boothId].displayName = '';
-              db.boothsMap[b.boothId].shortText = '';
-              db.boothsMap[b.boothId].logoUrl = '';
-              db.boothsMap[b.boothId].hasActiveBooking = false;
-            }
-            db.auditLogs.unshift({ timestamp: new Date().toISOString(), actor: state.admin.email, action: 'REJECT_BOOKING', targetId: b.bookingId, detail: `คืนบูธ ${b.boothId}: ${reason} [DEMO]` });
-            saveDemoDb(db);
-            closeReject();
-            fetchAdminDashboard(true);
-            showToast(`ยกเลิกและคืนบูธ ${b.boothId} แล้ว (Demo Mode)`, 'info');
-            return;
-          }
           const res = await callAdminApi('reject', { bookingId: b.bookingId, reason });
           if (!res.ok) throw new Error(res.error || 'ยกเลิกไม่สำเร็จ');
           closeReject();
@@ -1723,19 +1577,6 @@
         const btn = document.getElementById('btnSaveSpecial');
         btn.disabled = true;
         try {
-          if (state.isDemoMode) {
-            const db = loadDemoDb();
-            db.boothsMap[boothId] = db.boothsMap[boothId] || { id: boothId, zone: BOOTH_BY_ID[boothId].zone, status: 'LOCKED' };
-            db.boothsMap[boothId].displayName = displayName;
-            db.boothsMap[boothId].shortText = shortText;
-            if (state.specialClearLogo) { db.boothsMap[boothId].logoUrl = ''; db.boothsMap[boothId].logoFileId = ''; }
-            if (state.specialLogoData) { db.boothsMap[boothId].logoUrl = state.specialLogoData.base64Data; }
-            saveDemoDb(db);
-            closeSpecial();
-            fetchAdminDashboard(true);
-            showToast(`อัปเดตพื้นที่ ${boothId} แล้ว (Demo Mode)`, 'success');
-            return;
-          }
           const res = await callAdminApi('updateSpecialBooth', {
             boothId, displayName, shortText, logo: state.specialLogoData, clearLogo: state.specialClearLogo,
           });
@@ -1752,7 +1593,6 @@
 
       // --- ปุ่มเครื่องมือ: ปล่อยบูธหมดอายุ / ซิงก์ผัง / ส่งออก CSV ---
       document.getElementById('btnReleaseExpired').addEventListener('click', async () => {
-        if (state.isDemoMode) { showToast('ในโหมด Demo ไม่มีการเรียก Trigger จริง', 'info'); return; }
         const btn = document.getElementById('btnReleaseExpired');
         btn.disabled = true;
         try {
@@ -1765,7 +1605,6 @@
       });
 
       document.getElementById('btnSyncBooths').addEventListener('click', async () => {
-        if (state.isDemoMode) { showToast('ในโหมด Demo ไม่มีการซิงก์ชีตจริง', 'info'); return; }
         const btn = document.getElementById('btnSyncBooths');
         btn.disabled = true;
         try {
