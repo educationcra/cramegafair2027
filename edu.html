@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>11 หลักสูตรราชวิทยาลัยจุฬาภรณ์ &amp; เส้นทางอาชีพ — CRA MEGA FAIR 2027</title>
-  <meta name="description" content="สำรวจทั้ง 11 หลักสูตรระดับปริญญาตรีของราชวิทยาลัยจุฬาภรณ์ เรียนจบแล้วทำงานอะไรได้บ้าง พร้อมแนะนำโซนบูธที่ควรแวะในงาน CRA Job Fair 2027" />
+  <title>11 หลักสูตรและสายอาชีพ — CRA MEGA FAIR 2027</title>
+  <meta name="description" content="สำรวจ 11 หลักสูตรระดับปริญญาตรีของราชวิทยาลัยจุฬาภรณ์ แนวทางสายอาชีพหลังสำเร็จการศึกษา และโซนบูธที่แนะนำในงาน CRA Job Fair 2027" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,189 +41,139 @@
     .hero-pattern {
       background-image:
         radial-gradient(circle at 12% 20%, rgba(242, 92, 36, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 88% 15%, rgba(84, 159, 218, 0.28) 0%, transparent 38%),
-        linear-gradient(135deg, #0b2254 0%, #0f2d6b 48%, #1b3d7a 100%);
+        radial-gradient(circle at 88% 15%, rgba(84, 159, 218, 0.26) 0%, transparent 38%),
+        linear-gradient(135deg, #0b2254 0%, #0f2d6b 46%, #1b3d7a 100%);
     }
     .grid-overlay {
       background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
       background-size: 36px 36px;
     }
-    @keyframes ringPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(242, 92, 36, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(242, 92, 36, 0); }
-    }
-    .program-highlight { animation: ringPulse 2s ease-in-out 2; border-color: #f25c24 !important; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- ===================== แถบนำทางหลัก (Sticky Navbar) ===================== -->
-  <header class="sticky top-0 z-40 bg-craNavy/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+  <!-- ===================== แถบนำทางหลัก (Sticky Header) ===================== -->
+  <header class="bg-gradient-to-r from-craNavy via-craBlue to-[#153673] text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
           <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" aria-hidden="true">
             <path d="M6 15C12 13 18 14 24 18C30 14 36 13 42 15V34C36 32 30 33 24 37C18 33 12 32 6 34V15Z" stroke="white" stroke-width="2.6" stroke-linejoin="round"/>
             <path d="M24 18V37" stroke="#f25c24" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="29" cy="21" r="7" fill="#0f2d6b" fill-opacity="0.72" stroke="#f25c24" stroke-width="2.8"/>
+            <circle cx="29" cy="21" r="7" fill="#0f2d6b" fill-opacity="0.7" stroke="#f25c24" stroke-width="2.8"/>
             <path d="M34 26L40 32" stroke="#f25c24" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="text-sm sm:text-base font-extrabold tracking-tight">CRA MEGA FAIR <span class="text-craOrangeLight">2027</span></div>
-          <div class="text-[10px] text-blue-200 hidden sm:block">11 หลักสูตร &amp; เส้นทางอาชีพราชวิทยาลัยจุฬาภรณ์</div>
+          <div class="text-sm sm:text-base font-extrabold group-hover:text-orange-200 transition-colors">
+            CRA MEGA FAIR <span class="text-craOrangeLight">2027</span>
+          </div>
+          <div class="text-[11px] text-blue-200">11 หลักสูตร &amp; แนวทางสายอาชีพ</div>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 text-xs sm:text-sm font-semibold text-blue-100">
-        <a href="index.html" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">หน้าหลัก</a>
-        <a href="index.html#floorplan" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">ผังบูธ Job Fair</a>
-        <a href="usercomjob.html" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">สถานะการจอง</a>
+      <nav class="flex items-center gap-2 text-xs font-semibold">
+        <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">หน้าหลัก</a>
+        <a href="index.html#floorplan" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">ผังบูธ</a>
+        <a href="resjob.html" class="px-3 py-1.5 rounded-xl bg-craOrange hover:bg-orange-600 text-white shadow-sm transition-colors">จองบูธออกงาน</a>
       </nav>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="resjob.html" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-craOrange hover:bg-orange-600 text-white text-xs font-extrabold shadow-md transition-all">
-          <span>จองบูธออกงาน</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-        <button id="btnMobileMenu" type="button" aria-label="เปิดเมนู" class="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobileMenuPanel" class="hidden md:hidden bg-[#0b2254] border-t border-white/10 px-4 py-3 space-y-1.5 text-sm font-semibold">
-      <a href="index.html" class="block px-3 py-2 rounded-xl hover:bg-white/10">หน้าหลัก</a>
-      <a href="index.html#floorplan" class="block px-3 py-2 rounded-xl hover:bg-white/10">ผังบูธ Job Fair</a>
-      <a href="usercomjob.html" class="block px-3 py-2 rounded-xl hover:bg-white/10">สถานะการจอง</a>
     </div>
   </header>
 
-  <main class="flex-1">
-    <!-- ===================== Hero Section ===================== -->
-    <section class="relative hero-pattern text-white overflow-hidden">
-      <div class="absolute inset-0 grid-overlay opacity-55 pointer-events-none"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-16 text-center space-y-5">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-orange-200">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 10L12 5 2 10l10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-          <span>CRA Education &amp; Career Guide</span>
-        </span>
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
-          11 หลักสูตรราชวิทยาลัยจุฬาภรณ์<br class="hidden sm:inline" />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-craOrangeLight to-amber-300">เรียนจบแล้วทำงานอะไรได้บ้าง?</span>
-        </h1>
-        <p class="text-sm sm:text-base text-blue-100/90 max-w-3xl mx-auto leading-relaxed">
-          รู้จักเส้นทางอาชีพของทั้ง <strong>11 หลักสูตรสายวิทยาศาสตร์สุขภาพ เทคโนโลยี และวิศวกรรม</strong> จาก 6 คณะ พร้อมแนะนำ <strong>โซนบูธภายในงาน CRA Job Fair 2027</strong> ที่ตรงสายที่สุดสำหรับคุณ
-        </p>
+  <!-- ===================== Hero Section ===================== -->
+  <section class="relative hero-pattern text-white overflow-hidden">
+    <div class="absolute inset-0 grid-overlay opacity-50 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center space-y-4">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-orange-200">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 10L12 5 2 10l10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        <span>CRA Education &amp; Career Pathways</span>
+      </span>
 
-        <!-- แถบสถิติย่อ -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto pt-2">
-          <div class="bg-white/10 border border-white/20 rounded-2xl py-3 px-2 backdrop-blur">
-            <div class="text-xl sm:text-2xl font-extrabold text-white">11</div>
-            <div class="text-[11px] text-blue-200 font-semibold">หลักสูตร ป.ตรี</div>
-          </div>
-          <div class="bg-white/10 border border-white/20 rounded-2xl py-3 px-2 backdrop-blur">
-            <div class="text-xl sm:text-2xl font-extrabold text-orange-300">6</div>
-            <div class="text-[11px] text-blue-200 font-semibold">คณะชั้นนำ</div>
-          </div>
-          <div class="bg-white/10 border border-white/20 rounded-2xl py-3 px-2 backdrop-blur">
-            <div class="text-xl sm:text-2xl font-extrabold text-emerald-300" id="liveConfirmedCount">--</div>
-            <div class="text-[11px] text-blue-200 font-semibold">องค์กรยืนยันร่วมงาน</div>
-          </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        11 หลักสูตรราชวิทยาลัยจุฬาภรณ์<br class="hidden sm:inline" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-craOrangeLight to-amber-300">เรียนจบแล้วทำงานอะไรได้บ้าง?</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-blue-100/90 max-w-2xl mx-auto leading-relaxed">
+        สำรวจสายอาชีพในอนาคตของทุกหลักสูตร พร้อมคำแนะนำโซนบูธที่ควรแวะชมในงาน <strong>CRA Job Fair 2027</strong> (อัปเดตข้อมูลสดได้จากแท็บ <code>Edu_Programs</code> ใน Google Sheets)
+      </p>
+
+      <!-- แถบสถิติย่อ -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto pt-2">
+        <div class="bg-white/10 border border-white/20 rounded-2xl py-3 px-2 backdrop-blur">
+          <div id="statProgramCount" class="text-xl sm:text-2xl font-extrabold text-white">11</div>
+          <div class="text-[11px] text-blue-200 font-semibold">หลักสูตร ป.ตรี</div>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl py-3 px-2 backdrop-blur">
+          <div id="statFacultyCount" class="text-xl sm:text-2xl font-extrabold text-orange-300">6</div>
+          <div class="text-[11px] text-blue-200 font-semibold">คณะชั้นนำ</div>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl py-3 px-2 backdrop-blur">
+          <div class="text-xl sm:text-2xl font-extrabold text-emerald-300" id="liveConfirmedCount">--</div>
+          <div class="text-[11px] text-blue-200 font-semibold">องค์กรยืนยันร่วมงาน</div>
         </div>
       </div>
-      <div class="h-6 bg-slate-50 rounded-t-[2rem] -mb-px relative z-10"></div>
-    </section>
+    </div>
+    <div class="h-6 bg-slate-50 rounded-t-[2rem] -mb-px relative z-10"></div>
+  </section>
 
-    <!-- ===================== แถบค้นหา & ตัวกรองหลักสูตร ===================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-4 relative z-20 space-y-4">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <div class="md:col-span-6 relative">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-            <input id="programSearch" type="search" placeholder="ค้นหาชื่อหลักสูตร, คณะ หรืออาชีพที่อยากทำ เช่น AI, รังสี, อาหาร, พยาบาล..." class="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40 focus:border-craOrange" />
-          </div>
-          <div class="md:col-span-4">
-            <select id="facultyFilter" aria-label="กรองตามคณะ" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
-              <option value="ALL">ทุกคณะ (6 คณะ • 11 หลักสูตร)</option>
-              <option value="คณะแพทยศาสตร์ศรีสวางควัฒน">คณะแพทยศาสตร์ศรีสวางควัฒน (2)</option>
-              <option value="คณะพยาบาลศาสตร์อัครราชกุมารี">คณะพยาบาลศาสตร์อัครราชกุมารี (3)</option>
-              <option value="คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ">คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ (3)</option>
-              <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์ (1)</option>
-              <option value="คณะวิศวกรรมศาสตร์">คณะวิศวกรรมศาสตร์ (1)</option>
-              <option value="คณะนวัตกรรมอาหารและโภชนาการ">คณะนวัตกรรมอาหารและโภชนาการ (1)</option>
-            </select>
-          </div>
-          <div class="md:col-span-2 text-right">
-            <button id="btnResetFilters" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">ล้างตัวกรอง</button>
-          </div>
+  <!-- ===================== พื้นที่เนื้อหาหลัก ===================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6">
+
+    <!-- แถบค้นหา & ตัวกรอง -->
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="ค้นหาชื่อหลักสูตร, คณะ, สายอาชีพ..." class="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40 focus:border-craOrange" />
         </div>
-
-        <!-- กรองตามโซนบูธ Job Fair ที่แนะนำ -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-xs">
-          <span class="font-bold text-slate-500 mr-1">กรองตามโซนบูธที่ตรงสาย:</span>
-          <button type="button" data-zone="ALL" class="zone-chip px-3 py-1.5 rounded-full bg-craNavy text-white font-bold transition-colors">ทุกโซน</button>
-          <button type="button" data-zone="H" class="zone-chip px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-craBlue"></span>โซน H โรงพยาบาล</button>
-          <button type="button" data-zone="A" class="zone-chip px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-craOrange"></span>โซน A เทค/ดาต้า/อาหาร</button>
-          <button type="button" data-zone="T" class="zone-chip px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-craGreen"></span>โซน T Healthcare/รัฐ</button>
-          <button type="button" data-zone="E" class="zone-chip px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-craPink"></span>โซน E ศึกษาต่อ/แนะแนว</button>
-          <button type="button" data-zone="S" class="zone-chip px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-craRed"></span>โซน S สปอนเซอร์</button>
+        <div class="md:col-span-4">
+          <select id="facultyFilter" aria-label="กรองตามคณะ" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
+            <option value="ALL">ทุกคณะ (6 คณะ • 11 หลักสูตร)</option>
+          </select>
+        </div>
+        <div class="md:col-span-3">
+          <select id="zoneFilter" aria-label="กรองตามโซนบูธที่แนะนำ" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
+            <option value="ALL">ทุกโซนบูธที่แนะนำ</option>
+            <option value="H">โซน H: โรงพยาบาลรัฐและเอกชน</option>
+            <option value="A">โซน A: เทคโนโลยี/ดาต้า/วิจัย/อาหาร</option>
+            <option value="T">โซน T: Healthcare/รัฐ-เอกชน</option>
+            <option value="E">โซน E: ศึกษาต่อ/แนะแนวอาชีพ</option>
+            <option value="S">โซน S: สปอนเซอร์</option>
+          </select>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
-        <span id="resultCountLabel">แสดงทั้งหมด 11 หลักสูตร</span>
-        <span id="liveZoneSyncText">กำลังตรวจสอบองค์กรที่เข้าร่วมตามโซน...</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1">
+        <span id="liveZoneSyncText">กำลังเชื่อมต่อข้อมูลองค์กรและหลักสูตรล่าสุด...</span>
+        <span id="resultCountText" class="font-bold text-craNavy">แสดง 11 หลักสูตร</span>
       </div>
     </section>
 
-    <!-- ===================== กริดการ์ดทั้ง 11 หลักสูตร ===================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-12">
-      <div id="programsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      <div id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-2 mt-4">
-        <p class="text-sm font-bold text-slate-700">ไม่พบหลักสูตรที่ตรงกับคำค้นหา</p>
-        <p class="text-xs text-slate-400">ลองใช้คำค้นหาที่กว้างขึ้น หรือกดปุ่ม “ล้างตัวกรอง”</p>
-      </div>
-    </section>
+    <!-- กริดการ์ดหลักสูตร -->
+    <section id="programsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></section>
 
-    <!-- ===================== แถบเคล็ดลับเตรียมตัวเดินงาน + ปุ่มรับสมัครศึกษาต่อ ===================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 space-y-5">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-craOrange border border-orange-200 text-xs font-extrabold">
-            Tips for Students &amp; Visitors
+    <!-- ไม่พบผลการค้นหา -->
+    <div id="emptyResult" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-2">
+      <div class="text-sm font-bold text-slate-700">ไม่พบหลักสูตรที่ตรงกับคำค้นหา</div>
+      <button id="btnResetFilters" type="button" class="px-4 py-2 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-bold">ล้างตัวกรองทั้งหมด</button>
+    </div>
+
+    <!-- แบนเนอร์เชิญชวนดูแผนผังงาน -->
+    <section class="bg-gradient-to-br from-craNavy via-craBlue to-[#153673] rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-8 space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-orange-200">
+            Unlock Your Career. Expand Your Mind.
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-craNavy">เตรียมตัวให้พร้อมก่อนมาพบองค์กรชั้นนำในงาน</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
-              <div class="w-8 h-8 rounded-xl bg-blue-100 text-craNavy flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 4h7l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
-              </div>
-              <div class="font-extrabold text-slate-800">เตรียม CV / Resume</div>
-              <p class="text-slate-500 leading-relaxed">พกทั้งฉบับพิมพ์และไฟล์ PDF บนมือถือ หรือ QR Portfolio เพื่อยื่นสมัครได้ทันที</p>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
-              <div class="w-8 h-8 rounded-xl bg-orange-100 text-craOrange flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.4-2.7A1 1 0 013 16.4V5.6a1 1 0 011.4-.9L9 7m0 13l6-3m-6 3V7m6 10l5.6 2.8a1 1 0 001.4-.9V8.1a1 1 0 00-.6-.9L15 5m0 12V5m0 0L9 7"/></svg>
-              </div>
-              <div class="font-extrabold text-slate-800">ปักหมุดโซนบูธ</div>
-              <p class="text-slate-500 leading-relaxed">ดูสีโซนที่แนะนำในแต่ละหลักสูตรเพื่อวางแผนเดินคุยกับโรงพยาบาลและบริษัทเป้าหมาย</p>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
-              <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c-2.2-1.6-5.2-2-8-1.3v12.5c2.8-.7 5.8-.3 8 1.3 2.2-1.6 5.2-2 8-1.3V5.2c-2.8-.7-5.8-.3-8 1.3zM12 6.5V19"/></svg>
-              </div>
-              <div class="font-extrabold text-slate-800">แวะโซน Book Fair</div>
-              <p class="text-slate-500 leading-relaxed">เลือกหาตำราเรียนสายสุขภาพ และช่วยลงทะเบียนรายชื่อหนังสือเข้าห้องสมุดร่วมกัน</p>
-            </div>
-          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold leading-tight">
+            พร้อมพบปะองค์กรชั้นนำในงาน CRA Job Fair 2027 หรือยัง?
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+            วันพุธที่ 3 กุมภาพันธ์ 2570 ณ ห้องประชุม Convention Hall อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์ — ดูแผนผังบูธและเตรียม CV/Resume ของคุณให้พร้อม!
+          </p>
         </div>
-        <div class="lg:col-span-4 flex flex-col gap-3">
-          <a href="https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php" target="_blank" rel="noopener"
-             class="w-full py-3.5 px-5 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold text-center shadow-md transition-colors">
-            ระบบรับสมัครนักศึกษาใหม่ (CRA) ↗
-          </a>
+        <div class="lg:col-span-4 flex flex-col justify-center gap-3">
           <a href="index.html#floorplan"
              class="w-full py-3.5 px-5 rounded-2xl bg-craOrange hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold text-center shadow-md transition-colors">
             ดูแผนผังงาน Job Fair 2027 →
@@ -240,65 +190,54 @@
         <div class="flex items-start gap-3 min-w-0">
           <div id="pmIconWrap" class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0"></div>
           <div class="min-w-0">
-            <span id="pmFaculty" class="text-[11px] font-bold text-orange-200 block"></span>
-            <h3 id="pmTitle" class="text-base sm:text-lg font-extrabold leading-snug mt-0.5">-</h3>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold">
+              <span id="pmFaculty" class="px-2.5 py-0.5 rounded-full bg-white/15 text-orange-200">-</span>
+              <span id="pmDuration" class="px-2 py-0.5 rounded-full bg-white/15 text-white">-</span>
+            </div>
+            <h3 id="pmTitle" class="text-base sm:text-lg font-extrabold leading-snug mt-1">-</h3>
             <p id="pmEnglish" class="text-[11px] text-blue-200 mt-0.5"></p>
           </div>
         </div>
         <button id="btnCloseProgramModal" type="button" aria-label="ปิดหน้าต่าง" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold shrink-0">✕</button>
       </div>
 
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm">
-        <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <span id="pmDegreeBadge" class="px-3 py-1 rounded-full bg-blue-50 text-craNavy border border-blue-200"></span>
-          <span id="pmDurationBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200"></span>
-        </div>
-
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
         <div class="space-y-1.5">
-          <h4 class="text-xs font-extrabold text-craNavy uppercase tracking-wide">จุดเด่นของหลักสูตร</h4>
+          <div class="text-xs font-extrabold text-craNavy uppercase tracking-wide">จุดเด่นของหลักสูตร</div>
           <p id="pmOverview" class="text-slate-600 leading-relaxed"></p>
         </div>
 
         <div class="space-y-2">
-          <h4 class="text-xs font-extrabold text-craNavy uppercase tracking-wide">เรียนจบแล้วทำงานอะไรได้บ้าง?</h4>
-          <ul id="pmCareers" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></ul>
+          <div class="text-xs font-extrabold text-craNavy uppercase tracking-wide">แนวทางสายอาชีพหลังสำเร็จการศึกษา</div>
+          <ul id="pmCareers" class="space-y-1.5"></ul>
         </div>
 
-        <div class="space-y-2 pt-1 border-t border-slate-100">
-          <h4 class="text-xs font-extrabold text-craNavy uppercase tracking-wide">โซนบูธที่แนะนำให้แวะในงาน CRA Job Fair 2027</h4>
-          <div id="pmZones" class="flex flex-wrap gap-2"></div>
-          <div id="pmExhibitorsBox" class="hidden pt-2 space-y-1.5">
-            <div class="text-[11px] font-bold text-slate-500">องค์กรที่ยืนยันเข้าร่วมแล้วในโซนที่ตรงสาย:</div>
-            <div id="pmExhibitorsList" class="flex flex-wrap gap-1.5"></div>
-          </div>
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-craNavy uppercase tracking-wide">โซนบูธที่แนะนำในงาน CRA Job Fair 2027</div>
+          <div id="pmZones" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="pmExhibitorsBox" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-extrabold text-craNavy">องค์กรที่ยืนยันออกบูธแล้วในโซนที่แนะนำ</div>
+          <div id="pmExhibitorsList" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <button id="btnShareProgram" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700">คัดลอกลิงก์หลักสูตรนี้</button>
         <div class="flex flex-wrap gap-2">
-          <a id="pmOfficialLink" href="https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-craNavy border border-blue-200 text-xs font-bold">ข้อมูลรับสมัคร ↗</a>
+          <a id="pmOfficialLink" href="#" target="_blank" rel="noopener" class="hidden px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-craNavy border border-blue-200 text-xs font-bold">เว็บไซต์หลักสูตร ↗</a>
           <a href="index.html#floorplan" class="px-4 py-2 rounded-xl bg-craOrange hover:bg-orange-600 text-white text-xs font-extrabold shadow-sm">ดูตำแหน่งบูธบนผัง →</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-  <footer class="bg-craNavy text-blue-100 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="text-center sm:text-left">
-        <div class="font-extrabold text-white">CRA MEGA FAIR 2027 — Unlock Your Career. Expand Your Mind.</div>
-        <div class="text-blue-200/80 mt-0.5">วันพุธที่ 3 กุมภาพันธ์ 2570 • ห้องประชุม Convention Hall อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</div>
-      </div>
-      <div class="flex flex-wrap justify-center gap-3 font-semibold">
-        <a href="index.html" class="hover:text-orange-300">หน้าหลัก</a>
-        <a href="resjob.html" class="hover:text-orange-300">จองบูธ</a>
-        <a href="usercomjob.html" class="hover:text-orange-300">สถานะการจอง</a>
-      </div>
-    </div>
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-[11px] text-slate-400">
+    CRA MEGA FAIR 2027 • ราชวิทยาลัยจุฬาภรณ์ • Unlock Your Career. Expand Your Mind.
   </footer>
 
   <!-- ===================== JavaScript Logic ===================== -->
@@ -318,7 +257,30 @@
         S: { code: 'S', short: 'โซน S: สปอนเซอร์', color: '#ed1c24' },
       };
 
-      // รายการทั้ง 11 หลักสูตร (ชื่อหลักสูตรตรงกับหน้า index.html 100% เพื่อรองรับพารามิเตอร์ ?program=...)
+      // คลังไอคอน SVG ตามค่าคอลัมน์ Icon_Key ในแท็บ Edu_Programs
+      const ICON_LIBRARY = {
+        medicine: { bg: 'bg-blue-50', color: 'text-craNavy', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3v5a4 4 0 008 0V3M4 3h4M12 3h4M10 12v3a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>' },
+        data: { bg: 'bg-orange-50', color: 'text-craOrange', svg: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/>' },
+        nursing: { bg: 'bg-rose-50', color: 'text-rose-600', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-9.2-9A5.2 5.2 0 0112 6.8a5.2 5.2 0 019.2 4.7c-1.7 4.4-9.2 9-9.2 9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 12h2.2l1.3-2.5 2.4 5 1.4-2.5H17"/>' },
+        globe: { bg: 'bg-sky-50', color: 'text-sky-700', svg: '<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3a14 14 0 014 9 14 14 0 01-4 9 14 14 0 01-4-9 14 14 0 014-9z"/>' },
+        grad: { bg: 'bg-indigo-50', color: 'text-indigo-700', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M22 10L12 5 2 10l10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8M22 10v5"/>' },
+        radiation: { bg: 'bg-purple-50', color: 'text-purple-700', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="2.2"/><path stroke-linecap="round" d="M12 6.8v2.2M12 15v2.2M7.5 9.4l1.9 1.1M14.6 13.5l1.9 1.1M16.5 9.4l-1.9 1.1M9.4 13.5l-1.9 1.1"/>' },
+        movement: { bg: 'bg-emerald-50', color: 'text-emerald-700', svg: '<circle cx="14.5" cy="4.5" r="1.8"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 11.5l3-2.5 3.5 1.5 2.5 2.5H19M12.5 10.5l-2 4.5 3.5 2 1 4M10.5 15l-3.5 2.5L4.5 19"/>' },
+        ambulance: { bg: 'bg-red-50', color: 'text-craRed', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7V10z"/><circle cx="7" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path stroke-linecap="round" d="M8.5 9.5v4M6.5 11.5h4"/>' },
+        flask: { bg: 'bg-teal-50', color: 'text-teal-700', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.2L4.8 17.5A2 2 0 006.5 20.5h11a2 2 0 001.7-3L14 9.2V3"/><path stroke-linecap="round" d="M7.5 15h9"/>' },
+        biomed: { bg: 'bg-violet-50', color: 'text-violet-700', svg: '<rect x="6" y="6" width="12" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M8.5 12h1.8l1-2 1.4 4 1-2h1.8"/>' },
+        food: { bg: 'bg-amber-50', color: 'text-amber-700', svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>' },
+      };
+
+      const safeHttpUrl = (raw) => {
+        const s = String(raw || '').trim();
+        if (!s || s.includes('apply_bachelor')) return '';
+        return /^https?:\/\//i.test(s) ? s : '';
+      };
+
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+      // ข้อมูลสำรองระหว่างรอโหลดจากแท็บ Edu_Programs (ตัดลิงก์รับสมัครออกแล้ว)
       const PROGRAMS_11 = [
         {
           name: 'แพทยศาสตรบัณฑิต',
@@ -326,9 +288,10 @@
           faculty: 'คณะแพทยศาสตร์ศรีสวางควัฒน',
           degree: 'พ.บ. (ปริญญาตรี)',
           duration: '6 ปี',
+          iconKey: 'medicine',
           iconBg: 'bg-blue-50',
           iconColor: 'text-craNavy',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3v5a4 4 0 008 0V3M4 3h4M12 3h4M10 12v3a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>',
+          icon: ICON_LIBRARY.medicine.svg,
           overview: 'มุ่งผลิตแพทย์ที่มีความรู้ความสามารถทางวิชาการและทักษะทางคลินิกมาตรฐานสากล ผสานการวิจัยและจิตสาธารณะเพื่อพัฒนาคุณภาพชีวิตและระบบสาธารณสุขของประเทศ',
           careers: ['แพทย์เวชปฏิบัติทั่วไป / แพทย์ประจำโรงพยาบาล', 'แพทย์เฉพาะทาง (ต่อยอด Residency / Fellowship)', 'นักวิจัยทางการแพทย์และคลินิก', 'อาจารย์แพทย์และผู้บริหารระบบสุขภาพ', 'แพทย์ในหน่วยงานสาธารณสุขและองค์กรระหว่างประเทศ'],
           zones: ['H', 'T', 'A', 'E'],
@@ -340,9 +303,10 @@
           faculty: 'คณะแพทยศาสตร์ศรีสวางควัฒน',
           degree: 'วท.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'data',
           iconBg: 'bg-orange-50',
           iconColor: 'text-craOrange',
-          icon: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/>',
+          icon: ICON_LIBRARY.data.svg,
           overview: 'หลักสูตรความร่วมมือระหว่างคณะแพทยศาสตร์ศรีสวางควัฒนและภาควิชาวิศวกรรมคอมพิวเตอร์ มจธ. ผสานสถิติ คณิตศาสตร์ การเขียนโปรแกรม AI และองค์ความรู้สุขภาพเพื่อจัดการข้อมูลขนาดใหญ่',
           careers: ['นักวิทยาศาสตร์ข้อมูลสุขภาพ (Health Data Scientist)', 'นักวิเคราะห์ข้อมูลสุขภาพและธุรกิจ (Data Analyst)', 'นักชีวสารสนเทศ (Bioinformatician)', 'นักวิชาการคอมพิวเตอร์และพัฒนาระบบสุขภาพ', 'นักระบาดวิทยา / นักวิเคราะห์นโยบายสุขภาพดิจิทัล'],
           zones: ['A', 'H', 'T', 'E'],
@@ -354,13 +318,14 @@
           faculty: 'คณะพยาบาลศาสตร์อัครราชกุมารี',
           degree: 'พย.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'nursing',
           iconBg: 'bg-rose-50',
           iconColor: 'text-rose-600',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-9.2-9A5.2 5.2 0 0112 6.8a5.2 5.2 0 019.2 4.7c-1.7 4.4-9.2 9-9.2 9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 12h2.2l1.3-2.5 2.4 5 1.4-2.5H17"/>',
+          icon: ICON_LIBRARY.nursing.svg,
           overview: 'ผลิตบัณฑิตพยาบาลวิชาชีพที่เปี่ยมด้วยคุณธรรมและสมรรถนะการดูแลผู้ป่วยแบบองค์รวม ฝึกปฏิบัติจริงในโรงพยาบาลชั้นนำทั้งระดับปฐมภูมิ ทุติยภูมิ และตติยภูมิ',
           careers: ['พยาบาลวิชาชีพในโรงพยาบาลรัฐและเอกชน', 'พยาบาลเฉพาะทาง (ICU, OR, ER, มะเร็งวิทยา ฯลฯ)', 'พยาบาลประจำสถานประกอบการและโรงเรียน', 'นักวิจัยทางการพยาบาล / อาจารย์พยาบาล', 'ผู้ประสานงานดูแลสุขภาพและ Wellness Specialist'],
           zones: ['H', 'T', 'E', 'S'],
-          url: 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php',
+          url: '',
         },
         {
           name: 'พยาบาลศาสตรบัณฑิต (หลักสูตรนานาชาติ)',
@@ -368,13 +333,14 @@
           faculty: 'คณะพยาบาลศาสตร์อัครราชกุมารี',
           degree: 'พย.บ. นานาชาติ (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'globe',
           iconBg: 'bg-sky-50',
           iconColor: 'text-sky-700',
-          icon: '<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3a14 14 0 014 9 14 14 0 01-4 9 14 14 0 01-4-9 14 14 0 014-9z"/>',
+          icon: ICON_LIBRARY.globe.svg,
           overview: 'จัดการเรียนการสอนเป็นภาษาอังกฤษ เตรียมพร้อมพยาบาลวิชาชีพยุคโลกาภิวัตน์ให้สามารถปฏิบัติงานร่วมกับทีมสหสาขาวิชาชีพและผู้ป่วยนานาชาติได้อย่างมั่นใจ',
           careers: ['พยาบาลวิชาชีพในโรงพยาบาลมาตรฐานสากล', 'พยาบาลประสานงานผู้ป่วยต่างชาติ (International Nurse)', 'พยาบาลปฏิบัติงานในต่างประเทศ (ตามเกณฑ์ใบประกอบวิชาชีพ)', 'ผู้ประสานงานวิจัยคลินิกระดับนานาชาติ (CRC)', 'บุคลากรด้านการแพทย์ท่องเที่ยว (Medical Tourism)'],
           zones: ['H', 'T', 'E', 'S'],
-          url: 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php',
+          url: '',
         },
         {
           name: 'พยาบาลศาสตรบัณฑิต รับผู้สำเร็จปริญญาตรีสาขาอื่น',
@@ -382,13 +348,14 @@
           faculty: 'คณะพยาบาลศาสตร์อัครราชกุมารี',
           degree: 'พย.บ. ต่อยอด (สำหรับผู้จบ ป.ตรี สาขาอื่น)',
           duration: 'หลักสูตรเร่งรัด',
+          iconKey: 'grad',
           iconBg: 'bg-indigo-50',
           iconColor: 'text-indigo-700',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M22 10L12 5 2 10l10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8M22 10v5"/>',
+          icon: ICON_LIBRARY.grad.svg,
           overview: 'เปิดโอกาสให้ผู้ที่สำเร็จการศึกษาระดับปริญญาตรีจากหลากหลายสาขามาต่อยอดสู่วิชาชีพพยาบาล ผสานมุมมองข้ามศาสตร์เพื่อยกระดับบริการสุขภาพสมัยใหม่',
           careers: ['พยาบาลวิชาชีพในโรงพยาบาลรัฐและเอกชน', 'พยาบาลเชี่ยวชาญเฉพาะด้านที่ผสานความรู้เดิม (เช่น บริหาร/IT/ภาษา)', 'ผู้จัดการระบบบริการสุขภาพและคุณภาพโรงพยาบาล', 'นักวิจัยทางการแพทย์และสุขภาพองค์กร', 'ผู้ประกอบการธุรกิจดูแลสุขภาพและผู้สูงอายุ'],
           zones: ['H', 'T', 'A', 'E'],
-          url: 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php',
+          url: '',
         },
         {
           name: 'วท.บ. สาขาวิชารังสีเทคนิค',
@@ -396,13 +363,14 @@
           faculty: 'คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ',
           degree: 'วท.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'radiation',
           iconBg: 'bg-purple-50',
           iconColor: 'text-purple-700',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="2.2"/><path stroke-linecap="round" d="M12 6.8v2.2M12 15v2.2M7.5 9.4l1.9 1.1M14.6 13.5l1.9 1.1M16.5 9.4l-1.9 1.1M9.4 13.5l-1.9 1.1"/>',
+          icon: ICON_LIBRARY.radiation.svg,
           overview: 'เชี่ยวชาญเทคโนโลยีการสร้างภาพวินิจฉัยโรคด้วยเครื่องเอกซเรย์ CT Scan MRI รวมถึงงานเวชศาสตร์นิวเคลียร์และรังสีรักษา พร้อมมาตรฐานความปลอดภัยทางรังสี',
           careers: ['นักรังสีการแพทย์ / นักรังสีเทคนิคประจำโรงพยาบาล', 'นักเทคโนโลยีเวชศาสตร์นิวเคลียร์และรังสีรักษา', 'ผู้เชี่ยวชาญผลิตภัณฑ์เครื่องมือแพทย์ด้านภาพถ่ายรังสี (Application Specialist)', 'นักวิจัยและพัฒนาเทคโนโลยีทางการแพทย์ด้านรังสี', 'ศึกษาต่อระดับบัณฑิตศึกษาสาขาฟิสิกส์การแพทย์'],
           zones: ['H', 'A', 'T', 'E'],
-          url: 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php',
+          url: '',
         },
         {
           name: 'วท.บ. สาขาวิชาวิทยาศาสตร์การเคลื่อนไหวและสุขภาพ',
@@ -410,13 +378,14 @@
           faculty: 'คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ',
           degree: 'วท.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'movement',
           iconBg: 'bg-emerald-50',
           iconColor: 'text-emerald-700',
-          icon: '<circle cx="14.5" cy="4.5" r="1.8"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 11.5l3-2.5 3.5 1.5 2.5 2.5H19M12.5 10.5l-2 4.5 3.5 2 1 4M10.5 15l-3.5 2.5L4.5 19"/>',
+          icon: ICON_LIBRARY.movement.svg,
           overview: 'เรียนรู้ชีวกลศาสตร์ สรีรวิทยาการออกกำลังกาย การส่งเสริมสมรรถภาพ และการฟื้นฟูการเคลื่อนไหวในทุกช่วงวัยตั้งแต่ประชาชนทั่วไปจนถึงนักกีฬาและผู้สูงอายุ',
           careers: ['นักวิทยาศาสตร์การกีฬาและออกกำลังกายประจำโรงพยาบาล/สโมสร', 'ผู้เชี่ยวชาญการออกแบบโปรแกรมส่งเสริมสุขภาพ (Wellness Coach)', 'นักวิเคราะห์การเคลื่อนไหวและชีวกลศาสตร์', 'บุคลากรศูนย์ฟิตเนส ฟื้นฟูสมรรถภาพ และธุรกิจ Longevity', 'นักวิจัยด้านวิทยาศาสตร์การเคลื่อนไหวและสุขภาพ'],
           zones: ['H', 'T', 'S', 'E'],
-          url: 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php',
+          url: '',
         },
         {
           name: 'วท.บ. สาขาวิชาฉุกเฉินการแพทย์',
@@ -424,13 +393,14 @@
           faculty: 'คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ',
           degree: 'วท.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'ambulance',
           iconBg: 'bg-red-50',
           iconColor: 'text-craRed',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7V10z"/><circle cx="7" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path stroke-linecap="round" d="M8.5 9.5v4M6.5 11.5h4"/>',
+          icon: ICON_LIBRARY.ambulance.svg,
           overview: 'ฝึกทักษะปฏิบัติการฉุกเฉินการแพทย์ก่อนถึงโรงพยาบาล (Pre-hospital Care) การคัดแยกและช่วยชีวิตผู้ป่วยวิกฤต อุบัติเหตุ และสาธารณภัยอย่างมีประสิทธิภาพ',
           careers: ['นักปฏิบัติการฉุกเฉินการแพทย์ (Paramedic) ประจำโรงพยาบาล', 'บุคลากรประจำศูนย์รับแจ้งเหตุและสั่งการ (EMS)', 'ทีมกู้ชีพในองค์กรภาคอุตสาหกรรม สนามบิน และแท่นขุดเจาะ', 'วิทยากรอบรมการช่วยชีวิตขั้นพื้นฐานและขั้นสูง', 'นักวิจัยและบริหารจัดการระบบการแพทย์ฉุกเฉิน'],
           zones: ['H', 'T', 'S', 'E'],
-          url: 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php',
+          url: '',
         },
         {
           name: 'วท.บ. สาขาวิชานวัตกรรมวิทยาศาสตร์การแพทย์',
@@ -438,9 +408,10 @@
           faculty: 'คณะวิทยาศาสตร์',
           degree: 'วท.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'flask',
           iconBg: 'bg-teal-50',
           iconColor: 'text-teal-700',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.2L4.8 17.5A2 2 0 006.5 20.5h11a2 2 0 001.7-3L14 9.2V3"/><path stroke-linecap="round" d="M7.5 15h9"/>',
+          icon: ICON_LIBRARY.flask.svg,
           overview: 'มุ่งสร้างนักวิจัยและนวัตกรที่มีสมรรถนะด้านระเบียบวิธีวิจัยวิทยาศาสตร์การแพทย์ เทคโนโลยีสารสนเทศ และจรรยาบรรณการวิจัย เพื่อพัฒนานวัตกรรมยกระดับคุณภาพชีวิต',
           careers: ['บุคลากรวิจัยด้านวิทยาศาสตร์การแพทย์', 'นักวิชาการด้านวิทยาศาสตร์การแพทย์ภาครัฐและเอกชน', 'นวัตกรด้านวิทยาศาสตร์การแพทย์', 'ผู้ประกอบการบริษัทยา เวชภัณฑ์ และห้องปฏิบัติการวินิจฉัย', 'บุคลากรทางการศึกษาด้านวิทยาศาสตร์ในสถาบันการศึกษา'],
           zones: ['A', 'T', 'H', 'E'],
@@ -452,9 +423,10 @@
           faculty: 'คณะวิศวกรรมศาสตร์',
           degree: 'วศ.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'biomed',
           iconBg: 'bg-violet-50',
           iconColor: 'text-violet-700',
-          icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M8.5 12h1.8l1-2 1.4 4 1-2h1.8"/>',
+          icon: ICON_LIBRARY.biomed.svg,
           overview: 'ผสานวิศวกรรมศาสตร์กับกายวิภาคศาสตร์และการแพทย์ เพื่อออกแบบ สร้าง ควบคุม และดูแลรักษาเครื่องมือและเทคโนโลยีทางการแพทย์ขั้นสูงเคียงข้างทีมแพทย์',
           careers: ['วิศวกรชีวการแพทย์ประจำโรงพยาบาล', 'วิศวกรออกแบบ/ควบคุมคุณภาพในอุตสาหกรรมเครื่องมือแพทย์', 'นักวิจัยและพัฒนานวัตกรรมทางการแพทย์ (R&D Specialist)', 'ผู้เชี่ยวชาญผลิตภัณฑ์และการวางระบบเทคโนโลยีการแพทย์', 'วิศวกรที่ปรึกษาและสตาร์ทอัพด้าน MedTech'],
           zones: ['A', 'H', 'T', 'E'],
@@ -466,9 +438,10 @@
           faculty: 'คณะนวัตกรรมอาหารและโภชนาการ',
           degree: 'วท.บ. (ปริญญาตรี)',
           duration: '4 ปี',
+          iconKey: 'food',
           iconBg: 'bg-amber-50',
           iconColor: 'text-amber-700',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+          icon: ICON_LIBRARY.food.svg,
           overview: 'บูรณาการวิทยาศาสตร์การอาหารเข้ากับโภชนาการทางการแพทย์ เพื่อวิจัยและพัฒนาอาหารฟังก์ชัน อาหารเฉพาะโรค และนวัตกรรมอาหารเพื่อสุขภาพมาตรฐานอุตสาหกรรม',
           careers: ['นักวิจัยและพัฒนาผลิตภัณฑ์อาหารสุขภาพ (R&D Food Tech)', 'นักวิทยาศาสตร์อาหารทางการแพทย์และโภชนาการ', 'เจ้าหน้าที่ควบคุมและประกันคุณภาพอาหาร (QA/QC)', 'นักวิชาการด้านความปลอดภัยอาหารและมาตรฐาน อย.', 'ผู้ประกอบการนวัตกรรมอาหารเพื่อสุขภาพ / Future Food'],
           zones: ['A', 'T', 'H', 'E'],
@@ -478,32 +451,81 @@
 
       const state = {
         programs: PROGRAMS_11.slice(),
-        boothsByZone: { A: [], H: [], T: [], E: [], S: [] },
         search: '',
         faculty: 'ALL',
         zone: 'ALL',
-        highlightName: '',
-        activeModalProgram: null,
+        boothsByZone: { A: [], H: [], T: [], E: [], S: [] },
+        activeProgram: null,
       };
 
-      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
       function showToast(msg, type = 'info') {
         const c = document.getElementById('toastContainer');
-        const cls = { info: 'bg-slate-900 text-white', success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white' }[type] || 'bg-slate-900 text-white';
-        const d = document.createElement('div');
-        d.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${cls}`;
-        d.textContent = msg;
-        c.appendChild(d);
-        requestAnimationFrame(() => d.classList.remove('translate-y-2', 'opacity-0'));
-        setTimeout(() => { d.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => d.remove(), 300); }, 2800);
+        const cls = {
+          info: 'bg-slate-900 text-white border-slate-700',
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          warning: 'bg-amber-500 text-white border-amber-400',
+        }[type] || 'bg-slate-900 text-white';
+        const div = document.createElement('div');
+        div.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${cls}`;
+        div.textContent = msg;
+        c.appendChild(div);
+        requestAnimationFrame(() => div.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => { div.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => div.remove(), 300); }, 2800);
       }
 
-      // Mobile nav
-      document.getElementById('btnMobileMenu').addEventListener('click', () => {
-        document.getElementById('mobileMenuPanel').classList.toggle('hidden');
-      });
+      // แปลงแถวจากแท็บ Edu_Programs (Google Sheets) ให้เป็น Object มาตรฐานของการ์ด
+      function mapEduRowToProgram(row) {
+        const iconKeyRaw = String(row.Icon_Key || '').trim().toLowerCase();
+        const presetIcon = ICON_LIBRARY[iconKeyRaw] || ICON_LIBRARY.grad;
+        const careers = String(row.Career_Paths || '')
+          .split(/[\n,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const zones = String(row.Recommended_Zones || '')
+          .split(/[\s,]+/)
+          .map((s) => s.trim().toUpperCase())
+          .filter((z) => ZONE_META[z]);
+        return {
+          name: String(row.Program_Name || '').trim(),
+          english: String(row.English_Name || '').trim(),
+          faculty: String(row.Faculty || 'ราชวิทยาลัยจุฬาภรณ์').trim(),
+          degree: String(row.Degree || 'ปริญญาตรี').trim(),
+          duration: String(row.Duration || '4 ปี').trim(),
+          iconKey: iconKeyRaw || 'grad',
+          iconBg: presetIcon.bg,
+          iconColor: presetIcon.color,
+          icon: presetIcon.svg,
+          overview: String(row.Highlight || '').trim(),
+          careers: careers,
+          zones: zones.length > 0 ? zones : ['H', 'T'],
+          url: safeHttpUrl(row.Program_URL),
+        };
+      }
 
-      // ดึงองค์กรยืนยันแล้วจาก API (และผสานข้อมูลเพิ่มเติมหากมีการแก้ไขในแท็บ Edu_Programs)
+      // อัปเดตตัวเลขสถิติและรายการคณะใน Dropdown ให้ตรงกับข้อมูลจริงจากชีตเสมอ
+      function syncStatsAndFacultyDropdown() {
+        const facultyCounts = {};
+        state.programs.forEach((p) => {
+          const fac = p.faculty || 'ไม่ระบุคณะ';
+          facultyCounts[fac] = (facultyCounts[fac] || 0) + 1;
+        });
+        const faculties = Object.keys(facultyCounts);
+
+        const progEl = document.getElementById('statProgramCount');
+        const facEl = document.getElementById('statFacultyCount');
+        if (progEl) progEl.textContent = String(state.programs.length);
+        if (facEl) facEl.textContent = String(faculties.length);
+
+        const select = document.getElementById('facultyFilter');
+        if (!select) return;
+        const prevVal = state.faculty;
+        select.innerHTML = `<option value="ALL">ทุกคณะ (${faculties.length} คณะ • ${state.programs.length} หลักสูตร)</option>` +
+          faculties.map((f) => `<option value="${esc(f)}">${esc(f)} (${facultyCounts[f]})</option>`).join('');
+        select.value = (prevVal !== 'ALL' && facultyCounts[prevVal]) ? prevVal : 'ALL';
+        state.faculty = select.value;
+      }
+
+      // ดึงองค์กรยืนยันแล้ว + ข้อมูลหลักสูตรสดจากแท็บ Edu_Programs
       async function fetchLiveExhibitors() {
         const lbl = document.getElementById('liveZoneSyncText');
         try {
@@ -521,27 +543,35 @@
             }
           });
           document.getElementById('liveConfirmedCount').textContent = confCount;
-          lbl.textContent = `อัปเดตองค์กรที่ยืนยันแล้วตามโซน (${confCount} บูธ)`;
 
-          // หากแท็บ Edu_Programs มีรายการครบ 11 หลักสูตรหรือมีแก้ไขเฉพาะชื่อที่ตรงกัน จะผสานเข้ามาแบบไม่ทำหลักสูตรหาย
-          if (Array.isArray(data.eduPrograms) && data.eduPrograms.length > 0) {
+          const eduMeta = data.eduSheetMeta || {};
+          if (eduMeta.syncedSchema && eduMeta.totalRows > 0 && Array.isArray(data.eduPrograms)) {
+            state.programs = data.eduPrograms.map(mapEduRowToProgram);
+            lbl.textContent = `ซิงก์หลักสูตรสดจากแท็บ Edu_Programs • องค์กรยืนยันแล้ว ${confCount} บูธ`;
+          } else if (Array.isArray(data.eduPrograms) && data.eduPrograms.length > 0) {
             data.eduPrograms.forEach((row) => {
               const nm = String(row.Program_Name || '').trim();
               const target = state.programs.find((p) => p.name === nm);
-              if (target) {
-                if (row.Highlight) target.overview = String(row.Highlight);
-                if (row.Career_Paths) {
-                  const arr = String(row.Career_Paths).split(',').map((s) => s.trim()).filter(Boolean);
-                  if (arr.length > 0) target.careers = arr;
-                }
-                if (row.Recommended_Zones) {
-                  const zs = String(row.Recommended_Zones).split(',').map((s) => s.trim().toUpperCase()).filter((z) => ZONE_META[z]);
-                  if (zs.length > 0) target.zones = zs;
-                }
-                if (row.Program_URL) target.url = String(row.Program_URL).trim();
+              if (!target) return;
+              if (row.Faculty) target.faculty = String(row.Faculty).trim();
+              if (row.Degree) target.degree = String(row.Degree).trim();
+              if (row.Highlight) target.overview = String(row.Highlight).trim();
+              if (row.Career_Paths) {
+                const arr = String(row.Career_Paths).split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+                if (arr.length > 0) target.careers = arr;
               }
+              if (row.Recommended_Zones) {
+                const zs = String(row.Recommended_Zones).split(/[\s,]+/).map((s) => s.trim().toUpperCase()).filter((z) => ZONE_META[z]);
+                if (zs.length > 0) target.zones = zs;
+              }
+              const cleanUrl = safeHttpUrl(row.Program_URL);
+              if (cleanUrl) target.url = cleanUrl;
             });
+            lbl.textContent = `อัปเดตองค์กรยืนยันแล้ว ${confCount} บูธ (กดเมนู 10 ในชีตเพื่อซิงก์เต็ม 12 คอลัมน์)`;
+          } else {
+            lbl.textContent = `อัปเดตองค์กรที่ยืนยันแล้วตามโซน (${confCount} บูธ)`;
           }
+          syncStatsAndFacultyDropdown();
           renderPrograms();
         } catch (err) {
           console.warn('edu fetchLiveExhibitors fallback:', err);
@@ -550,188 +580,180 @@
         }
       }
 
-      // Render cards
-      function getFilteredPrograms() {
+      // เรนเดอร์การ์ดหลักสูตร
+      function renderPrograms() {
+        const grid = document.getElementById('programsGrid');
+        const empty = document.getElementById('emptyResult');
         const q = state.search.toLowerCase();
-        return state.programs.filter((p) => {
+
+        const filtered = state.programs.filter((p) => {
           if (state.faculty !== 'ALL' && p.faculty !== state.faculty) return false;
           if (state.zone !== 'ALL' && !p.zones.includes(state.zone)) return false;
           if (q) {
-            const hay = [p.name, p.english, p.faculty, p.degree, p.overview, p.careers.join(' ')].join(' ').toLowerCase();
+            const hay = [p.name, p.english, p.faculty, p.degree, p.overview, (p.careers || []).join(' ')].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
-      }
 
-      function renderPrograms() {
-        const list = getFilteredPrograms();
-        const grid = document.getElementById('programsGrid');
-        const empty = document.getElementById('emptyState');
-        document.getElementById('resultCountLabel').textContent = `แสดง ${list.length} จาก ${state.programs.length} หลักสูตร`;
-        empty.classList.toggle('hidden', list.length > 0);
+        document.getElementById('resultCountText').textContent = `แสดง ${filtered.length} จาก ${state.programs.length} หลักสูตร`;
+        empty.classList.toggle('hidden', filtered.length > 0);
         grid.innerHTML = '';
 
-        list.forEach((p) => {
-          const isHl = state.highlightName && p.name === state.highlightName;
+        filtered.forEach((p) => {
           const card = document.createElement('article');
-          card.className = `group bg-white rounded-3xl border-2 border-slate-200/80 hover:border-craNavy/40 hover:shadow-xl transition-all duration-300 p-5 sm:p-6 flex flex-col gap-4 cursor-pointer ${isHl ? 'program-highlight' : ''}`;
-          card.setAttribute('data-program-name', p.name);
+          card.className = 'group bg-white rounded-3xl border border-slate-200 hover:border-craNavy/40 hover:shadow-xl transition-all p-5 flex flex-col gap-4 cursor-pointer';
 
           const zoneBadges = p.zones.map((zc) => {
-            const z = ZONE_META[zc];
-            if (!z) return '';
-            const count = (state.boothsByZone[zc] || []).length;
-            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background:${z.color}" title="${esc(z.short)}">
-              <span>โซน ${zc}</span>${count > 0 ? `<span class="opacity-85">(${count})</span>` : ''}
-            </span>`;
+            const zm = ZONE_META[zc];
+            if (!zm) return '';
+            return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full text-white" style="background:${zm.color}">โซน ${zm.code}</span>`;
           }).join('');
 
-          const careerPreview = p.careers.slice(0, 3).map((c) => `
-            <li class="flex items-start gap-1.5 text-xs text-slate-600 leading-snug">
-              <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          const careerPreview = (p.careers || []).slice(0, 3).map((c) => `
+            <li class="flex items-start gap-2 text-xs text-slate-600 leading-snug">
+              <span class="w-1.5 h-1.5 rounded-full bg-craOrange mt-1.5 shrink-0"></span>
               <span>${esc(c)}</span>
             </li>`).join('');
 
           card.innerHTML = `
-            <div class="flex items-start justify-between gap-3">
-              <span class="w-12 h-12 rounded-2xl ${p.iconBg} ${p.iconColor} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ${p.iconBg} ${p.iconColor} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>
-              </span>
-              <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0">${esc(p.duration)}</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-bold text-craOrange leading-snug">${esc(p.faculty)}</div>
+                <h3 class="text-sm sm:text-base font-extrabold text-craNavy leading-snug mt-0.5 group-hover:text-craBlue transition-colors">${esc(p.name)}</h3>
+                <div class="text-[11px] text-slate-400 mt-0.5">${esc(p.degree)}${p.duration ? ' • ' + esc(p.duration) : ''}</div>
+              </div>
             </div>
 
-            <div class="space-y-1">
-              <div class="text-[11px] font-bold text-craOrange">${esc(p.faculty)}</div>
-              <h2 class="text-sm sm:text-base font-extrabold text-craNavy leading-snug group-hover:text-craBlue transition-colors">${esc(p.name)}</h2>
-              <p class="text-[11px] text-slate-400 font-medium">${esc(p.english)}</p>
-            </div>
-
-            <div class="space-y-1.5 pt-1 border-t border-slate-100">
-              <div class="text-[11px] font-extrabold text-slate-700">ตัวอย่างสายอาชีพ:</div>
-              <ul class="space-y-1">${careerPreview}</ul>
-              ${p.careers.length > 3 ? `<div class="text-[10.5px] font-bold text-craBlue pt-0.5">+ อีก ${p.careers.length - 3} เส้นทางอาชีพ</div>` : ''}
-            </div>
+            ${careerPreview ? `<ul class="space-y-1.5 pt-1">${careerPreview}</ul>` : ''}
 
             <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1">${zoneBadges}</div>
-              <span class="text-[11px] font-extrabold text-craNavy group-hover:text-craOrange shrink-0 inline-flex items-center gap-0.5 transition-colors">
-                <span>รายละเอียด</span>
-                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>`;
-
+              <span class="text-xs font-extrabold text-craNavy group-hover:text-craOrange transition-colors shrink-0">ดูรายละเอียด →</span>
+            </div>
+          `;
           card.addEventListener('click', () => openProgramModal(p));
           grid.appendChild(card);
         });
       }
 
-      // Modal รายละเอียดหลักสูตร
+      // เปิด Modal รายละเอียดหลักสูตร
       function openProgramModal(p) {
-        state.activeModalProgram = p;
-        document.getElementById('pmIconWrap').innerHTML = `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${p.icon}</svg>`;
-        document.getElementById('pmFaculty').textContent = p.faculty;
-        document.getElementById('pmTitle').textContent = p.name;
-        document.getElementById('pmEnglish').textContent = p.english;
-        document.getElementById('pmDegreeBadge').textContent = p.degree;
-        document.getElementById('pmDurationBadge').textContent = `ระยะเวลาศึกษา: ${p.duration}`;
-        document.getElementById('pmOverview').textContent = p.overview;
+        state.activeProgram = p;
+        document.getElementById('pmIconWrap').innerHTML = `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>`;
+        document.getElementById('pmFaculty').textContent = p.faculty || '-';
+        document.getElementById('pmDuration').textContent = `${p.degree || 'ปริญญาตรี'}${p.duration ? ' • ' + p.duration : ''}`;
+        document.getElementById('pmTitle').textContent = p.name || '-';
+        document.getElementById('pmEnglish').textContent = p.english || '';
+        document.getElementById('pmOverview').textContent = p.overview || 'ไม่มีคำอธิบายเพิ่มเติม';
 
-        document.getElementById('pmCareers').innerHTML = p.careers.map((c) => `
-          <li class="flex items-start gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-xs font-semibold text-slate-700 leading-snug">
-            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        document.getElementById('pmCareers').innerHTML = (p.careers || []).map((c) => `
+          <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-700">
+            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             <span>${esc(c)}</span>
           </li>`).join('');
 
-        document.getElementById('pmZones').innerHTML = p.zones.map((zc) => {
-          const z = ZONE_META[zc];
-          if (!z) return '';
-          return `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-sm" style="background:${z.color}">${esc(z.short)}</span>`;
+        document.getElementById('pmZones').innerHTML = (p.zones || []).map((zc) => {
+          const zm = ZONE_META[zc];
+          if (!zm) return '';
+          return `<span class="text-xs font-bold px-3 py-1.5 rounded-xl text-white" style="background:${zm.color}">${esc(zm.short)}</span>`;
         }).join('');
 
-        const exList = [];
-        p.zones.forEach((zc) => {
-          (state.boothsByZone[zc] || []).forEach((it) => exList.push(Object.assign({ zone: zc }, it)));
+        const matchedExhibitors = [];
+        (p.zones || []).forEach((zc) => {
+          (state.boothsByZone[zc] || []).forEach((ex) => {
+            matchedExhibitors.push(Object.assign({ zone: zc }, ex));
+          });
         });
         const exBox = document.getElementById('pmExhibitorsBox');
-        if (exList.length > 0) {
+        if (matchedExhibitors.length > 0) {
           exBox.classList.remove('hidden');
-          document.getElementById('pmExhibitorsList').innerHTML = exList.slice(0, 12).map((it) => `
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">
-              ${esc(it.id)}: ${esc(it.name)}
-            </span>`).join('');
+          document.getElementById('pmExhibitorsList').innerHTML = matchedExhibitors.map((ex) => {
+            const zm = ZONE_META[ex.zone];
+            return `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700">
+              <span class="w-2 h-2 rounded-full" style="background:${zm ? zm.color : '#0f2d6b'}"></span>
+              <span>${esc(ex.id)}: ${esc(ex.name)}</span>
+            </span>`;
+          }).join('');
         } else {
           exBox.classList.add('hidden');
         }
 
-        document.getElementById('pmOfficialLink').href = p.url || 'https://reg.cra.ac.th/cra_erp_edu/admission/apply_bachelor.php';
+        const officialBtn = document.getElementById('pmOfficialLink');
+        const safeUrl = safeHttpUrl(p.url);
+        if (safeUrl) {
+          officialBtn.href = safeUrl;
+          officialBtn.classList.remove('hidden');
+        } else {
+          officialBtn.href = '#';
+          officialBtn.classList.add('hidden');
+        }
         document.getElementById('programModal').classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
       }
+
       const closeProgramModal = () => {
         document.getElementById('programModal').classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
       };
       document.getElementById('btnCloseProgramModal').addEventListener('click', closeProgramModal);
-      document.getElementById('programModal').addEventListener('click', (e) => { if (e.target.id === 'programModal') closeProgramModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProgramModal(); });
+      document.getElementById('programModal').addEventListener('click', (e) => {
+        if (e.target.id === 'programModal') closeProgramModal();
+      });
 
       document.getElementById('btnShareProgram').addEventListener('click', () => {
-        const p = state.activeModalProgram;
-        if (!p) return;
-        const shareUrl = `${location.origin}${location.pathname}?program=${encodeURIComponent(p.name)}`;
+        if (!state.activeProgram) return;
+        const url = `${window.location.origin}${window.location.pathname}?program=${encodeURIComponent(state.activeProgram.name)}`;
         const ta = document.createElement('textarea');
-        ta.value = shareUrl;
+        ta.value = url;
         ta.style.position = 'fixed';
         ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
-        const ok = document.execCommand('copy');
+        document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(ok ? 'คัดลอกลิงก์หลักสูตรเรียบร้อย!' : 'ไม่สามารถคัดลอกลิงก์ได้', ok ? 'success' : 'warning');
+        showToast('คัดลอกลิงก์หลักสูตรนี้แล้ว!', 'success');
       });
 
-      // ผูกตัวกรอง
-      document.getElementById('programSearch').addEventListener('input', (e) => { state.search = e.target.value.trim(); renderPrograms(); });
-      document.getElementById('facultyFilter').addEventListener('change', (e) => { state.faculty = e.target.value; renderPrograms(); });
-      document.querySelectorAll('.zone-chip').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.zone = btn.getAttribute('data-zone');
-          document.querySelectorAll('.zone-chip').forEach((b) => {
-            const act = b === btn;
-            b.className = act
-              ? 'zone-chip px-3 py-1.5 rounded-full bg-craNavy text-white font-bold transition-colors inline-flex items-center gap-1.5'
-              : 'zone-chip px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors inline-flex items-center gap-1.5';
-          });
-          renderPrograms();
-        });
-      });
-      document.getElementById('btnResetFilters').addEventListener('click', () => {
-        state.search = ''; state.faculty = 'ALL'; state.zone = 'ALL';
-        document.getElementById('programSearch').value = '';
-        document.getElementById('facultyFilter').value = 'ALL';
-        document.querySelector('.zone-chip[data-zone="ALL"]').click();
-      });
-
-      // อ่านพารามิเตอร์ ?program=... จากหน้า index.html เพื่อไฮไลต์และเปิดรายละเอียดทันที
+      // เปิด Modal อัตโนมัติหากมีพารามิเตอร์ ?program=... ส่งมาจากหน้า index.html
       function handleQueryProgram() {
         try {
           const params = new URLSearchParams(window.location.search);
           const qProg = params.get('program');
           if (!qProg) return;
           const found = state.programs.find((p) => p.name === qProg || p.name.includes(qProg));
-          if (found) {
-            state.highlightName = found.name;
-            renderPrograms();
-            setTimeout(() => {
-              const card = document.querySelector(`[data-program-name="${CSS.escape(found.name)}"]`);
-              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              openProgramModal(found);
-            }, 250);
-          }
+          if (found) openProgramModal(found);
         } catch (_) {}
       }
 
+      // ผูกตัวกรอง
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value.trim();
+        renderPrograms();
+      });
+      document.getElementById('facultyFilter').addEventListener('change', (e) => {
+        state.faculty = e.target.value;
+        renderPrograms();
+      });
+      document.getElementById('zoneFilter').addEventListener('change', (e) => {
+        state.zone = e.target.value;
+        renderPrograms();
+      });
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        state.search = '';
+        state.faculty = 'ALL';
+        state.zone = 'ALL';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('facultyFilter').value = 'ALL';
+        document.getElementById('zoneFilter').value = 'ALL';
+        renderPrograms();
+      });
+
+      // เริ่มต้นระบบ
+      syncStatsAndFacultyDropdown();
       renderPrograms();
       handleQueryProgram();
       fetchLiveExhibitors();
