@@ -13,6 +13,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
+  <!-- โหลด Lottie Web สำหรับแสดงอนิเมชันหนังสือในส่วน Hero -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
 
   <script>
     tailwind.config = {
@@ -57,6 +59,7 @@
       50% { transform: translateY(-8px); }
     }
     .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    #heroLottieContainer svg { max-width: 100%; max-height: 100%; }
 
     .booth-group {
       transform-box: view-box;
@@ -111,11 +114,11 @@
 
       <nav class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold text-blue-100">
         <a href="#highlights" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">3 โซนไฮไลต์</a>
+        <a href="#programs" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">11 หลักสูตร</a>
+        <a href="#recap" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">บรรยากาศ 2026</a>
         <a href="#agenda" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">กำหนดการ</a>
-        <a href="#floorplan" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">ผังบูธ & พาร์ตเนอร์</a>
-        <a href="edu.html" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">หลักสูตร CRA</a>
-        <a href="#venue" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">สถานที่เดินทาง</a>
-        <a href="#faq" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">คำถามที่พบบ่อย</a>
+        <a href="#floorplan" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">ผังบูธ</a>
+        <a href="#venue" class="px-3 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-colors">สถานที่</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -135,9 +138,10 @@
 
     <div id="mobileMenuPanel" class="hidden lg:hidden bg-[#0b2254] border-t border-white/10 px-4 py-3 space-y-1.5 text-sm font-semibold">
       <a href="#highlights" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">3 โซนไฮไลต์</a>
+      <a href="#programs" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">11 หลักสูตร CRA</a>
+      <a href="#recap" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">บรรยากาศงาน 2026</a>
       <a href="#agenda" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">กำหนดการ</a>
       <a href="#floorplan" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">ผังบูธ & หน่วยงานเข้าร่วม</a>
-      <a href="edu.html" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">แนะนำหลักสูตร CRA</a>
       <a href="#venue" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">สถานที่ & การเดินทาง</a>
       <a href="#faq" class="block px-3 py-2.5 rounded-xl hover:bg-white/10">คำถามที่พบบ่อย</a>
       <div class="pt-2 border-t border-white/10 flex gap-2">
@@ -196,39 +200,36 @@
 
         <div class="lg:col-span-5 flex flex-col gap-4">
           <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
-            <div class="relative mx-auto w-full max-w-[280px] aspect-[4/3] flex items-center justify-center float-slow">
-              <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="สัญลักษณ์หนังสือเปิดออกคู่กับแว่นขยาย">
-                <circle cx="160" cy="110" r="88" fill="url(#heroGlow)" />
-                <path d="M40 82 C85 68, 125 74, 160 98 L160 176 C125 154, 85 148, 40 160 Z" fill="#ffffff" fill-opacity="0.96" stroke="#93c5fd" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M280 82 C235 68, 195 74, 160 98 L160 176 C195 154, 235 148, 280 160 Z" fill="#f8fafc" fill-opacity="0.96" stroke="#93c5fd" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M62 104 C92 98, 122 102, 144 114" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                <path d="M62 120 C92 114, 122 118, 144 130" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                <path d="M62 136 C90 131, 118 134, 138 144" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
-                <path d="M258 104 C228 98, 198 102, 176 114" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                <path d="M258 120 C228 114, 198 118, 176 130" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                <path d="M36 164 C84 150, 126 156, 160 180 C194 156, 236 150, 284 164" stroke="#f25c24" stroke-width="6" stroke-linecap="round"/>
-                <line x1="160" y1="98" x2="160" y2="180" stroke="#f25c24" stroke-width="4" stroke-linecap="round"/>
-                <path d="M108 42 L112 52 L122 56 L112 60 L108 70 L104 60 L94 56 L104 52 Z" fill="#fcd34d"/>
-                <circle cx="80" cy="64" r="4.5" fill="#fb923c"/>
-                <circle cx="242" cy="58" r="5" fill="#38bdf8"/>
-                <g transform="translate(198, 92)">
-                  <circle cx="0" cy="0" r="38" fill="#0f2d6b" fill-opacity="0.28" stroke="#f25c24" stroke-width="9"/>
-                  <circle cx="0" cy="0" r="30" fill="#e0f2fe" fill-opacity="0.32" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7"/>
-                  <path d="M-16 -14 A22 22 0 0 1 8 -18" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"/>
-                  <line x1="27" y1="27" x2="62" y2="62" stroke="#f25c24" stroke-width="11" stroke-linecap="round"/>
-                  <line x1="27" y1="27" x2="62" y2="62" stroke="#ffedd5" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.5"/>
-                </g>
-                <defs>
-                  <radialGradient id="heroGlow" cx="0.5" cy="0.5" r="0.5">
-                    <stop offset="0%" stop-color="#f25c24" stop-opacity="0.38"/>
-                    <stop offset="65%" stop-color="#549fda" stop-opacity="0.16"/>
-                    <stop offset="100%" stop-color="#549fda" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-              </svg>
-              <span class="absolute top-1 left-0 px-2.5 py-1 rounded-full bg-craNavy border border-white/25 text-[10px] font-bold shadow-lg">💼 Job Fair</span>
-              <span class="absolute top-2 right-0 px-2.5 py-1 rounded-full bg-sky-600 border border-white/25 text-[10px] font-bold shadow-lg">📚 Book Fair</span>
-              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-craOrange border border-white/25 text-[10px] font-extrabold shadow-lg whitespace-nowrap">🎉 CRA FAIR สโมสรนักศึกษา</span>
+            <!-- กรอบอนิเมชันหนังสือ Lottie พร้อมป้ายไอคอน SVG (และ SVG สำรองกรณีโหลดไม่ขึ้น) -->
+            <div class="relative mx-auto w-full max-w-[300px] pt-4 pb-5 flex items-center justify-center float-slow">
+              <div class="w-full aspect-[4/3] rounded-3xl bg-gradient-to-b from-white/95 via-white/90 to-blue-50/90 border border-white/40 shadow-inner flex items-center justify-center p-3 overflow-hidden">
+                <div id="heroLottieContainer" class="w-full h-full flex items-center justify-center" role="img" aria-label="อนิเมชันหนังสือ CRA MEGA FAIR 2027"></div>
+                <svg id="heroLottieFallback" viewBox="0 0 320 220" class="hidden w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="สัญลักษณ์หนังสือเปิดออกคู่กับแว่นขยาย">
+                  <path d="M40 82 C85 68, 125 74, 160 98 L160 176 C125 154, 85 148, 40 160 Z" fill="#ffffff" stroke="#60a5fa" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M280 82 C235 68, 195 74, 160 98 L160 176 C195 154, 235 148, 280 160 Z" fill="#f8fafc" stroke="#60a5fa" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M62 104 C92 98, 122 102, 144 114" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M62 120 C92 114, 122 118, 144 130" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M258 104 C228 98, 198 102, 176 114" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M36 164 C84 150, 126 156, 160 180 C194 156, 236 150, 284 164" stroke="#f25c24" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="160" y1="98" x2="160" y2="180" stroke="#f25c24" stroke-width="4" stroke-linecap="round"/>
+                  <g transform="translate(198, 92)">
+                    <circle cx="0" cy="0" r="36" fill="#0f2d6b" fill-opacity="0.12" stroke="#f25c24" stroke-width="9"/>
+                    <line x1="26" y1="26" x2="58" y2="58" stroke="#f25c24" stroke-width="10" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="absolute top-0 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-craNavy border border-white/25 text-[10px] font-bold shadow-lg">
+                <svg class="w-3.5 h-3.5 text-orange-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path stroke-linecap="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg>
+                <span>Job Fair</span>
+              </span>
+              <span class="absolute top-0 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-600 border border-white/25 text-[10px] font-bold shadow-lg">
+                <svg class="w-3.5 h-3.5 text-sky-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c-2.2-1.6-5.2-2-8-1.3v12.5c2.8-.7 5.8-.3 8 1.3 2.2-1.6 5.2-2 8-1.3V5.2c-2.8-.7-5.8-.3-8 1.3zM12 6.5V19"/></svg>
+                <span>Book Fair</span>
+              </span>
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-craOrange border border-white/25 text-[10px] font-extrabold shadow-lg whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 text-amber-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.9L19 9.5l-4 3.4 1.3 5.1L12 15.2 7.7 18l1.3-5.1-4-3.4 5.1-1.6L12 3z"/></svg>
+                <span>CRA FAIR สโมสรนักศึกษา</span>
+              </span>
             </div>
 
             <div class="pt-2 border-t border-white/15">
@@ -298,7 +299,9 @@
           <div class="h-2 bg-gradient-to-r from-craNavy to-craOrange"></div>
           <div class="p-6 flex-1 flex flex-col gap-4">
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-craNavy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">💼</div>
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-craNavy flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18M10 12v2h4v-2"/></svg>
+              </div>
               <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-orange-50 text-craOrange border border-orange-200">01 • Unlock Your Career</span>
             </div>
             <div>
@@ -306,10 +309,14 @@
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
                 ก้าวแรกสู่ความสำเร็จในสายอาชีพ! พบกับบูธจากสถานประกอบการ บริษัทเทคโนโลยี วิจัย องค์กร Healthcare และโรงพยาบาลชั้นนำที่พร้อมเปิดโอกาสให้คุณค้นหาเส้นทางที่ใช่ สมัครงาน และสร้างเครือข่าย (Networking) เพื่อต่อยอดอนาคตในสายวิทยาศาสตร์สุขภาพและอื่นๆ
               </p>
+              <div class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-craNavy bg-blue-50 border border-blue-100 px-2.5 py-1.5 rounded-xl">
+                <svg class="w-3.5 h-3.5 text-craOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 4h7l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+                <span>เตรียม CV และ Resume ให้พร้อมมาสมัครงานได้ทันที</span>
+              </div>
             </div>
             <div class="mt-auto pt-3 flex flex-wrap gap-2">
               <a href="resjob.html" class="px-3.5 py-2 rounded-xl bg-craOrange hover:bg-orange-600 text-white text-xs font-bold transition-colors">จองบูธ Job Fair</a>
-              <a href="edu.html" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-craNavy text-xs font-bold transition-colors">ดูสายอาชีพตามหลักสูตร</a>
+              <a href="#programs" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-craNavy text-xs font-bold transition-colors">ดูสายอาชีพตามหลักสูตร</a>
             </div>
           </div>
         </article>
@@ -318,19 +325,26 @@
           <div class="h-2 bg-gradient-to-r from-sky-500 to-indigo-600"></div>
           <div class="p-6 flex-1 flex flex-col gap-4">
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">📚</div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c-2.2-1.6-5.2-2-8-1.3v12.5c2.8-.7 5.8-.3 8 1.3 2.2-1.6 5.2-2 8-1.3V5.2c-2.8-.7-5.8-.3-8 1.3zM12 6.5V19"/></svg>
+              </div>
               <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">02 • Expand Your Mind</span>
             </div>
             <div>
               <h3 class="text-lg font-extrabold text-craNavy">CRA Book Fair</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
-                ขยายโลกทัศน์ผ่านตัวอักษร! มหกรรมหนังสือที่รวบรวมขุมทรัพย์ทางความรู้ ทั้งตำราเรียนเฉพาะทางสายสุขภาพ หนังสือพัฒนาตัวเอง (How-to) และวรรณกรรมน่าอ่าน เพื่อเติมเต็มแรงบันดาลใจและเปิดมุมมองใหม่ๆ ให้กับชีวิต
+                ขยายโลกทัศน์ผ่านตัวอักษร! ตั้งใจมาเลือกหาหนังสือเล่มโปรดจากหลากหลายสำนักพิมพ์ ทั้งตำราเรียนเฉพาะทางสายสุขภาพ หนังสือพัฒนาตัวเอง (How-to) และวรรณกรรมน่าอ่าน พร้อมร่วมกิจกรรม<strong>เสนอรายชื่อและช่วยลงทะเบียนหนังสือเข้าห้องสมุดราชวิทยาลัยจุฬาภรณ์</strong> เพื่อเติมเต็มคลังความรู้ร่วมกัน
               </p>
             </div>
             <div class="mt-auto pt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-sky-800">
-              <span class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-100">ตำราเรียน</span>
-              <span class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-100">How-to</span>
-              <span class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-100">วรรณกรรม</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-100">
+                <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"/></svg>
+                ตำราเรียน & How-to
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-800">
+                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                ลงทะเบียนหนังสือเข้าห้องสมุด
+              </span>
             </div>
           </div>
         </article>
@@ -339,7 +353,9 @@
           <div class="h-2 bg-gradient-to-r from-amber-400 to-craOrange"></div>
           <div class="p-6 flex-1 flex flex-col gap-4">
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🎉</div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.9L19 9.5l-4 3.4 1.3 5.1L12 15.2 7.7 18l1.3-5.1-4-3.4 5.1-1.6L12 3z"/><path stroke-linecap="round" d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
+              </div>
               <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">03 • สโมสรนักศึกษา</span>
             </div>
             <div>
@@ -349,11 +365,85 @@
               </p>
             </div>
             <div class="mt-auto pt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-amber-800">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100">♻️ Workshop Recycle</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100">ชั่วโมงกิจกรรม</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 19H4.815a1.83 1.83 0 01-1.57-.881 1.785 1.785 0 01-.004-1.784L7.196 9.5M11 19h8.2a1.8 1.8 0 001.55-.89 1.78 1.78 0 000-1.78l-1.55-2.66M14 16l-3 3 3 3M9.2 4.9L10.65 2.5a1.8 1.8 0 013.1 0l4.3 7.36M14.3 10l4.2 1.2 1.2-4.2"/></svg>
+                Workshop Recycle
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100">
+                <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+                ชั่วโมงกิจกรรม
+              </span>
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ===================== แนะนำ 11 หลักสูตรราชวิทยาลัยจุฬาภรณ์ ===================== -->
+    <section id="programs" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-craNavy border border-blue-200">
+            <svg class="w-3.5 h-3.5 text-craOrange" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 10L12 5 2 10l10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            ราชวิทยาลัยจุฬาภรณ์ เปิดสอน 11 หลักสูตร
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-craNavy">11 หลักสูตรของราชวิทยาลัยจุฬาภรณ์</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            รวมหลักสูตรสายวิทยาศาสตร์สุขภาพ เทคโนโลยี และวิศวกรรม กดดูแต่ละหลักสูตรหรือปุ่มด้านล่างเพื่อดูรายละเอียดว่าเรียนจบแล้วทำงานอะไรได้บ้าง
+          </p>
+        </div>
+
+        <!-- รายการ 11 หลักสูตรพร้อมไอคอน SVG ประจำสาขา (เรนเดอร์ด้วย JS) -->
+        <div id="programsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm text-slate-500 text-center sm:text-left">
+            อยากรู้ว่าแต่ละหลักสูตรเรียนจบแล้วทำงานตำแหน่งอะไร และควรแวะดูบูธโซนสีไหนในงาน Job Fair?
+          </p>
+          <a id="btnExplorePrograms" href="edu.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-blue-950/15 transition-all hover:-translate-y-0.5">
+            <span>ดูรายละเอียดหลักสูตร & จบแล้วทำงานอะไรได้บ้าง</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== วิดีโอบรรยากาศงาน Job Fair 2026 ===================== -->
+    <section id="recap" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 space-y-6">
+      <div class="bg-gradient-to-br from-[#0b2254] via-craNavy to-craBlue rounded-3xl p-5 sm:p-8 shadow-xl text-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-white/10 border border-white/20 text-orange-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Atmosphere Recap
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">บรรยากาศงาน<br class="hidden sm:inline" /> CRA Job Fair 2026</h2>
+          <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+            ย้อนชมความคึกคัก แรงบันดาลใจ และการพบปะระหว่างนักศึกษากับองค์กรชั้นนำในปีที่ผ่านมา ก่อนก้าวสู่ความยิ่งใหญ่ยิ่งขึ้นใน <strong class="text-white">CRA MEGA FAIR 2027</strong>
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a href="https://drive.google.com/file/d/1UGWERvxqterNb6rwZyYQ7W2R2APu5IId/view?usp=sharing" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-craOrange hover:bg-orange-600 text-white text-xs font-extrabold shadow-md transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M10 14L20 4M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/></svg>
+              <span>เปิดดูวิดีโอเต็มหน้าจอ</span>
+            </a>
+          </div>
+          <p class="text-[11px] text-blue-200/75">
+            หากวิดีโอไม่แสดงในเบราว์เซอร์ สามารถกดปุ่ม “เปิดดูวิดีโอเต็มหน้าจอ” เพื่อรับชมบน Google Drive ได้โดยตรง
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950/80 border border-white/20 shadow-2xl">
+            <iframe
+              title="วิดีโอบรรยากาศงาน CRA Job Fair 2026"
+              src="https://drive.google.com/file/d/1UGWERvxqterNb6rwZyYQ7W2R2APu5IId/preview"
+              class="w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -391,14 +481,61 @@
             <p class="text-xs sm:text-sm text-blue-100 leading-relaxed max-w-2xl">
               เลือกตำแหน่งบูธได้เองแบบ Real-time บนแผนผัง Convention Hall (ขนาดมาตรฐาน <strong>2×2 เมตร</strong>) พร้อมระบบยืนยันตัวตนด้วย Google และติดตามสถานะการจองได้ทันที
             </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs">
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3">
-                <div class="font-extrabold text-emerald-300 mb-1">✓ สิ่งที่งานจัดเตรียมให้</div>
-                <p class="text-blue-50">โต๊ะหน้าขาวผ้าคลุม 120–160 ซม. (1 ตัว), เก้าอี้ 3 ตัว (ขอเพิ่มได้), อาหารกลางวัน 3 กล่อง</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
+              <!-- กล่องสิ่งที่งานจัดเตรียมให้ (แยกไอคอน SVG รายชิ้น) -->
+              <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center gap-1.5 font-extrabold text-emerald-300">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>
+                  <span>สิ่งที่งานจัดเตรียมให้</span>
+                </div>
+                <ul class="space-y-2 text-blue-50">
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8h18v3H3zM5 11v8M19 11v8M5 14h14"/></svg>
+                    </span>
+                    <span>โต๊ะหน้าขาวพร้อมผ้าคลุม 120–160 ซม. (1 ตัว)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v9h10V4M6 13h12M7 13v7M17 13v7"/></svg>
+                    </span>
+                    <span>เก้าอี้ 3 ตัว (ขอเพิ่มได้)</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v11M3 13h9M8 5h8"/></svg>
+                    </span>
+                    <span>อาหารกลางวัน 3 กล่อง</span>
+                  </li>
+                </ul>
               </div>
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-3">
-                <div class="font-extrabold text-amber-200 mb-1">! ผู้ประกอบการนำมาเอง</div>
-                <p class="text-blue-50">ของตกแต่งบูธ, โบรชัวร์, ของที่ระลึก, ปลั๊กต่อพ่วง และ Wi-Fi ส่วนตัว</p>
+
+              <!-- กล่องสิ่งที่ผู้ประกอบการนำมาเอง (แยกไอคอน SVG รายชิ้น) -->
+              <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center gap-1.5 font-extrabold text-amber-200">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4m0 4h.01"/></svg>
+                  <span>ผู้ประกอบการนำมาเอง</span>
+                </div>
+                <ul class="space-y-2 text-blue-50">
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-amber-300/20 border border-amber-200/30 text-amber-100 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+                    </span>
+                    <span>ของตกแต่งบูธ, โบรชัวร์ และของที่ระลึก</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-amber-300/20 border border-amber-200/30 text-amber-100 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v5M15 3v5M7 8h10v3a5 5 0 01-10 0V8zM12 16v5"/></svg>
+                    </span>
+                    <span>ปลั๊กต่อพ่วง</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-xl bg-amber-300/20 border border-amber-200/30 text-amber-100 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+                    </span>
+                    <span>Wi-Fi ส่วนตัว</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -408,7 +545,7 @@
               เลือกบูธ & ลงทะเบียนออกบูธ →
             </a>
             <a href="usercomjob.html" class="w-full sm:w-auto lg:w-72 text-center px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition-colors">
-              เช็กสถานะการจอง / Line OpenChat
+              ตรวจสอบสถานะการจอง
             </a>
             <p class="text-[11px] text-blue-100/90 text-center lg:text-right w-full lg:w-72">
               ระบบกันสิทธิ์บูธชั่วคราว <strong>48 ชั่วโมง</strong> หลังกดจอง เพื่อรอเจ้าหน้าที่ตรวจสอบยืนยัน
@@ -590,45 +727,67 @@
               <div class="text-xs sm:text-sm text-slate-600 space-y-0.5">
                 <div class="font-extrabold text-craNavy" id="venueDateText">วันพุธที่ 3 กุมภาพันธ์ 2570</div>
                 <div id="venueTimeText">เวลาจัดงาน: 08:30 – 16:30 น.</div>
-                <div class="text-craOrange font-semibold" id="venueSetupText">เวลาเข้าจัดเตรียมบูธ: 07:00 – 08:30 น.</div>
+                <div class="text-craOrange font-semibold" id="venueSetupText">เวลาเข้าจัดเตรียมบูธ: 07:00 – 08:30 น. (หรือวันก่อนหน้าตามประกาศในกลุ่ม OpenChat)</div>
               </div>
             </div>
 
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 space-y-1.5">
               <div class="font-extrabold text-slate-800">คำแนะนำการเดินทาง & ที่จอดรถ</div>
-              <p>• <strong>รถไฟฟ้า:</strong> รถไฟฟ้าชานเมืองสายสีแดง (สถานีหลักสี่) ต่อรถรับ-ส่งหรือเดินเท้าเข้าพื้นที่โรงพยาบาลจุฬาภรณ์</p>
-              <p>• <strong>สำหรับผู้ประกอบการ:</strong> ลงทะเบียนจองที่จอดรถได้สูงสุด <strong>2 คัน/บูธ</strong> ในขั้นตอนกรอกฟอร์มหน้า <a href="resjob.html" class="text-craNavy font-bold underline">resjob.html</a></p>
+              <p class="leading-relaxed">• <strong>รถไฟฟ้า:</strong> รถไฟฟ้าชานเมืองสายสีแดง (สถานีหลักสี่) หรือรถไฟฟ้าสายสีชมพู ต่อรถรับ-ส่งหรือเดินทางเข้าพื้นที่โรงพยาบาลจุฬาภรณ์</p>
+              <p class="leading-relaxed">• <strong>สำหรับผู้ประกอบการ:</strong> ลงทะเบียนจองที่จอดรถได้สูงสุด <strong>2 คัน/บูธ</strong> ในขั้นตอนกรอกฟอร์มหน้า <a href="resjob.html" class="text-craNavy font-bold underline">resjob.html</a></p>
             </div>
 
-            <div id="contactInfoBox" class="space-y-1.5 text-xs text-slate-600">
+            <div class="pt-1 space-y-1.5 text-xs text-slate-600">
               <div class="font-extrabold text-craNavy">ติดต่อสอบถามทีมประสานงาน</div>
-              <div id="contactEmailLine" class="hidden">อีเมล: <a id="contactEmailLink" href="#" class="font-bold text-craNavy hover:underline"></a></div>
-              <div id="contactPhoneLine" class="hidden">โทรศัพท์: <span id="contactPhoneText" class="font-bold text-slate-800"></span></div>
-              <div id="contactFallbackLine">สอบถามข้อมูลเพิ่มเติมได้ผ่านเว็บไซต์หลัก <a href="https://chulabhornhospital.cra.ac.th/" target="_blank" rel="noopener" class="font-bold text-craNavy hover:underline">โรงพยาบาลจุฬาภรณ์</a> หรือกลุ่ม Line OpenChat (สำหรับผู้จองบูธ)</div>
+              <div id="contactEmailLine" class="hidden flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-craOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>อีเมล: <a id="contactEmailLink" href="#" class="text-craNavy font-bold hover:underline"></a></span>
+              </div>
+              <div id="contactPhoneLine" class="hidden flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-craOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+                <span>โทรศัพท์: <strong id="contactPhoneText" class="text-craNavy"></strong></span>
+              </div>
+              <div id="contactFallbackLine" class="space-y-1">
+                <div>อีเมล: <a href="mailto:craopenhouse@gmail.com" class="text-craNavy font-bold hover:underline">craopenhouse@gmail.com</a></div>
+                <div>โทรศัพท์: <strong class="text-craNavy">02-576-6772</strong></div>
+              </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2 pt-2">
-            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x30e283292177b25f:0xdc1c55562c42fda5?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
-               target="_blank" rel="noopener"
-               class="flex-1 text-center px-4 py-3 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition-colors">
-              เปิดนำทางด้วย Google Maps ↗
+          <div class="flex flex-col gap-2.5">
+            <a href="https://www.google.com/maps/search/?api=1&query=อาคารกรมพระศรีสวางควัฒน+โรงพยาบาลจุฬาภรณ์+หลักสี่+กรุงเทพมหานคร" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M10 14L20 4M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/></svg>
+              <span>เปิดนำทางด้วย Google Maps</span>
             </a>
             <a id="venueOpenChatBtn" href="#" target="_blank" rel="noopener"
-               class="hidden flex-1 text-center px-4 py-3 rounded-2xl bg-[#06c755] hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition-colors">
-              Line OpenChat
+               class="hidden inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-2xl bg-[#06c755] hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors">
+              <span>ติดต่อผ่านกลุ่ม Line OpenChat</span>
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden min-h-[320px] flex flex-col">
-          <iframe
-            title="แผนที่อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์"
-            src="https://maps.google.com/maps?q=อาคารกรมพระศรีสวางควัฒน+โรงพยาบาลจุฬาภรณ์+หลักสี่+กรุงเทพมหานคร&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            class="w-full flex-1 min-h-[320px] border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <!-- รูปอาคารกรมพระศรีสวางควัฒน (สไตล์การ์ดเรียบสะอาดเข้ากับดีไซน์เดิม) -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <img
+              id="venueBuildingImg"
+              referrerpolicy="no-referrer"
+              alt="อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์"
+              class="w-full h-52 sm:h-60 object-cover object-center block"
+            />
+          </div>
+
+          <!-- แผนที่ Google Maps แบบการ์ดเรียบสะอาดเหมือนเดิม -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex-1 min-h-[300px] flex flex-col">
+            <iframe
+              title="แผนที่อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์"
+              src="https://maps.google.com/maps?q=อาคารกรมพระศรีสวางควัฒน+โรงพยาบาลจุฬาภรณ์+หลักสี่+กรุงเทพมหานคร&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full flex-1 min-h-[300px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -733,7 +892,79 @@
       const CONFIG = {
         GAS_API_URL: 'https://script.google.com/macros/s/AKfycbzdeUJ8pJLayyiYbZb5Hj6-iKPFSPl3wff1ph9ToFzZSQnljlHmpFnnUBME-qghzzw5/exec',
         EVENT_START_ISO: '2027-02-03T08:30:00+07:00',
+        LOTTIE_HERO_URL: 'https://lottie.host/63744599-eb9c-42a2-9322-452606505b3b/vfBxQR0Xf0.json',
+        VENUE_BUILDING_FILE_ID: '1S5YrDdHduz-5bRgvQzFx34zXlCla4Brs',
       };
+
+      // ข้อมูลทั้ง 11 หลักสูตร พร้อมไอคอน SVG และโทนสีที่สอดคล้องกับแต่ละสาขา
+      const PROGRAMS_11 = [
+        {
+          name: 'แพทยศาสตรบัณฑิต',
+          iconBg: 'bg-blue-50',
+          iconColor: 'text-craNavy',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3v5a4 4 0 008 0V3M4 3h4M12 3h4M10 12v3a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>',
+        },
+        {
+          name: 'วท.บ. สาขาวิชาวิทยาศาสตร์ข้อมูลสุขภาพ',
+          iconBg: 'bg-orange-50',
+          iconColor: 'text-craOrange',
+          icon: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/>',
+        },
+        {
+          name: 'พยาบาลศาสตรบัณฑิต',
+          iconBg: 'bg-rose-50',
+          iconColor: 'text-rose-600',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-9.2-9A5.2 5.2 0 0112 6.8a5.2 5.2 0 019.2 4.7c-1.7 4.4-9.2 9-9.2 9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 12h2.2l1.3-2.5 2.4 5 1.4-2.5H17"/>',
+        },
+        {
+          name: 'พยาบาลศาสตรบัณฑิต (หลักสูตรนานาชาติ)',
+          iconBg: 'bg-sky-50',
+          iconColor: 'text-sky-700',
+          icon: '<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3a14 14 0 014 9 14 14 0 01-4 9 14 14 0 01-4-9 14 14 0 014-9z"/>',
+        },
+        {
+          name: 'พยาบาลศาสตรบัณฑิต รับผู้สำเร็จปริญญาตรีสาขาอื่น',
+          iconBg: 'bg-indigo-50',
+          iconColor: 'text-indigo-700',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M22 10L12 5 2 10l10 5 10-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8M22 10v5"/>',
+        },
+        {
+          name: 'วท.บ. สาขาวิชารังสีเทคนิค',
+          iconBg: 'bg-purple-50',
+          iconColor: 'text-purple-700',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="2.2"/><path stroke-linecap="round" d="M12 6.8v2.2M12 15v2.2M7.5 9.4l1.9 1.1M14.6 13.5l1.9 1.1M16.5 9.4l-1.9 1.1M9.4 13.5l-1.9 1.1"/>',
+        },
+        {
+          name: 'วท.บ. สาขาวิชาวิทยาศาสตร์การเคลื่อนไหวและสุขภาพ',
+          iconBg: 'bg-emerald-50',
+          iconColor: 'text-emerald-700',
+          icon: '<circle cx="14.5" cy="4.5" r="1.8"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 11.5l3-2.5 3.5 1.5 2.5 2.5H19M12.5 10.5l-2 4.5 3.5 2 1 4M10.5 15l-3.5 2.5L4.5 19"/>',
+        },
+        {
+          name: 'วท.บ. สาขาวิชาฉุกเฉินการแพทย์',
+          iconBg: 'bg-red-50',
+          iconColor: 'text-craRed',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7V10z"/><circle cx="7" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path stroke-linecap="round" d="M8.5 9.5v4M6.5 11.5h4"/>',
+        },
+        {
+          name: 'วท.บ. สาขาวิชานวัตกรรมวิทยาศาสตร์การแพทย์',
+          iconBg: 'bg-teal-50',
+          iconColor: 'text-teal-700',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.2L4.8 17.5A2 2 0 006.5 20.5h11a2 2 0 001.7-3L14 9.2V3"/><path stroke-linecap="round" d="M7.5 15h9"/>',
+        },
+        {
+          name: 'วศ.บ. สาขาวิชาวิศวกรรมชีวการแพทย์',
+          iconBg: 'bg-violet-50',
+          iconColor: 'text-violet-700',
+          icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M8.5 12h1.8l1-2 1.4 4 1-2h1.8"/>',
+        },
+        {
+          name: 'วท.บ. สาขาวิชาเทคโนโลยีอาหารทางการแพทย์และสุขภาพ',
+          iconBg: 'bg-amber-50',
+          iconColor: 'text-amber-700',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+        },
+      ];
 
       const ZONES = {
         A: { code: 'A', label: 'หน่วยงานด้านเทคโนโลยี ดาต้า ธนาคาร การวิจัย อุตสาหกรรมด้านเครื่องมือแพทย์และอาหารต่าง ๆ', color: '#f25c24', bookable: true },
@@ -789,7 +1020,7 @@
       let activeZoneFilter = 'ALL';
       let selectedBoothId = null;
       let hoveredBoothId = null;
-      const logoProxyCache = {}; // Cache Promise<dataUrl|null> ต่อ fileId
+      const logoProxyCache = {}; // Cache Promise<dataUrl> ต่อ fileId
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const XLINK_NS = 'http://www.w3.org/1999/xlink';
@@ -898,11 +1129,13 @@
             fetchLogoDataUrl(fileId).then((dataUrl) => {
               if (dataUrl) {
                 imgEl.addEventListener('error', () => {
-                  console.warn('[CRA LOGO] HTML <img> แสดง dataUrl จาก getLogo ไม่ได้:', fileId);
+                  console.warn('[CRA LOGO] HTML แสดง dataUrl จาก getLogo ไม่ได้:', fileId);
                   if (onFail) onFail();
                 }, { once: true });
                 imgEl.src = dataUrl;
-              } else if (onFail) onFail();
+              } else if (onFail) {
+                onFail();
+              }
             });
             return;
           }
@@ -914,9 +1147,10 @@
         tryNext();
       }
 
-      // ตัดบรรทัดภาษาไทยโดยไม่ทำให้สระ/วรรณยุกต์ขาด
+      // --- ตัดบรรทัดภาษาไทยไม่ให้สระ-วรรณยุกต์ขาด ---
       const COMBINING_TH_RE = /[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g;
       const visualLen = (s) => String(s || '').replace(COMBINING_TH_RE, '').length;
+
       function segmentWords(text) {
         try {
           if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
@@ -932,11 +1166,18 @@
             clusters = Array.from(new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(word), (p) => p.segment);
           }
         } catch (_) {}
-        if (!clusters) clusters = word.match(/[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [word];
-        const chunks = []; let cur = '';
+        if (!clusters) {
+          clusters = word.match(/[^\u0E31\u0E34-\u0E3A\u0E47-\u0E4E][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [word];
+        }
+        const chunks = [];
+        let cur = '';
         for (const ch of clusters) {
-          if (cur && visualLen(cur + ch) > maxVis) { chunks.push(cur); cur = ch; }
-          else cur += ch;
+          if (cur && visualLen(cur + ch) > maxVis) {
+            chunks.push(cur);
+            cur = ch;
+          } else {
+            cur += ch;
+          }
         }
         if (cur) chunks.push(cur);
         return chunks;
@@ -950,19 +1191,26 @@
         if (vis <= 8 * scale) { fontSize = Math.min(13, 8.8 * scale); maxLines = 2; maxVisPerLine = Math.floor(9 * scale); }
         else if (vis <= 16 * scale) { fontSize = Math.min(12, 7.3 * scale); maxLines = 3; maxVisPerLine = Math.floor(11 * scale); }
         else if (vis <= 28 * scale) { fontSize = Math.min(10.5, 6.2 * scale); maxLines = 4; maxVisPerLine = Math.floor(13 * scale); }
-
-        const lines = []; let cur = '';
+        const lines = [];
+        let cur = '';
         for (const tk of segmentWords(text)) {
-          if (/^\s+$/.test(tk)) { if (cur && visualLen(cur + ' ') <= maxVisPerLine) cur += ' '; continue; }
-          if (visualLen(cur + tk) <= maxVisPerLine) cur += tk;
-          else if (visualLen(tk) > maxVisPerLine) {
+          if (/^\s+$/.test(tk)) {
+            if (cur && visualLen(cur + ' ') <= maxVisPerLine) cur += ' ';
+            continue;
+          }
+          if (visualLen(cur + tk) <= maxVisPerLine) {
+            cur += tk;
+          } else if (visualLen(tk) > maxVisPerLine) {
             if (cur.trim()) { lines.push(cur.trim()); cur = ''; }
             const parts = splitByGrapheme(tk, maxVisPerLine);
             for (let i = 0; i < parts.length; i++) {
               if (i < parts.length - 1) lines.push(parts[i]);
               else cur = parts[i];
             }
-          } else { if (cur.trim()) lines.push(cur.trim()); cur = tk; }
+          } else {
+            if (cur.trim()) lines.push(cur.trim());
+            cur = tk;
+          }
         }
         if (cur.trim()) lines.push(cur.trim());
         if (lines.length > maxLines) {
@@ -981,13 +1229,19 @@
         const firstY = areaTop + (areaH - totalH) / 2 + fontSize * 0.85;
         const tg = svgEl('g', clipId ? { 'clip-path': `url(#${clipId})`, class: 'no-pointer' } : { class: 'no-pointer' });
         lines.forEach((ln, idx) => {
-          const t = svgEl('text', { x: cx, y: (firstY + idx * lineH).toFixed(1), 'text-anchor': 'middle', 'font-size': fontSize.toFixed(1), 'font-weight': 700, fill });
+          const t = svgEl('text', {
+            x: cx,
+            y: (firstY + idx * lineH).toFixed(1),
+            'text-anchor': 'middle',
+            'font-size': fontSize.toFixed(1),
+            'font-weight': 700,
+            fill,
+          });
           t.textContent = ln;
           tg.appendChild(t);
         });
         return tg;
       }
-
       function elevateBoothNodes(layer, hoverId, selId) {
         if (hoverId) {
           const hg = layer.querySelector(`.booth-group[data-id="${hoverId}"]`);
@@ -997,6 +1251,80 @@
           const sg = layer.querySelector(`.booth-group[data-id="${selId}"]`);
           if (sg && layer.lastElementChild !== sg) layer.appendChild(sg);
         }
+      }
+
+      // โหลดอนิเมชันหนังสือ Lottie ใน Hero (พร้อม fallback SVG กรณีโหลดไม่ขึ้น)
+      function initHeroLottie() {
+        const container = document.getElementById('heroLottieContainer');
+        const fallback = document.getElementById('heroLottieFallback');
+        if (!container || !fallback) return;
+
+        const showFallback = () => {
+          container.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        };
+
+        let tries = 0;
+        const boot = () => {
+          if (typeof window.lottie !== 'undefined' && typeof window.lottie.loadAnimation === 'function') {
+            try {
+              const anim = window.lottie.loadAnimation({
+                container,
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: CONFIG.LOTTIE_HERO_URL,
+                rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
+              });
+              anim.addEventListener('data_failed', showFallback);
+              return;
+            } catch (err) {
+              console.warn('[CRA LOTTIE] โหลดอนิเมชันไม่สำเร็จ:', err);
+              showFallback();
+              return;
+            }
+          }
+          tries += 1;
+          if (tries < 25) setTimeout(boot, 160);
+          else showFallback();
+        };
+        boot();
+      }
+
+      // โหลดรูปอาคารกรมพระศรีสวางควัฒนจาก Google Drive (ลอง =s0 ก่อน แล้ว fallback เป็น thumbnail และ placeholder)
+      function initVenueBuildingImage() {
+        const img = document.getElementById('venueBuildingImg');
+        if (!img) return;
+        const fid = CONFIG.VENUE_BUILDING_FILE_ID;
+        const urls = [
+          `https://lh3.googleusercontent.com/d/${fid}=s0`,
+          `https://drive.google.com/thumbnail?id=${fid}&sz=w1400`,
+          'https://placehold.co/1200x600/e0f2fe/0f2d6b?text=Chulabhorn+Hospital+Building',
+        ];
+        let idx = 0;
+        const next = () => {
+          if (idx < urls.length) img.src = urls[idx++];
+          else img.onerror = null;
+        };
+        img.addEventListener('error', next);
+        next();
+      }
+
+      // แสดงการ์ด 11 หลักสูตร พร้อมไอคอน SVG เฉพาะแต่ละสาขา (คลิกเพื่อไปดูรายละเอียดที่หน้า edu.html)
+      function renderProgramsShowcase() {
+        const grid = document.getElementById('programsGrid');
+        if (!grid) return;
+
+        grid.innerHTML = PROGRAMS_11.map((prog) => `
+          <a href="edu.html?program=${encodeURIComponent(prog.name)}"
+             class="group p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-craNavy/35 hover:shadow-md transition-all flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl ${prog.iconBg} ${prog.iconColor} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">${prog.icon}</svg>
+            </span>
+            <span class="flex-1 text-xs sm:text-sm font-bold text-slate-800 group-hover:text-craNavy leading-snug transition-colors">${esc(prog.name)}</span>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-craOrange group-hover:translate-x-0.5 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        `).join('');
       }
 
       // Mobile Menu
@@ -1531,6 +1859,9 @@
 
       document.getElementById('btnRefreshLive').addEventListener('click', fetchLiveData);
 
+      initHeroLottie();
+      initVenueBuildingImage();
+      renderProgramsShowcase();
       startEventCountdown();
       initFloorplanEvents();
       renderKPIs();
