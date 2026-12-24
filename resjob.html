@@ -240,7 +240,7 @@
                     <span class="w-8 h-8 rounded-xl bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 flex items-center justify-center shrink-0">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v9h10V4M6 13h12M7 13v7M17 13v7"/></svg>
                     </span>
-                    <span>เก้าอี้ 3 ตัว (ขอเพิ่มได้ไม่เกิน 10 ตัว)</span>
+                    <span>เก้าอี้ 3 ตัว (ขอเพิ่มได้ไม่เกิน 5 ตัว)</span>
                   </li>
                   <li class="flex items-center gap-3">
                     <span class="w-8 h-8 rounded-xl bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 flex items-center justify-center shrink-0">
@@ -863,31 +863,31 @@
 
           <hr class="border-slate-100" />
 
-          <!-- ข้อ 7–8: จำนวนคน & ขอเก้าอี้เพิ่ม (เฉพาะตัวเลข 0–10 ตัว) -->
+          <!-- ข้อ 7–8: จำนวนคน (ไม่เกิน 9 คน) & ขอเก้าอี้เพิ่ม (ไม่เกิน 5 ตัว พร้อมปุ่มไม่ขอเพิ่ม) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <div>
               <label for="fStaffCount" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                 <span class="w-5 h-5 rounded-full bg-craNavy text-white text-[11px] font-extrabold inline-flex items-center justify-center shrink-0">7</span>
                 <span>จำนวนผู้มาออกบูธ (คน) <span class="text-rose-500">*</span></span>
               </label>
-              <input id="fStaffCount" type="number" min="1" max="50" value="3" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
-              <div id="lunchAlertBox" class="hidden mt-2 bg-orange-50 border border-orange-300 text-orange-900 rounded-xl p-2.5 text-xs font-semibold">
-                แจ้งเตือน: อาหารกลางวันจัดเตรียมให้เพียง <strong>3 กล่องเท่านั้นค่ะ</strong>
-              </div>
+              <input id="fStaffCount" type="number" min="1" max="9" value="3" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
             </div>
 
             <div>
               <label for="fExtraChairCount" class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
                 <span class="w-5 h-5 rounded-full bg-craNavy text-white text-[11px] font-extrabold inline-flex items-center justify-center shrink-0">8</span>
-                <span>ขอเก้าอี้เพิ่ม (0–10 ตัว)</span>
+                <span>ขอเก้าอี้เพิ่ม (0–5 ตัว)</span>
               </label>
               <div class="flex items-center gap-2">
+                <button id="btnNoExtraChair" type="button" class="px-3.5 h-11 rounded-xl border border-craNavy bg-craNavy text-white text-xs font-bold shrink-0 transition-colors">
+                  ไม่ขอเพิ่ม
+                </button>
                 <button id="btnChairMinus" type="button" aria-label="ลดจำนวนเก้าอี้" class="w-11 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-lg font-extrabold text-craNavy flex items-center justify-center shrink-0 transition-colors">−</button>
-                <input id="fExtraChairCount" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" class="no-spin flex-1 h-11 text-center rounded-xl border border-slate-300 text-base font-extrabold text-craNavy focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+                <input id="fExtraChairCount" type="number" min="0" max="5" step="1" value="0" inputmode="numeric" class="no-spin flex-1 h-11 text-center rounded-xl border border-slate-300 text-base font-extrabold text-craNavy focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
                 <button id="btnChairPlus" type="button" aria-label="เพิ่มจำนวนเก้าอี้" class="w-11 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-lg font-extrabold text-craNavy flex items-center justify-center shrink-0 transition-colors">+</button>
               </div>
               <p class="text-[11px] text-slate-500 mt-1.5">
-                งานจัดเตรียมให้แล้ว 3 ตัว • <span id="chairTotalPreview" class="font-bold text-craNavy">รวมเก้าอี้ทั้งหมด 3 ตัว</span> (เพิ่มได้สูงสุดไม่เกิน 10 ตัว)
+                งานจัดเตรียมให้แล้ว 3 ตัว • <span id="chairTotalPreview" class="font-bold text-craNavy">รวมเก้าอี้ทั้งหมด 3 ตัว</span> (เพิ่มได้สูงสุดไม่เกิน 5 ตัว)
               </p>
             </div>
           </div>
@@ -1090,7 +1090,7 @@
           <div class="font-extrabold">✓ สิ่งที่งานจัดเตรียมให้</div>
           <ul class="list-disc list-inside space-y-0.5 text-xs">
             <li>โต๊ะหน้าขาวพร้อมผ้าคลุม ยาว 120–160 ซม. จำนวน 1 ตัว</li>
-            <li>เก้าอี้ 3 ตัว (ขอเพิ่มได้สูงสุดไม่เกิน 10 ตัว)</li>
+            <li>เก้าอี้ 3 ตัว (ขอเพิ่มได้สูงสุดไม่เกิน 5 ตัว)</li>
             <li>อาหารกลางวัน 3 กล่อง / บูธ</li>
           </ul>
         </div>
@@ -1700,9 +1700,6 @@
           const c = counts[code];
           const unlocked = Boolean(state.unlockedPins[code]);
           const active = state.selectedZone === code;
-          const sizeSummary = code === 'B'
-            ? 'B01 (6×2 ม.) • B02 (4×2 ม.)'
-            : 'CRA1 (3×2 ม.) • CRA2 (4×2 ม.) • CRA3 (2×2 ม.) • CRA4–8 (2.5×2 ม.)';
           return `
             <button type="button" data-special-zone="${code}"
               class="text-left rounded-2xl border p-3.5 transition-all flex items-start justify-between gap-3 ${active ? 'text-white shadow-md ring-2 ring-offset-1' : 'bg-slate-50/80 border-slate-200 hover:bg-white hover:border-slate-300 text-slate-800'}"
@@ -1719,7 +1716,6 @@
                       </span>`}
                 </div>
                 <div class="text-[11px] leading-snug font-medium ${active ? 'text-white/95' : 'text-slate-600'}">${esc(z.label)}</div>
-                <div class="text-[10px] ${active ? 'text-white/80' : 'text-slate-400'}">${esc(sizeSummary)}</div>
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${active ? 'bg-white/25 text-white' : 'bg-white border border-slate-200 text-slate-600'}">
                 ว่าง ${c.avail}/${c.total}
@@ -2235,22 +2231,42 @@
       });
 
       document.getElementById('fStaffCount').addEventListener('input', (e) => {
-        const n = Number(e.target.value || 0);
-        document.getElementById('lunchAlertBox').classList.toggle('hidden', n <= 3);
+        const raw = e.target.value;
+        if (raw === '') return;
+        let n = parseInt(raw, 10);
+        if (isNaN(n)) return;
+        if (n < 1) e.target.value = '1';
+        if (n > 9) {
+          e.target.value = '9';
+          showToast('สามารถระบุจำนวนผู้มาออกบูธได้สูงสุดไม่เกิน 9 คนครับ', 'warning');
+        }
       });
 
-      // สเต็ปเปอร์ขอเก้าอี้เพิ่ม (บังคับ 0–10 ตัวเท่านั้น)
+      // สเต็ปเปอร์ขอเก้าอี้เพิ่ม (บังคับ 0–5 ตัวเท่านั้น พร้อมปุ่มไม่ขอเพิ่ม)
       const chairInput = document.getElementById('fExtraChairCount');
+      const btnNoExtraChair = document.getElementById('btnNoExtraChair');
       function updateChairPreview() {
         let v = parseInt(chairInput.value, 10);
         if (isNaN(v)) v = 0;
         if (v < 0) { v = 0; chairInput.value = '0'; }
-        if (v > 10) {
-          v = 10;
-          chairInput.value = '10';
-          showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 10 ตัวครับ', 'warning');
+        if (v > 5) {
+          v = 5;
+          chairInput.value = '5';
+          showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 5 ตัวครับ', 'warning');
+        }
+        if (btnNoExtraChair) {
+          btnNoExtraChair.className = v === 0
+            ? 'px-3.5 h-11 rounded-xl border border-craNavy bg-craNavy text-white text-xs font-bold shrink-0 transition-colors'
+            : 'px-3.5 h-11 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shrink-0 transition-colors';
         }
         document.getElementById('chairTotalPreview').textContent = `รวมเก้าอี้ทั้งหมด ${3 + v} ตัว`;
+      }
+      if (btnNoExtraChair) {
+        btnNoExtraChair.addEventListener('click', () => {
+          chairInput.value = '0';
+          state.formDirty = true;
+          updateChairPreview();
+        });
       }
       document.getElementById('btnChairMinus').addEventListener('click', () => {
         const cur = parseInt(chairInput.value, 10) || 0;
@@ -2260,8 +2276,8 @@
       });
       document.getElementById('btnChairPlus').addEventListener('click', () => {
         const cur = parseInt(chairInput.value, 10) || 0;
-        if (cur >= 10) {
-          showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 10 ตัวครับ', 'warning');
+        if (cur >= 5) {
+          showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 5 ตัวครับ', 'warning');
           return;
         }
         chairInput.value = String(cur + 1);
@@ -2367,8 +2383,8 @@
         if (!position) { showToast('กรุณากรอกข้อ 4: ตำแหน่งผู้ประสานงาน', 'warning'); document.getElementById('fPosition').focus(); return null; }
         if (formattedPhone.replace(/\D/g, '').length !== 10) { showToast('กรุณากรอกข้อ 5: เบอร์โทรศัพท์ให้ครบ 10 หลัก (000-000-0000)', 'warning'); document.getElementById('fPhone').focus(); return null; }
         if (!lineId) { showToast('กรุณากรอกข้อ 6: Line ID ผู้ประสาน', 'warning'); document.getElementById('fLine').focus(); return null; }
-        if (!staffCount || staffCount < 1 || staffCount > 50) { showToast('กรุณากรอกข้อ 7: จำนวนผู้มาออกบูธ 1–50 คน', 'warning'); return null; }
-        if (isNaN(extraChairCount) || extraChairCount < 0 || extraChairCount > 10) { showToast('ข้อ 8: จำนวนเก้าอี้ขอเพิ่มต้องอยู่ระหว่าง 0–10 ตัวเท่านั้น', 'warning'); return null; }
+        if (!staffCount || staffCount < 1 || staffCount > 9) { showToast('กรุณากรอกข้อ 7: จำนวนผู้มาออกบูธ 1–9 คน', 'warning'); return null; }
+        if (isNaN(extraChairCount) || extraChairCount < 0 || extraChairCount > 5) { showToast('ข้อ 8: จำนวนเก้าอี้ขอเพิ่มต้องอยู่ระหว่าง 0–5 ตัวเท่านั้น', 'warning'); return null; }
         if (!inviteAttn) { showToast('กรุณากรอกข้อ 9: ชื่อ/ตำแหน่งผู้รับหนังสือเชิญ', 'warning'); document.getElementById('fInviteAttn').focus(); return null; }
         if (inviteChannel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inviteEmail)) {
           showToast('กรุณากรอกข้อ 10: อีเมลสำหรับรับหนังสือเชิญให้ถูกต้อง', 'warning'); document.getElementById('fInviteEmail').focus(); return null;
