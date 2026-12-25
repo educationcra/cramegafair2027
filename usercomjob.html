@@ -249,35 +249,93 @@
       <!-- เนื้อหาหลัก 2 คอลัมน์ -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- ฝั่งซ้าย: รายละเอียดที่ลงทะเบียนไว้ (1–14) -->
-        <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden print-break-avoid">
-          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold text-craNavy">รายละเอียดที่คุณลงทะเบียนไว้</h2>
-            <span id="bookingTimestampText" class="text-xs text-slate-400">-</span>
-          </div>
-
-          <div class="p-5 space-y-5">
-            <!-- ส่วนหัวหน่วยงาน + โลโก้พื้นหลังสีขาว -->
-            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
-              <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-2 shrink-0">
-                <img id="detailLogoImg" referrerpolicy="no-referrer" src="" alt="โลโก้หน่วยงาน" class="hidden max-w-full max-h-full object-contain bg-white" />
-                <span id="detailLogoEmpty" class="text-[11px] font-bold text-slate-400 text-center leading-tight">ยังไม่ได้แนบ<br />โลโก้</span>
-              </div>
-              <div class="text-center sm:text-left min-w-0 flex-1 space-y-1">
-                <div class="text-base sm:text-lg font-extrabold text-craNavy leading-snug" id="detailCompanyName">-</div>
-                <div class="text-xs text-slate-600 leading-relaxed" id="detailZoneDesc">-</div>
-                <div id="detailAdminNoteWrap" class="hidden pt-1">
-                  <span class="inline-block text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1" id="detailAdminNote"></span>
-                </div>
-              </div>
+        <!-- ฝั่งซ้าย: รายละเอียดที่ลงทะเบียนไว้ (1–14) + ผังตำแหน่งบูธ & กราฟิกจำลองขนาดบูธ -->
+        <div class="lg:col-span-8 space-y-6">
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden print-break-avoid">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-craNavy">รายละเอียดที่คุณลงทะเบียนไว้</h2>
+              <span id="bookingTimestampText" class="text-xs text-slate-400">-</span>
             </div>
 
-            <!-- รายการข้อมูลข้อ 1–14 -->
-            <dl id="detailFieldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm"></dl>
-          </div>
-        </section>
+            <div class="p-5 space-y-5">
+              <!-- ส่วนหัวหน่วยงาน + โลโก้พื้นหลังสีขาว -->
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4">
+                <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-2 shrink-0">
+                  <img id="detailLogoImg" referrerpolicy="no-referrer" src="" alt="โลโก้หน่วยงาน" class="hidden max-w-full max-h-full object-contain bg-white" />
+                  <span id="detailLogoEmpty" class="text-[11px] font-bold text-slate-400 text-center leading-tight">ยังไม่ได้แนบ<br />โลโก้</span>
+                </div>
+                <div class="text-center sm:text-left min-w-0 flex-1 space-y-1">
+                  <div class="text-base sm:text-lg font-extrabold text-craNavy leading-snug" id="detailCompanyName">-</div>
+                  <div class="text-xs text-slate-600 leading-relaxed" id="detailZoneDesc">-</div>
+                  <div id="detailAdminNoteWrap" class="hidden pt-1">
+                    <span class="inline-block text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1" id="detailAdminNote"></span>
+                  </div>
+                </div>
+              </div>
 
-        <!-- ฝั่งขวา: Line OpenChat + เตรียมตัววันงาน + ผังย่อ v3 -->
+              <!-- รายการข้อมูลข้อ 1–14 -->
+              <dl id="detailFieldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs sm:text-sm"></dl>
+            </div>
+          </section>
+
+          <!-- แถวแผนผังย่อ + กราฟิกจำลองขนาดบูธจริง (วางคู่กันใต้รายละเอียดเพื่อความสมดุล) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- การ์ดผังย่อแสดงตำแหน่งบูธของคุณ (v3 — ทางเข้า-ออกด้านบนขวา) -->
+            <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3 print-break-avoid">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-craNavy">ตำแหน่งบูธของคุณบนผังงาน</h3>
+                <span id="miniMapBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full text-white bg-craNavy shrink-0">-</span>
+              </div>
+              <div class="rounded-2xl border border-slate-100 bg-slate-50/50 p-2 flex-1 flex items-center">
+                <svg id="miniFloorplanSvg" viewBox="0 0 1018 910" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังย่อแสดงตำแหน่งบูธของคุณ">
+                  <path d="M 237 120 L 75 120 L 75 224 L 89 224 L 89 246 L 75 246 L 75 438 L 89 438 L 89 462 L 75 462 L 75 642 L 89 642 L 89 666 L 75 666 L 75 850 L 925 850 L 925 186 M 925 138 L 925 100 L 237 100 L 237 120"
+                    fill="#ffffff" stroke="#1b3d7a" stroke-width="2.5" stroke-linejoin="round" />
+                  <polygon points="920,162 942,148 942,176" fill="#f25c24" />
+                  <text x="948" y="159" text-anchor="start" font-size="13" font-weight="800" fill="#f25c24">ทางเข้า-</text>
+                  <text x="948" y="175" text-anchor="start" font-size="13" font-weight="800" fill="#f25c24">ออก</text>
+                  <rect x="237" y="100" width="581" height="42" fill="#32353b" />
+                  <rect x="118" y="808" width="178" height="42" fill="#32353b" />
+                  <rect x="398" y="808" width="415" height="42" fill="#32353b" />
+                  <rect x="118" y="400" width="104" height="156" fill="#173873" rx="3" />
+                  <text x="170" y="485" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff" transform="rotate(-90 170 485)">STAGE</text>
+                  <g id="miniBoothsLayer"></g>
+                </svg>
+              </div>
+            </section>
+
+            <!-- การ์ดกราฟิกจำลองขนาดบูธ & จำนวนโต๊ะ/เก้าอี้ตามขนาดจริง -->
+            <section class="rounded-3xl bg-gradient-to-br from-craNavy via-craBlue to-[#c94715] text-white p-4 sm:p-5 shadow-md flex flex-col justify-between gap-3 print-break-avoid">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold text-white">
+                  <span class="w-2 h-2 rounded-full bg-orange-300"></span>
+                  <span id="boothIsoTitle">จำลองพื้นที่บูธของคุณ</span>
+                </span>
+                <span id="boothIsoSizePill" class="text-xs font-extrabold text-orange-200 tabular-nums">ขนาด 2 × 2 ม.</span>
+              </div>
+
+              <!-- พื้นที่เรนเดอร์ Isometric SVG ตามขนาดบูธจริง -->
+              <div id="boothIsoSvgWrap" class="rounded-2xl bg-slate-950/20 border border-white/15 p-2 overflow-hidden flex-1 flex items-center justify-center"></div>
+
+              <!-- แถบสรุปอุปกรณ์มาตรฐานในกราฟิก -->
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] sm:text-[11px] font-bold">
+                <div class="flex items-center gap-1.5 bg-white/10 rounded-xl px-2 py-1.5 border border-white/15">
+                  <span class="w-4 h-4 rounded-full bg-craNavy border border-white/60 text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">1</span>
+                  <span id="isoLegendTable" class="leading-tight">โต๊ะ 1 ตัว</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-white/10 rounded-xl px-2 py-1.5 border border-white/15">
+                  <span class="w-4 h-4 rounded-full bg-sky-600 border border-white/60 text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">2</span>
+                  <span id="isoLegendChair" class="leading-tight">เก้าอี้ 3 ตัว</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-white/10 rounded-xl px-2 py-1.5 border border-white/15">
+                  <span class="w-4 h-4 rounded-full bg-craOrange border border-white/60 text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                  <span id="isoLegendLunch" class="leading-tight">อาหาร 3 กล่อง</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ฝั่งขวา: Line OpenChat + เตรียมตัววันงาน -->
         <aside class="lg:col-span-4 space-y-5">
 
           <!-- การ์ด Line OpenChat -->
@@ -321,7 +379,7 @@
               <div class="font-extrabold">✓ สิ่งที่งานจัดเตรียมให้สำหรับบูธของคุณ</div>
               <ul class="list-disc list-inside space-y-0.5 text-[11.5px]">
                 <li>พื้นที่บูธ <strong id="prepBoothSize">2×2 ม.</strong></li>
-                <li>โต๊ะหน้าขาวพร้อมผ้าคลุม 120–160 ซม. (1 ตัว)</li>
+                <li id="prepTableLine">โต๊ะหน้าขาวพร้อมผ้าคลุม 120–160 ซม. (1 ตัว)</li>
                 <li id="prepChairsLine">เก้าอี้ 3 ตัว (มาตรฐาน)</li>
                 <li>อาหารกลางวัน <strong>3 กล่อง / บูธ</strong></li>
               </ul>
@@ -336,29 +394,6 @@
               <div class="font-bold text-slate-700">ติดต่อสอบถาม: งานประชาสัมพันธ์ ฝ่ายสื่อสารองค์กร</div>
               <div>โทร. <strong id="prepContactPhone" class="text-craNavy">02-576-6772 หรือ 062-373-2311</strong></div>
               <div>อีเมล: <a id="prepContactEmail" href="mailto:craopenhouse@gmail.com" class="text-craNavy font-bold hover:underline">craopenhouse@gmail.com</a></div>
-            </div>
-          </div>
-
-          <!-- การ์ดผังย่อแสดงตำแหน่งบูธของคุณ (v3 — ทางเข้า-ออกด้านบนขวา) -->
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 space-y-2.5 print-break-avoid">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold text-craNavy">ตำแหน่งบูธของคุณบนผังงาน</h3>
-              <span id="miniMapBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full text-white bg-craNavy">-</span>
-            </div>
-            <div class="rounded-2xl border border-slate-100 bg-slate-50/50 p-1.5">
-              <svg id="miniFloorplanSvg" viewBox="0 0 1018 910" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังย่อแสดงตำแหน่งบูธของคุณ">
-                <path d="M 237 120 L 75 120 L 75 224 L 89 224 L 89 246 L 75 246 L 75 438 L 89 438 L 89 462 L 75 462 L 75 642 L 89 642 L 89 666 L 75 666 L 75 850 L 925 850 L 925 186 M 925 138 L 925 100 L 237 100 L 237 120"
-                  fill="#ffffff" stroke="#1b3d7a" stroke-width="2.5" stroke-linejoin="round" />
-                <polygon points="920,162 942,148 942,176" fill="#f25c24" />
-                <text x="948" y="159" text-anchor="start" font-size="13" font-weight="800" fill="#f25c24">ทางเข้า-</text>
-                <text x="948" y="175" text-anchor="start" font-size="13" font-weight="800" fill="#f25c24">ออก</text>
-                <rect x="237" y="100" width="581" height="42" fill="#32353b" />
-                <rect x="118" y="808" width="178" height="42" fill="#32353b" />
-                <rect x="398" y="808" width="415" height="42" fill="#32353b" />
-                <rect x="118" y="400" width="104" height="156" fill="#173873" rx="3" />
-                <text x="170" y="485" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff" transform="rotate(-90 170 485)">STAGE</text>
-                <g id="miniBoothsLayer"></g>
-              </svg>
             </div>
           </div>
         </aside>
@@ -445,7 +480,7 @@
               <input id="eExtraChairCount" type="number" min="0" max="5" step="1" value="0" inputmode="numeric" class="no-spin flex-1 h-11 text-center rounded-xl border border-slate-300 text-base font-extrabold text-craNavy focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
               <button id="btnEditChairPlus" type="button" aria-label="เพิ่มจำนวนเก้าอี้" class="w-11 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-lg font-extrabold text-craNavy flex items-center justify-center shrink-0">+</button>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1.5">งานจัดเตรียมให้แล้ว 3 ตัว • <span id="editChairTotalPreview" class="font-bold text-craNavy">รวมเก้าอี้ทั้งหมด 3 ตัว</span> (เพิ่มได้สูงสุดไม่เกิน 5 ตัว)</p>
+            <p class="text-[11px] text-slate-500 mt-1.5">งานจัดเตรียมให้แล้ว <span id="editBaseChairText">3</span> ตัว • <span id="editChairTotalPreview" class="font-bold text-craNavy">รวมเก้าอี้ทั้งหมด 3 ตัว</span> (เพิ่มได้สูงสุดไม่เกิน 5 ตัว)</p>
           </div>
         </div>
 
@@ -660,6 +695,25 @@
         const zoneCode = (b && b.zone) || (id.startsWith('CRA') ? 'CRA' : id.charAt(0)) || 'A';
         return { booth: b, zone: ZONES[zoneCode] || ZONES.A, sizeText: (b && b.sizeText) || '2×2 ม.' };
       };
+      // คำนวณขนาดพื้นที่และจำนวนโต๊ะ/เก้าอี้มาตรฐานตามขนาดบูธจริง
+      const getBoothSpecs = (boothId, sizeText) => {
+        const id = String(boothId || '').trim().toUpperCase();
+        const sz = String(sizeText || '').replace(/\s+/g, '');
+        const m = sz.match(/(\d+(?:\.\d+)?)[x×](\d+(?:\.\d+)?)/i);
+        const w = m ? parseFloat(m[1]) : 2;
+        const d = m ? parseFloat(m[2]) : 2;
+        let tables = 1;
+        let baseChairs = 3;
+        if (w >= 6 || id === 'B01') {
+          tables = 4;
+          baseChairs = 8;
+        } else if (w >= 3) {
+          tables = 2;
+          baseChairs = 5;
+        }
+        const fmt = (n) => (Number.isInteger(n) ? String(n) : String(n));
+        return { w, d, tables, baseChairs, sizeLabel: `${fmt(w)} × ${fmt(d)} ม.` };
+      };
       const parseExtraChairs = (bk) => {
         if (typeof bk?.extraChairCount === 'number' && !isNaN(bk.extraChairCount)) return Math.min(5, Math.max(0, bk.extraChairCount));
         const m = String(bk?.extraChairNote || '').match(/ขอเพิ่ม\s*(\d+)\s*ตัว/);
@@ -863,6 +917,7 @@
         const ps = state.publicSettings || {};
         const meta = getBoothMeta(b.boothId);
         const sizeText = b.sizeText || meta.sizeText;
+        const specs = getBoothSpecs(b.boothId, sizeText);
         const chairs = parseExtraChairs(b);
 
         // แถบบัญชี
@@ -962,8 +1017,8 @@
 
         // รายการข้อ 1–14
         const chairText = chairs > 0
-          ? `ขอเพิ่ม ${chairs} ตัว (รวมทั้งหมด ${3 + chairs} ตัว)`
-          : 'ไม่ขอเพิ่ม (ใช้ 3 ตัวมาตรฐาน)';
+          ? `ขอเพิ่ม ${chairs} ตัว (รวมทั้งหมด ${specs.baseChairs + chairs} ตัว)`
+          : `ไม่ขอเพิ่ม (ใช้ ${specs.baseChairs} ตัวมาตรฐาน)`;
         const rows = [
           ['1. ชื่อบริษัท / หน่วยงาน', b.companyName],
           ['2. ประเภทองค์กร & ขนาดพื้นที่', `โซน ${meta.zone.code} (${sizeText}) — ${meta.zone.label}`],
@@ -981,8 +1036,8 @@
           ['14. ความยินยอม PDPA', b.pdpaConsent || 'ยินยอม'],
         ];
         document.getElementById('detailFieldsGrid').innerHTML = rows.map(([k, v]) => `
-          <div class="bg-slate-50 border border-slate-200/75 rounded-2xl p-3">
-            <dt class="text-[11px] font-bold text-slate-500">${esc(k)}</dt>
+          <div class="py-2.5 border-b border-slate-100">
+            <dt class="text-[11px] font-bold text-slate-400">${esc(k)}</dt>
             <dd class="font-semibold text-slate-800 mt-0.5 break-words">${esc(v || '-')}</dd>
           </div>`).join('');
 
@@ -1012,9 +1067,10 @@
         if (ps.setupTimeText) document.getElementById('prepSetupText').textContent = ps.setupTimeText;
         if (ps.venueText) document.getElementById('prepVenueText').textContent = ps.venueText;
         document.getElementById('prepBoothSize').textContent = `${b.boothId} (${sizeText})`;
+        document.getElementById('prepTableLine').textContent = `โต๊ะหน้าขาวพร้อมผ้าคลุม 120–160 ซม. (${specs.tables} ตัว)`;
         document.getElementById('prepChairsLine').textContent = chairs > 0
-          ? `เก้าอี้ 3 ตัว + ขอเพิ่ม ${chairs} ตัว (รวม ${3 + chairs} ตัว)`
-          : 'เก้าอี้ 3 ตัว (มาตรฐาน)';
+          ? `เก้าอี้ ${specs.baseChairs} ตัว + ขอเพิ่ม ${chairs} ตัว (รวม ${specs.baseChairs + chairs} ตัว)`
+          : `เก้าอี้ ${specs.baseChairs} ตัว (มาตรฐาน)`;
         if (ps.contactPhone) document.getElementById('prepContactPhone').textContent = ps.contactPhone;
         if (ps.contactEmail) {
           const emailEl = document.getElementById('prepContactEmail');
@@ -1022,8 +1078,9 @@
           emailEl.href = 'mailto:' + ps.contactEmail;
         }
 
-        // ผังย่อ v3
+        // ผังย่อ v3 & กราฟิกจำลองขนาดบูธจริง (Isometric SVG)
         renderMiniFloorplan(b.boothId, meta);
+        renderBoothIsoGraphic(b.boothId, sizeText, chairs);
 
         // ประวัติการจองก่อนหน้า
         const others = state.bookings.slice(1);
@@ -1108,6 +1165,234 @@
         if (myNode) layer.appendChild(myNode);
       }
 
+      // --- วาดกราฟิกจำลองขนาดบูธ Isometric 3D ตามขนาดพื้นที่จริง (โต๊ะ 1/2/4 ตัว, เก้าอี้ 3/5/8 ตัว) ---
+      function renderBoothIsoGraphic(boothId, sizeText, extraChairs) {
+        const wrap = document.getElementById('boothIsoSvgWrap');
+        if (!wrap) return;
+        const specs = getBoothSpecs(boothId, sizeText);
+        const { w, d, tables, baseChairs, sizeLabel } = specs;
+        const totalChairs = baseChairs + (extraChairs || 0);
+
+        document.getElementById('boothIsoTitle').textContent = `จำลองบูธ ${boothId}`;
+        document.getElementById('boothIsoSizePill').textContent = `ขนาด ${sizeLabel}`;
+        document.getElementById('isoLegendTable').textContent = `โต๊ะ ${tables} ตัว`;
+        document.getElementById('isoLegendChair').textContent = extraChairs > 0
+          ? `เก้าอี้ ${baseChairs}+${extraChairs} ตัว`
+          : `เก้าอี้ ${baseChairs} ตัว`;
+        document.getElementById('isoLegendLunch').textContent = 'อาหาร 3 กล่อง';
+
+        // คำนวณอัตราส่วน Isometric ให้พอดีใน viewBox 420×275 สำหรับทุกขนาด (2×2 ถึง 6×3 ม.)
+        const VB_W = 420, VB_H = 275;
+        const span = w + d;
+        const unit = Math.min(54, Math.max(24, 240 / span));
+        const sx = unit * 0.866;
+        const sy = unit * 0.45;
+        const sz = unit * 0.78;
+        const wallH = 1.25;
+
+        const minX = -d * sx;
+        const maxX = w * sx;
+        const minY = -wallH * sz;
+        const maxY = (w + d) * sy + 26;
+        const ox = (VB_W - (maxX - minX)) / 2 - minX;
+        const oy = (VB_H - (maxY - minY)) / 2 - minY + 4;
+
+        const proj = (u, v, z = 0) => [
+          Number((ox + (u - v) * sx).toFixed(1)),
+          Number((oy + (u + v) * sy - z * sz).toFixed(1)),
+        ];
+        const pts = (arr) => arr.map(([u, v, z]) => proj(u, v, z).join(',')).join(' ');
+        const fmtDim = (n) => (Number.isInteger(n) ? `${n}.0 ม.` : `${n} ม.`);
+
+        // สร้างกริดพื้นทุก 0.5 เมตร
+        const gridLines = [];
+        for (let u = 0.5; u < w - 0.01; u += 0.5) {
+          const [x1, y1] = proj(u, 0, 0), [x2, y2] = proj(u, d, 0);
+          gridLines.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`);
+        }
+        for (let v = 0.5; v < d - 0.01; v += 0.5) {
+          const [x1, y1] = proj(0, v, 0), [x2, y2] = proj(w, v, 0);
+          gridLines.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`);
+        }
+
+        // คำนวณตำแหน่งโต๊ะ (1, 2, หรือ 4 ตัว) ตามความกว้าง w
+        const tableList = [];
+        const tableDepth = 0.62;
+        const tableH = 0.74;
+        const tableV1 = d - 0.24;
+        const tableV0 = tableV1 - tableDepth;
+        const gap = tables === 4 ? 0.10 : (tables === 2 ? (w >= 4 ? 0.18 : 0.12) : 0);
+        const margin = tables === 4 ? 0.24 : (tables === 2 ? (w >= 4 ? 0.36 : 0.22) : (w > 2 ? 0.5 : 0.3));
+        const eachW = (w - margin * 2 - gap * (tables - 1)) / tables;
+        for (let i = 0; i < tables; i++) {
+          const u0 = margin + i * (eachW + gap);
+          tableList.push({ u0, u1: u0 + eachW, v0: tableV0, v1: tableV1 });
+        }
+
+        // คำนวณตำแหน่งเก้าอี้มาตรฐาน (3, 5, หรือ 8 ตัว) เรียงด้านหลังโต๊ะอย่างสมมาตร
+        const chairList = [];
+        const chairW = Math.min(0.42, (w - 0.4) / (baseChairs * 1.25));
+        const chairD = Math.min(0.40, chairW);
+        const chairV1 = Math.max(chairD + 0.12, tableV0 - 0.14);
+        const chairV0 = chairV1 - chairD;
+        const cStart = margin + chairW * 0.55;
+        const cEnd = w - margin - chairW * 0.55;
+        for (let i = 0; i < baseChairs; i++) {
+          const cu = baseChairs === 1 ? w / 2 : cStart + (i * (cEnd - cStart)) / (baseChairs - 1);
+          chairList.push({ u0: cu - chairW / 2, u1: cu + chairW / 2, v0: chairV0, v1: chairV1 });
+        }
+
+        // วาดเก้าอี้ทีละตัว (เรียงจากหลังซ้ายไปหน้าขวา)
+        const seatZ = 0.44;
+        const backZ = 0.86;
+        const chairsSvg = chairList.map((c) => {
+          const { u0, u1, v0, v1 } = c;
+          const [blx, bly] = proj(u0, v0, 0), [bltx, blty] = proj(u0, v0, seatZ);
+          const [brx, bry] = proj(u1, v0, 0), [brtx, brty] = proj(u1, v0, seatZ);
+          const [flx, fly] = proj(u0, v1, 0), [fltx, flty] = proj(u0, v1, seatZ);
+          const [frx, fry] = proj(u1, v1, 0), [frtx, frty] = proj(u1, v1, seatZ);
+          const [bplx, bply] = proj(u0, v0, backZ), [bprx, bpry] = proj(u1, v0, backZ);
+          return `
+            <g>
+              <polygon points="${pts([[u0 - 0.04, v0 - 0.04, 0], [u1 + 0.04, v0 - 0.04, 0], [u1 + 0.04, v1 + 0.04, 0], [u0 - 0.04, v1 + 0.04, 0]])}" fill="#0f2d6b" fill-opacity="0.12" />
+              <line x1="${blx}" y1="${bly}" x2="${bltx}" y2="${blty}" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="${brx}" y1="${bry}" x2="${brtx}" y2="${brty}" stroke="#334155" stroke-width="1.7" stroke-linecap="round" />
+              <line x1="${flx}" y1="${fly}" x2="${fltx}" y2="${flty}" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="${frx}" y1="${fry}" x2="${frtx}" y2="${frty}" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+              <polygon points="${pts([[u0, v1, seatZ], [u1, v1, seatZ], [u1, v1, seatZ - 0.07], [u0, v1, seatZ - 0.07]])}" fill="#0f2d6b" />
+              <polygon points="${pts([[u1, v0, seatZ], [u1, v1, seatZ], [u1, v1, seatZ - 0.07], [u1, v0, seatZ - 0.07]])}" fill="#172554" />
+              <polygon points="${pts([[u0, v0, seatZ], [u1, v0, seatZ], [u1, v1, seatZ], [u0, v1, seatZ]])}" fill="#2563eb" stroke="#0f2d6b" stroke-width="0.7" stroke-linejoin="round" />
+              <line x1="${bltx}" y1="${blty}" x2="${bplx}" y2="${bply}" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="${brtx}" y1="${brty}" x2="${bprx}" y2="${bpry}" stroke="#334155" stroke-width="1.7" stroke-linecap="round" />
+              <polygon points="${pts([[u0, v0, backZ], [u1, v0, backZ], [u1, v0, seatZ + 0.14], [u0, v0, seatZ + 0.14]])}" fill="url(#isoChairGrad)" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round" />
+            </g>`;
+        }).join('');
+
+        // วาดโต๊ะหน้าขาวพร้อมผ้าคลุมทีละตัว
+        const tablesSvg = tableList.map((t) => {
+          const { u0, u1, v0, v1 } = t;
+          const mid1 = u0 + (u1 - u0) * 0.25;
+          const mid2 = u0 + (u1 - u0) * 0.55;
+          const mid3 = u0 + (u1 - u0) * 0.82;
+          const f1a = proj(mid1, v1, tableH - 0.04), f1b = proj(mid1, v1, 0.03);
+          const f2a = proj(mid2, v1, tableH - 0.04), f2b = proj(mid2, v1, 0.03);
+          const f3a = proj(mid3, v1, tableH - 0.04), f3b = proj(mid3, v1, 0.03);
+          return `
+            <g>
+              <polygon points="${pts([[u0 - 0.04, v0 + 0.06, 0], [u1 + 0.06, v0 + 0.06, 0], [u1 + 0.06, v1 + 0.1, 0], [u0 - 0.04, v1 + 0.1, 0]])}" fill="#0f2d6b" fill-opacity="0.16" />
+              <polygon points="${pts([[u0, v1, tableH], [u1, v1, tableH], [u1, v1, 0], [u0, v1, 0]])}" fill="url(#isoTableFront)" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round" />
+              <g stroke="#cbd5e1" stroke-width="0.7">
+                <line x1="${f1a[0]}" y1="${f1a[1]}" x2="${f1b[0]}" y2="${f1b[1]}" />
+                <line x1="${f2a[0]}" y1="${f2a[1]}" x2="${f2b[0]}" y2="${f2b[1]}" />
+                <line x1="${f3a[0]}" y1="${f3a[1]}" x2="${f3b[0]}" y2="${f3b[1]}" />
+              </g>
+              <polygon points="${pts([[u1, v0, tableH], [u1, v1, tableH], [u1, v1, 0], [u1, v0, 0]])}" fill="url(#isoTableSide)" stroke="#94a3b8" stroke-width="0.8" stroke-linejoin="round" />
+              <polygon points="${pts([[u0, v0, tableH], [u1, v0, tableH], [u1, v1, tableH], [u0, v1, tableH]])}" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" stroke-linejoin="round" />
+            </g>`;
+        }).join('');
+
+        // วางอาหารกลางวัน 3 กล่องบนโต๊ะแรก (หรือโต๊ะกลาง)
+        const hostTable = tableList[Math.floor((tableList.length - 1) / 2)];
+        const boxW = Math.min(0.24, (hostTable.u1 - hostTable.u0) * 0.22);
+        const boxD = boxW * 0.92;
+        const boxH = 0.11;
+        const bV0 = (hostTable.v0 + hostTable.v1) / 2 - boxD / 2;
+        const bCenter = (hostTable.u0 + hostTable.u1) / 2;
+        const lunchSvg = [-1, 0, 1].map((idx) => {
+          const u0 = bCenter + idx * (boxW + 0.08) - boxW / 2;
+          const u1 = u0 + boxW;
+          const v0 = bV0, v1 = bV0 + boxD;
+          const z0 = tableH, z1 = tableH + boxH;
+          return `
+            <g>
+              <polygon points="${pts([[u0, v1, z1], [u1, v1, z1], [u1, v1, z0], [u0, v1, z0]])}" fill="#d97706" />
+              <polygon points="${pts([[u1, v0, z1], [u1, v1, z1], [u1, v1, z0], [u1, v0, z0]])}" fill="#b45309" />
+              <polygon points="${pts([[u0, v0, z1], [u1, v0, z1], [u1, v1, z1], [u0, v1, z1]])}" fill="#fff7ed" stroke="#f25c24" stroke-width="0.85" stroke-linejoin="round" />
+              <polygon points="${pts([[u0 + boxW * 0.35, v0, z1], [u0 + boxW * 0.65, v0, z1], [u0 + boxW * 0.65, v1, z1], [u0 + boxW * 0.35, v1, z1]])}" fill="#f25c24" opacity="0.9" />
+            </g>`;
+        }).join('');
+
+        // เส้นบอกขนาดพื้นที่ด้านกว้าง W ม. (ขอบหน้าซ้าย-ล่าง) และด้านลึก D ม. (ขอบหน้าขวา-ล่าง)
+        const [flx, fly] = proj(0, d, 0);
+        const [frx, fry] = proj(w, d, 0);
+        const [brx, bry] = proj(w, 0, 0);
+        const dimOffY = 18;
+        const wMidX = ((flx + frx) / 2 - 4).toFixed(1), wMidY = ((fly + fry) / 2 + dimOffY).toFixed(1);
+        const dMidX = ((frx + brx) / 2 + 4).toFixed(1), dMidY = ((fry + bry) / 2 + dimOffY).toFixed(1);
+
+        // ฐานความหนาพื้น (Plinth)
+        const plinthH = 0.14;
+        const [p0x, p0y] = proj(0, d, 0);
+        const [p0dx, p0dy] = proj(0, d, -plinthH);
+        const [p1x, p1y] = proj(w, d, 0);
+        const [p1dx, p1dy] = proj(w, d, -plinthH);
+        const [p2x, p2y] = proj(w, 0, 0);
+        const [p2dx, p2dy] = proj(w, 0, -plinthH);
+        const [flwX, flwY] = proj(0, d, wallH * 0.55);
+
+        wrap.innerHTML = `
+          <svg viewBox="0 0 ${VB_W} ${VB_H}" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพจำลองบูธ ${esc(boothId)} ขนาด ${esc(sizeLabel)} พร้อมโต๊ะ ${tables} ตัว และเก้าอี้ ${totalChairs} ตัว">
+            <defs>
+              <linearGradient id="isoFloorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e0f2fe" />
+              </linearGradient>
+              <linearGradient id="isoWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
+              </linearGradient>
+              <linearGradient id="isoTableFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <linearGradient id="isoTableSide" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient id="isoChairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#0f2d6b" />
+              </linearGradient>
+            </defs>
+
+            <!-- กรอบผนังด้านหลัง -->
+            <polygon points="${pts([[0, 0, 0], [w, 0, 0], [w, 0, wallH], [0, 0, wallH]])}" fill="url(#isoWallGrad)" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 3" stroke-linejoin="round" />
+            <line x1="${flx}" y1="${fly}" x2="${flwX}" y2="${flwY}" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3" />
+
+            <!-- เงาใต้ฐาน -->
+            <polygon points="${pts([[0, 0, -0.22], [w, 0, -0.22], [w, d, -0.22], [0, d, -0.22]])}" fill="#020617" fill-opacity="0.26" />
+
+            <!-- ขอบความหนาแผ่นพื้น -->
+            <polygon points="${p0x},${p0y} ${p1x},${p1y} ${p1dx},${p1dy} ${p0dx},${p0dy}" fill="#94a3b8" stroke="#64748b" stroke-width="0.6" />
+            <polygon points="${p1x},${p1y} ${p2x},${p2y} ${p2dx},${p2dy} ${p1dx},${p1dy}" fill="#64748b" stroke="#475569" stroke-width="0.6" />
+
+            <!-- พื้นบูธ + กริดทุก 0.5 ม. -->
+            <polygon points="${pts([[0, 0, 0], [w, 0, 0], [w, d, 0], [0, d, 0]])}" fill="url(#isoFloorGrad)" />
+            <g stroke="#cbd5e1" stroke-width="0.75" stroke-opacity="0.85">${gridLines.join('')}</g>
+            <polygon points="${pts([[0, 0, 0], [w, 0, 0], [w, d, 0], [0, d, 0]])}" fill="none" stroke="#f25c24" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" />
+
+            <!-- เก้าอี้มาตรฐาน (${baseChairs} ตัว) -->
+            ${chairsSvg}
+
+            <!-- โต๊ะหน้าขาวผ้าคลุม (${tables} ตัว) -->
+            ${tablesSvg}
+
+            <!-- อาหารกลางวัน 3 กล่อง -->
+            ${lunchSvg}
+
+            <!-- เส้นบอกขนาดพื้นที่จริง -->
+            <g>
+              <line x1="${flx - 4}" y1="${fly + dimOffY - 2}" x2="${frx - 4}" y2="${fry + dimOffY - 2}" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" />
+              <rect x="${Number(wMidX) - 24}" y="${Number(wMidY) - 10}" width="48" height="17" rx="8.5" fill="#0f2d6b" stroke="#fde68a" stroke-width="1" />
+              <text x="${wMidX}" y="${Number(wMidY) + 2}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">${esc(fmtDim(w))}</text>
+
+              <line x1="${frx + 4}" y1="${fry + dimOffY - 2}" x2="${brx + 4}" y2="${bry + dimOffY - 2}" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" />
+              <rect x="${Number(dMidX) - 24}" y="${Number(dMidY) - 10}" width="48" height="17" rx="8.5" fill="#0f2d6b" stroke="#fde68a" stroke-width="1" />
+              <text x="${dMidX}" y="${Number(dMidY) + 2}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">${esc(fmtDim(d))}</text>
+            </g>
+          </svg>`;
+      }
+
       // --- ปุ่มรีเฟรชสถานะ (พร้อม Spinner) & พิมพ์ ---
       document.getElementById('btnRefreshStatus').addEventListener('click', async () => {
         const btn = document.getElementById('btnRefreshStatus');
@@ -1128,6 +1413,9 @@
       const btnEditNoChair = document.getElementById('btnEditNoChair');
 
       function updateEditChairPreview() {
+        const b = state.primaryBooking;
+        const meta = b ? getBoothMeta(b.boothId) : null;
+        const specs = b ? getBoothSpecs(b.boothId, b.sizeText || meta.sizeText) : { baseChairs: 3 };
         let v = parseInt(eChairInput.value, 10);
         if (isNaN(v)) v = 0;
         if (v < 0) { v = 0; eChairInput.value = '0'; }
@@ -1139,7 +1427,9 @@
         btnEditNoChair.className = v === 0
           ? 'px-3.5 h-11 rounded-xl border border-craNavy bg-craNavy text-white text-xs font-bold shrink-0 transition-colors'
           : 'px-3.5 h-11 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shrink-0 transition-colors';
-        document.getElementById('editChairTotalPreview').textContent = `รวมเก้าอี้ทั้งหมด ${3 + v} ตัว`;
+        const baseEl = document.getElementById('editBaseChairText');
+        if (baseEl) baseEl.textContent = String(specs.baseChairs);
+        document.getElementById('editChairTotalPreview').textContent = `รวมเก้าอี้ทั้งหมด ${specs.baseChairs + v} ตัว`;
       }
 
       btnEditNoChair.addEventListener('click', () => { eChairInput.value = '0'; updateEditChairPreview(); });
