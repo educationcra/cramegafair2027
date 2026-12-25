@@ -94,7 +94,7 @@
         <a href="index.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">หน้าหลัก</a>
         <a href="resjob.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">หน้าจองบูธ</a>
         <a href="edu.html" class="hidden md:inline-flex px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">11 หลักสูตร</a>
-        <button id="btnHeaderRefresh" type="button" class="hidden px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors inline-flex items-center gap-1.5">
+        <button id="btnHeaderRefresh" type="button" class="hidden px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-70 text-white transition-colors inline-flex items-center justify-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M20 9A8 8 0 006.3 5.3L4 9m16 6l-2.3 3.7A8 8 0 014 15"/></svg>
           <span>รีเฟรช</span>
         </button>
@@ -122,51 +122,137 @@
       </div>
       <div class="flex flex-col items-center gap-3 pt-1">
         <div id="googleBtnSlot" class="min-h-[44px] flex items-center justify-center"></div>
+        <div id="loginSpinnerHint" class="hidden text-xs font-bold text-craNavy inline-flex items-center justify-center gap-1.5"></div>
         <p class="text-[11px] text-slate-400">เฉพาะบัญชีผู้ดูแลระบบที่กำหนดไว้เท่านั้น</p>
       </div>
     </section>
 
-    <!-- 2. หน้าจอแจ้งไม่มีสิทธิ์แอดมิน -->
+    <!-- 2. หน้าจอแจ้งไม่มีสิทธิ์ผู้ดูแลระบบ (Forbidden) -->
     <section id="forbiddenGate" class="hidden bg-white rounded-3xl border border-rose-200 shadow-lg p-7 sm:p-10 text-center max-w-xl mx-auto mt-6 space-y-4">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path stroke-linecap="round" d="M9 9l6 6M15 9l-6 6"/>
         </svg>
       </div>
-      <h2 class="text-xl font-extrabold text-slate-900">บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ</h2>
-      <p id="forbiddenEmailText" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-      <p class="text-xs text-slate-500">
-        หากคุณเป็นทีมงานแอดมิน กรุณาเพิ่มอีเมลนี้ลงในค่า <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">ADMIN_EMAILS</code> ในแท็บ <strong>Settings</strong> ของ Google Sheets (คั่นหลายคนด้วยเครื่องหมาย <code class="bg-slate-100 px-1 rounded">,</code>)
-      </p>
-      <div class="flex flex-wrap justify-center gap-2 pt-2">
-        <button id="btnForbiddenLogout" type="button" class="px-5 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-bold">เปลี่ยนบัญชี Google</button>
-        <a href="usercomjob.html" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">ไปหน้าสถานะผู้ประกอบการ</a>
+      <div class="space-y-1.5">
+        <h2 class="text-xl font-extrabold text-rose-700">บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ</h2>
+        <p id="forbiddenEmailText" class="text-xs sm:text-sm text-slate-600"></p>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          กรุณาเพิ่มอีเมลของคุณในคอลัมน์ <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-[11px]">ADMIN_EMAILS</code> ของแท็บ <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-[11px]">Settings</code> หรือสลับไปใช้บัญชีแอดมิน
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+        <button id="btnForbiddenLogout" type="button" class="px-5 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition-colors">เปลี่ยนบัญชี Google</button>
+        <a href="index.html" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">กลับหน้าหลัก</a>
       </div>
     </section>
 
-    <!-- 3. Skeleton Screen ระหว่างโหลดข้อมูล -->
-    <section id="loadingSkeleton" class="hidden space-y-5" aria-busy="true" aria-label="กำลังโหลดข้อมูลแอดมิน">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 animate-pulse">
-        <div class="h-24 bg-amber-100/70 rounded-2xl"></div>
-        <div class="h-24 bg-emerald-100/70 rounded-2xl"></div>
-        <div class="h-24 bg-slate-200/80 rounded-2xl"></div>
-        <div class="h-24 bg-slate-200/80 rounded-2xl"></div>
-        <div class="h-24 bg-purple-100/70 rounded-2xl col-span-2 sm:col-span-1"></div>
+    <!-- 3. Skeleton Screen ระหว่างโหลดข้อมูลเต็มหน้า -->
+    <section id="loadingSkeleton" class="hidden space-y-5 animate-pulse" aria-busy="true" aria-label="กำลังโหลดข้อมูลแอดมิน">
+      <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-slate-200 shrink-0"></div>
+          <div class="space-y-2">
+            <div class="h-4 w-44 bg-slate-200 rounded-lg"></div>
+            <div class="h-3 w-56 bg-slate-100 rounded-lg"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="h-9 w-32 bg-amber-100 rounded-xl"></div>
+          <div class="h-9 w-28 bg-blue-100 rounded-xl"></div>
+          <div class="h-9 w-24 bg-emerald-100 rounded-xl"></div>
+        </div>
       </div>
-      <div class="h-14 bg-white rounded-2xl border border-slate-200 animate-pulse"></div>
-      <div class="h-96 bg-white rounded-3xl border border-slate-200 p-5 animate-pulse space-y-3">
-        <div class="h-10 bg-slate-100 rounded-xl"></div>
-        <div class="h-16 bg-slate-100 rounded-xl"></div>
-        <div class="h-16 bg-slate-100 rounded-xl"></div>
-        <div class="h-16 bg-slate-100 rounded-xl"></div>
-        <div class="h-16 bg-slate-100 rounded-xl"></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="h-24 bg-amber-100/70 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="h-3 w-28 bg-amber-200/80 rounded"></div>
+          <div class="h-7 w-16 bg-amber-200 rounded-lg"></div>
+        </div>
+        <div class="h-24 bg-white border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="h-3 w-24 bg-emerald-100 rounded"></div>
+          <div class="h-7 w-16 bg-emerald-100 rounded-lg"></div>
+        </div>
+        <div class="h-24 bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="h-3 w-28 bg-slate-200 rounded"></div>
+          <div class="h-7 w-20 bg-slate-200 rounded-lg"></div>
+        </div>
+        <div class="h-24 bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="h-3 w-28 bg-slate-200 rounded"></div>
+          <div class="h-7 w-16 bg-slate-200 rounded-lg"></div>
+        </div>
+        <div class="h-24 bg-white border border-purple-200 rounded-2xl p-3.5 space-y-2.5 col-span-2 sm:col-span-1">
+          <div class="h-3 w-28 bg-purple-100 rounded"></div>
+          <div class="h-7 w-16 bg-purple-100 rounded-lg"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="h-[68px] bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-100/70 shrink-0"></div>
+          <div class="space-y-2 flex-1"><div class="h-3 w-24 bg-slate-200 rounded"></div><div class="h-4 w-20 bg-slate-200 rounded"></div></div>
+        </div>
+        <div class="h-[68px] bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-100/70 shrink-0"></div>
+          <div class="space-y-2 flex-1"><div class="h-3 w-24 bg-slate-200 rounded"></div><div class="h-4 w-20 bg-slate-200 rounded"></div></div>
+        </div>
+        <div class="h-[68px] bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100/70 shrink-0"></div>
+          <div class="space-y-2 flex-1"><div class="h-3 w-24 bg-slate-200 rounded"></div><div class="h-4 w-20 bg-slate-200 rounded"></div></div>
+        </div>
+        <div class="h-[68px] bg-white border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100/70 shrink-0"></div>
+          <div class="space-y-2 flex-1"><div class="h-3 w-24 bg-slate-200 rounded"></div><div class="h-4 w-20 bg-slate-200 rounded"></div></div>
+        </div>
+      </div>
+
+      <div class="h-12 w-full sm:w-96 bg-white rounded-2xl border border-slate-200"></div>
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <div class="h-7 w-20 bg-slate-200 rounded-full"></div>
+          <div class="h-7 w-28 bg-slate-100 rounded-full"></div>
+          <div class="h-7 w-24 bg-slate-100 rounded-full"></div>
+          <div class="h-7 w-20 bg-slate-100 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-6 h-10 bg-slate-100 rounded-xl"></div>
+          <div class="md:col-span-3 h-10 bg-slate-100 rounded-xl"></div>
+          <div class="md:col-span-3 h-10 bg-slate-100 rounded-xl"></div>
+        </div>
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-100">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-2xl bg-slate-200 shrink-0"></div>
+              <div class="w-12 h-12 rounded-xl bg-slate-100 shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-sm"><div class="h-4 w-3/4 bg-slate-200 rounded"></div><div class="h-3 w-1/2 bg-slate-100 rounded"></div></div>
+            </div>
+            <div class="hidden sm:flex gap-2"><div class="h-8 w-20 bg-slate-100 rounded-xl"></div><div class="h-8 w-20 bg-emerald-100 rounded-xl"></div></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-100">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-2xl bg-slate-200 shrink-0"></div>
+              <div class="w-12 h-12 rounded-xl bg-slate-100 shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-sm"><div class="h-4 w-2/3 bg-slate-200 rounded"></div><div class="h-3 w-2/5 bg-slate-100 rounded"></div></div>
+            </div>
+            <div class="hidden sm:flex gap-2"><div class="h-8 w-20 bg-slate-100 rounded-xl"></div><div class="h-8 w-20 bg-emerald-100 rounded-xl"></div></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-100">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-2xl bg-slate-200 shrink-0"></div>
+              <div class="w-12 h-12 rounded-xl bg-slate-100 shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-sm"><div class="h-4 w-3/5 bg-slate-200 rounded"></div><div class="h-3 w-1/2 bg-slate-100 rounded"></div></div>
+            </div>
+            <div class="hidden sm:flex gap-2"><div class="h-8 w-20 bg-slate-100 rounded-xl"></div><div class="h-8 w-20 bg-emerald-100 rounded-xl"></div></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 4. แดชบอร์ดหลักแอดมิน -->
     <div id="adminDashboard" class="hidden space-y-5">
 
-      <!-- แถบต้อนรับแอดมิน + สถานะ API -->
+      <!-- แถบต้อนรับแอดมิน + ปุ่มเครื่องมือด่วน -->
       <section class="bg-white rounded-2xl border border-slate-200 px-4 py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <img id="adminAvatarImg" referrerpolicy="no-referrer" src="https://placehold.co/64x64/0f2d6b/ffffff?text=A" alt="รูปแอดมิน" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0" onerror="this.src='https://placehold.co/64x64/0f2d6b/ffffff?text=A'" />
@@ -180,15 +266,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
-          <button id="btnReleaseExpired" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center gap-1.5 transition-colors">
+          <button id="btnReleaseExpired" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 disabled:opacity-70 text-amber-800 border border-amber-200 inline-flex items-center justify-center gap-1.5 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
             <span>ปล่อยบูธครบ 48 ชม.</span>
           </button>
-          <button id="btnSyncBooths" type="button" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-craNavy border border-blue-200 inline-flex items-center gap-1.5 transition-colors">
+          <button id="btnSyncBooths" type="button" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 disabled:opacity-70 text-craNavy border border-blue-200 inline-flex items-center justify-center gap-1.5 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M20 9A8 8 0 006.3 5.3L4 9m16 6l-2.3 3.7A8 8 0 014 15"/></svg>
             <span>ซิงก์ผัง Booths</span>
           </button>
-          <button id="btnExportCsv" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm inline-flex items-center gap-1.5 transition-colors">
+          <button id="btnExportCsv" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
             <span>ส่งออก CSV</span>
           </button>
@@ -277,54 +363,83 @@
       <section id="tabPanelBookings" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <!-- แถบค้นหาและตัวกรอง -->
         <div class="p-4 sm:p-5 border-b border-slate-100 space-y-3">
-          <div class="flex flex-wrap gap-1.5" id="statusFilterRow"></div>
-
+          <div id="statusFilterRow" class="flex flex-wrap gap-1.5"></div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
             <div class="md:col-span-6 relative">
               <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-              <input id="searchInput" type="search" placeholder="ค้นหาเลขบูธ, รหัสจอง, บริษัท, ผู้ประสาน, อีเมล, เบอร์โทร, ทะเบียนรถ..." class="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40 focus:border-craOrange" />
+              <input id="searchInput" type="search" placeholder="ค้นหาเลขบูธ, รหัสจอง, ชื่อบริษัท, ผู้ประสาน, เบอร์โทร, อีเมล..." class="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40 focus:border-craOrange" />
             </div>
             <div class="md:col-span-3">
               <select id="zoneFilterSelect" aria-label="กรองตามโซน" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
                 <option value="ALL">ทุกโซน (A, H, T, E, S, B, CRA)</option>
-                <option value="A">โซน A: เทคโนโลยี/วิจัย/อาหาร</option>
-                <option value="H">โซน H: โรงพยาบาลรัฐและเอกชน</option>
-                <option value="T">โซน T: Healthcare/รัฐ-เอกชน</option>
-                <option value="E">โซน E: ศึกษาต่อ/แนะแนว</option>
-                <option value="S">โซน S: สปอนเซอร์</option>
-                <option value="B">โซน B: พาร์ทเนอร์ (PIN)</option>
-                <option value="CRA">โซน CRA: ราชวิทยาลัยฯ (PIN)</option>
+                <option value="A">โซน A — เทคโนโลยี/วิจัย/อาหาร</option>
+                <option value="H">โซน H — โรงพยาบาลรัฐและเอกชน</option>
+                <option value="T">โซน T — Healthcare / รัฐ-เอกชน</option>
+                <option value="E">โซน E — ศึกษาต่อ/แนะแนวอาชีพ</option>
+                <option value="S">โซน S — สปอนเซอร์</option>
+                <option value="B">โซน B — พาร์ทเนอร์ (PIN)</option>
+                <option value="CRA">โซน CRA — ราชวิทยาลัยฯ (PIN)</option>
               </select>
             </div>
             <div class="md:col-span-3">
               <select id="sortSelect" aria-label="เรียงลำดับ" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
-                <option value="priority">เรียง: รออนุมัติใกล้หมดเวลาก่อน</option>
-                <option value="newest">เรียง: จองล่าสุดก่อน</option>
-                <option value="booth">เรียง: เลขบูธ A → Z</option>
+                <option value="priority">เรียงตามความเร่งด่วน (ติดจอง 48 ชม. ก่อน)</option>
+                <option value="newest">เรียงตามเวลาจองล่าสุด</option>
+                <option value="booth">เรียงตามรหัสบูธ (A → Z)</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- มุมมองตาราง (Desktop lg+) -->
-        <div class="hidden lg:block overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
-            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
-              <tr>
-                <th class="px-4 py-3 whitespace-nowrap">บูธ / ขนาด</th>
-                <th class="px-4 py-3">หน่วยงาน &amp; โลโก้</th>
-                <th class="px-4 py-3">ผู้ประสานงาน</th>
-                <th class="px-4 py-3 whitespace-nowrap">คน / เก้าอี้ / จอดรถ</th>
-                <th class="px-4 py-3 whitespace-nowrap">สถานะ / เวลาคงเหลือ</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="bookingsTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
+        <!-- Skeleton Screen ภายในตารางระหว่างรีเฟรชข้อมูล -->
+        <div id="bookingsRefreshSkeleton" class="hidden p-4 sm:p-5 space-y-3 animate-pulse" aria-busy="true" aria-label="กำลังอัปเดตรายการจอง">
+          <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-2xl bg-slate-200 shrink-0"></div>
+              <div class="w-12 h-12 rounded-xl bg-slate-200/70 shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-md"><div class="h-4 w-3/4 bg-slate-200 rounded"></div><div class="h-3 w-1/2 bg-slate-100 rounded"></div></div>
+            </div>
+            <div class="hidden sm:flex gap-2"><div class="h-8 w-20 bg-slate-200/80 rounded-xl"></div><div class="h-8 w-20 bg-emerald-100 rounded-xl"></div></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-2xl bg-slate-200 shrink-0"></div>
+              <div class="w-12 h-12 rounded-xl bg-slate-200/70 shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-md"><div class="h-4 w-2/3 bg-slate-200 rounded"></div><div class="h-3 w-2/5 bg-slate-100 rounded"></div></div>
+            </div>
+            <div class="hidden sm:flex gap-2"><div class="h-8 w-20 bg-slate-200/80 rounded-xl"></div><div class="h-8 w-20 bg-emerald-100 rounded-xl"></div></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-2xl bg-slate-200 shrink-0"></div>
+              <div class="w-12 h-12 rounded-xl bg-slate-200/70 shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-md"><div class="h-4 w-3/5 bg-slate-200 rounded"></div><div class="h-3 w-1/2 bg-slate-100 rounded"></div></div>
+            </div>
+            <div class="hidden sm:flex gap-2"><div class="h-8 w-20 bg-slate-200/80 rounded-xl"></div><div class="h-8 w-20 bg-emerald-100 rounded-xl"></div></div>
+          </div>
         </div>
 
-        <!-- มุมมองการ์ด (Mobile / Tablet) -->
-        <div id="bookingsCardList" class="lg:hidden divide-y divide-slate-100"></div>
+        <div id="bookingsListWrap">
+          <!-- มุมมองตาราง (Desktop lg+) -->
+          <div class="hidden lg:block overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3 whitespace-nowrap">บูธ / ขนาด</th>
+                  <th class="px-4 py-3">หน่วยงาน &amp; โลโก้</th>
+                  <th class="px-4 py-3">ผู้ประสานงาน</th>
+                  <th class="px-4 py-3 whitespace-nowrap">คน / เก้าอี้ / จอดรถ</th>
+                  <th class="px-4 py-3 whitespace-nowrap">สถานะ / เวลาคงเหลือ</th>
+                  <th class="px-4 py-3 text-right whitespace-nowrap">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- มุมมองการ์ด (Mobile / Tablet) -->
+          <div id="bookingsCardList" class="lg:hidden divide-y divide-slate-100"></div>
+        </div>
 
         <!-- กรณีไม่พบรายการ -->
         <div id="bookingsEmptyMsg" class="hidden p-10 text-center text-sm text-slate-400">
@@ -436,7 +551,6 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
-        <!-- พรีวิวโลโก้พื้นหลังสีขาว -->
         <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div class="w-28 h-28 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-2 shrink-0">
             <img id="detLogoImg" referrerpolicy="no-referrer" src="https://placehold.co/200x200/ffffff/64748b?text=LOGO" alt="โลโก้ผู้ประกอบการ" class="max-w-full max-h-full object-contain bg-white" />
@@ -483,7 +597,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button id="btnCancelApprove" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">ย้อนกลับ</button>
-          <button id="btnConfirmApprove" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">✓ ยืนยันการจอง</button>
+          <button id="btnConfirmApprove" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-70 text-white text-xs font-extrabold shadow-sm inline-flex items-center justify-center">✓ ยืนยันการจอง</button>
         </div>
       </form>
     </div>
@@ -513,7 +627,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button id="btnCancelReject" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">ไม่ยกเลิก</button>
-          <button id="btnConfirmReject" type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">ยืนยันยกเลิก &amp; คืนพื้นที่</button>
+          <button id="btnConfirmReject" type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-70 text-white text-xs font-extrabold shadow-sm inline-flex items-center justify-center">ยืนยันยกเลิก &amp; คืนพื้นที่</button>
         </div>
       </form>
     </div>
@@ -552,7 +666,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button id="btnCancelSpecial" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-700">ยกเลิก</button>
-          <button id="btnSaveSpecial" type="submit" class="px-5 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white font-extrabold shadow-sm">บันทึกการตั้งค่า</button>
+          <button id="btnSaveSpecial" type="submit" class="px-5 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 disabled:opacity-70 text-white font-extrabold shadow-sm inline-flex items-center justify-center">บันทึกการตั้งค่า</button>
         </div>
       </form>
     </div>
@@ -578,7 +692,6 @@
       };
 
       const HAS_GAS_API = Boolean(CONFIG.GAS_API_URL && !CONFIG.GAS_API_URL.includes('YOUR_'));
-      const HAS_GOOGLE_CLIENT = Boolean(CONFIG.GOOGLE_CLIENT_ID && !CONFIG.GOOGLE_CLIENT_ID.includes('YOUR_'));
 
       const ZONES = {
         A: { code: 'A', label: 'หน่วยงานด้านเทคโนโลยี ดาต้า ธนาคาร การวิจัย อุตสาหกรรมด้านเครื่องมือแพทย์และอาหารต่าง ๆ', color: '#f25c24', bookable: true },
@@ -647,12 +760,38 @@
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const XLINK_NS = 'http://www.w3.org/1999/xlink';
+      const SPINNER_SVG = '<svg class="animate-spin inline-block w-3.5 h-3.5 mr-1.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>';
       const svgEl = (tag, attrs = {}) => {
         const el = document.createElementNS(SVG_NS, tag);
         Object.entries(attrs).forEach(([k, v]) => { if (v !== undefined && v !== null) el.setAttribute(k, String(v)); });
         return el;
       };
       const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+      // ตัวช่วยสลับสถานะ Spinner บนปุ่มกดทั้งหมด
+      function setBtnLoading(btn, isLoading, loadingLabel) {
+        if (!btn) return;
+        if (isLoading) {
+          if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = `${SPINNER_SVG}<span>${esc(loadingLabel || 'กำลังดำเนินการ...')}</span>`;
+        } else {
+          btn.disabled = false;
+          if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+        }
+      }
+
+      // สลับ Skeleton ภายในตารางรายการจองระหว่างรีเฟรช
+      function setInlineBookingsLoading(isLoading) {
+        const sk = document.getElementById('bookingsRefreshSkeleton');
+        const listWrap = document.getElementById('bookingsListWrap');
+        const emptyMsg = document.getElementById('bookingsEmptyMsg');
+        if (!sk || !listWrap) return;
+        sk.classList.toggle('hidden', !isLoading);
+        listWrap.classList.toggle('hidden', isLoading);
+        if (isLoading && emptyMsg) emptyMsg.classList.add('hidden');
+      }
+
       const getBoothMeta = (boothId) => {
         const id = String(boothId || '').trim().toUpperCase();
         const b = BOOTH_BY_ID[id];
@@ -779,7 +918,7 @@
         tryNext();
       }
 
-      // --- Session & Demo DB ---
+      // --- Session Storage ---
       function loadAuthSession() {
         try {
           const raw = localStorage.getItem(CONFIG.AUTH_STORAGE_KEY);
@@ -800,7 +939,8 @@
       // --- ควบคุมหน้าจอหลัก ---
       function showScreen(name) {
         ['loginGate', 'forbiddenGate', 'loadingSkeleton', 'adminDashboard'].forEach((id) => {
-          document.getElementById(id).classList.toggle('hidden', id !== name);
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', id !== name);
         });
         const loggedIn = name === 'adminDashboard' || name === 'loadingSkeleton';
         document.getElementById('btnHeaderRefresh').classList.toggle('hidden', !loggedIn);
@@ -848,15 +988,28 @@
         return res.json();
       }
 
-      async function fetchAdminDashboard(silentFromCache) {
-        showScreen('loadingSkeleton');
+      async function fetchAdminDashboard(silentFromCache, opts = {}) {
+        const dashVisible = !document.getElementById('adminDashboard').classList.contains('hidden');
+        const useInlineSkeleton = Boolean(opts.inlineOnly && dashVisible);
+        const loginHint = document.getElementById('loginSpinnerHint');
+
+        if (useInlineSkeleton) {
+          setInlineBookingsLoading(true);
+        } else {
+          if (loginHint && !document.getElementById('loginGate').classList.contains('hidden')) {
+            loginHint.innerHTML = `${SPINNER_SVG}<span>กำลังตรวจสอบสิทธิ์ผู้ดูแลระบบ...</span>`;
+            loginHint.classList.remove('hidden');
+          }
+          showScreen('loadingSkeleton');
+        }
+
         try {
           const data = await callAdminApi('listBookings');
           if (!data.ok) {
             if (data.code === 'FORBIDDEN') {
               document.getElementById('forbiddenEmailText').innerHTML = `อีเมลที่เข้าสู่ระบบขณะนี้: <strong class="text-slate-900">${esc(state.admin?.email || 'บัญชีนี้')}</strong>`;
               showScreen('forbiddenGate');
-              return;
+              return false;
             }
             if (data.code === 'UNAUTHORIZED') {
               clearAuthSession();
@@ -864,7 +1017,7 @@
               state.admin = null;
               showScreen('loginGate');
               if (!silentFromCache) showToast(data.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 'warning');
-              return;
+              return false;
             }
             throw new Error(data.error || 'โหลดข้อมูลแอดมินไม่สำเร็จ');
           }
@@ -880,9 +1033,14 @@
           state.settingsSummary = data.settingsSummary || { bookingOpen: true };
           showScreen('adminDashboard');
           renderAll();
+          return true;
         } catch (err) {
-          showScreen('loginGate');
+          if (!useInlineSkeleton) showScreen('loginGate');
           showToast(err.message || 'ไม่สามารถเชื่อมต่อระบบได้', 'error');
+          return false;
+        } finally {
+          if (loginHint) loginHint.classList.add('hidden');
+          setInlineBookingsLoading(false);
         }
       }
 
@@ -896,9 +1054,15 @@
       }
       document.getElementById('btnLogout').addEventListener('click', logout);
       document.getElementById('btnForbiddenLogout').addEventListener('click', logout);
-      document.getElementById('btnHeaderRefresh').addEventListener('click', () => {
-        fetchAdminDashboard(false);
-        showToast('กำลังอัปเดตข้อมูลล่าสุด...', 'info');
+      document.getElementById('btnHeaderRefresh').addEventListener('click', async () => {
+        const btn = document.getElementById('btnHeaderRefresh');
+        setBtnLoading(btn, true, 'กำลังรีเฟรช...');
+        try {
+          const ok = await fetchAdminDashboard(false, { inlineOnly: true });
+          if (ok) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว', 'success');
+        } finally {
+          setBtnLoading(btn, false);
+        }
       });
 
       // --- Render รวมทั้งหมด ---
@@ -1067,7 +1231,6 @@
         list.sort((a, b) => {
           if (state.sortBy === 'booth') return String(a.boothId).localeCompare(String(b.boothId));
           if (state.sortBy === 'newest') return new Date(b.timestamp || 0) - new Date(a.timestamp || 0);
-          // priority: ติดจอง 48 ชม. ขึ้นก่อนเรียงจากใกล้หมดเวลาสุด -> ยืนยันแล้ว -> อื่นๆ
           const rank = { 'ติดจอง 48 ชม.': 0, 'ยืนยันแล้ว': 1, 'หลุดจอง': 2, 'ยกเลิก': 3 };
           const ra = rank[a.status] ?? 9, rb = rank[b.status] ?? 9;
           if (ra !== rb) return ra - rb;
@@ -1208,6 +1371,7 @@
       function renderAdminFloorplan() {
         const layer = document.getElementById('adminBoothsLayer');
         const clips = document.getElementById('admClipPaths');
+        if (!layer || !clips) return;
         layer.innerHTML = '';
         clips.innerHTML = '';
 
@@ -1221,15 +1385,24 @@
           clip.appendChild(b.points ? svgEl('polygon', { points: b.points }) : svgEl('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: b.h - 2 }));
           clips.appendChild(clip);
 
-          const g = svgEl('g', { class: 'booth-group', 'data-id': b.id, style: `--booth-hover-scale:${hScale};transform-origin:${b.cx}px ${b.cy}px;` });
+          const g = svgEl('g', {
+            class: 'booth-group',
+            'data-id': b.id,
+            style: `--booth-hover-scale:${hScale};transform-origin:${b.cx}px ${b.cy}px;`,
+          });
+
           let fill = z.color, stroke = '#fff', sw = '1.2';
           if (st.status === 'HELD') { fill = '#fff'; stroke = '#f59e0b'; sw = '2.2'; }
           if (st.status === 'CONFIRMED') { fill = '#fff'; stroke = z.color; sw = '2.2'; }
 
-          g.appendChild(b.points ? svgEl('polygon', { points: b.points, fill, stroke: 'none' }) : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill, stroke: 'none' }));
+          g.appendChild(b.points
+            ? svgEl('polygon', { points: b.points, fill, stroke: 'none' })
+            : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill, stroke: 'none' }));
 
           if (b.isWorkshop) {
-            const tx = svgEl('text', { x: 786, y: 794, 'text-anchor': 'middle', 'font-size': 15.5, 'font-weight': 800, fill: '#111827' }); tx.textContent = 'WORKSHOP'; g.appendChild(tx);
+            const tx = svgEl('text', { x: 786, y: 794, 'text-anchor': 'middle', 'font-size': 15.5, 'font-weight': 800, fill: '#111827' });
+            tx.textContent = 'WORKSHOP';
+            g.appendChild(tx);
             if (hasLogo) {
               const bg = svgEl('rect', { x: 736, y: 750, width: 108, height: 84, rx: 6, fill: '#fff', class: 'no-pointer' });
               const img = svgEl('image', { x: 742, y: 756, width: 96, height: 72, preserveAspectRatio: 'xMidYMid meet', class: 'no-pointer' });
@@ -1238,85 +1411,139 @@
             }
           } else if (st.status === 'HELD' || st.status === 'CONFIRMED') {
             const isHeld = st.status === 'HELD';
-            g.appendChild(svgEl('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: 13.5, fill: isHeld ? '#f59e0b' : z.color, class: 'no-pointer' }));
+            const headerH = 13.5;
+            g.appendChild(svgEl('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: headerH, fill: isHeld ? '#f59e0b' : z.color, class: 'no-pointer' }));
             const top = svgEl('text', { x: b.cx, y: b.y + 10.2, 'text-anchor': 'middle', 'font-size': isHeld ? 6.6 : 7.5, 'font-weight': 800, fill: '#fff' });
             top.textContent = isHeld ? `${b.id} รอ` : `${b.id} ✓`;
             g.appendChild(top);
-            const fallback = svgEl('text', { x: b.cx, y: b.cy + 8, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: isHeld ? '#b45309' : z.color });
-            fallback.textContent = (st.shortText || st.displayName || b.id).slice(0, 10);
-            g.appendChild(fallback);
+
+            const areaTop = b.y + 1 + headerH;
+            const areaH = b.h - headerH - 2;
+            const shortLbl = svgEl('text', { x: b.cx, y: areaTop + areaH / 2 + 3, 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 700, fill: isHeld ? '#b45309' : z.color });
+            shortLbl.textContent = String(st.shortText || st.displayName || (isHeld ? 'ติดจอง' : 'ยืนยันแล้ว')).slice(0, 10);
+            g.appendChild(shortLbl);
+
             if (hasLogo) {
-              const bg = svgEl('rect', { x: b.x + 2, y: b.y + 15.5, width: b.w - 4, height: b.h - 17, fill: '#fff', class: 'no-pointer' });
-              const img = svgEl('image', { x: b.x + 3.5, y: b.y + 16.5, width: b.w - 7, height: b.h - 19, preserveAspectRatio: 'xMidYMid meet', class: 'no-pointer' });
+              const bg = svgEl('rect', { x: b.x + 2, y: areaTop + 1, width: b.w - 4, height: areaH - 2, fill: '#fff', class: 'no-pointer' });
+              const img = svgEl('image', { x: b.x + 3.5, y: areaTop + 2, width: b.w - 7, height: areaH - 4, preserveAspectRatio: 'xMidYMid meet', class: 'no-pointer' });
+              shortLbl.style.display = 'none';
               g.appendChild(bg); g.appendChild(img);
-              loadSvgImageWithFallback(img, st.logoUrl, st.logoFileId, () => { fallback.style.display = 'none'; }, () => { img.remove(); bg.remove(); });
+              loadSvgImageWithFallback(
+                img, st.logoUrl, st.logoFileId,
+                () => { bg.style.display = ''; shortLbl.style.display = 'none'; },
+                () => { img.remove(); bg.remove(); shortLbl.style.display = ''; }
+              );
             }
+          } else if (hasLogo) {
+            const bgY = b.id === 'B01' ? b.y + 15 : b.y + 3;
+            const bgH = b.id === 'B01' ? b.h - 18 : b.h - 6;
+            const fs = b.zone === 'CRA' ? 10.5 : (b.zone === 'B' ? 15 : 13.5);
+            const fallbackLabel = svgEl('text', { x: b.cx, y: b.cy + fs * 0.35, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: '#fff' });
+            fallbackLabel.textContent = b.id;
+            const bg = svgEl('rect', { x: b.x + 3, y: bgY, width: b.w - 6, height: bgH, rx: 3, fill: '#fff', 'clip-path': `url(#aclip-${b.id})`, class: 'no-pointer' });
+            const img = svgEl('image', { x: b.x + 5, y: bgY + 2, width: b.w - 10, height: bgH - 4, preserveAspectRatio: 'xMidYMid meet', 'clip-path': `url(#aclip-${b.id})`, class: 'no-pointer' });
+            fallbackLabel.style.display = 'none';
+            g.appendChild(bg); g.appendChild(img); g.appendChild(fallbackLabel);
+            loadSvgImageWithFallback(
+              img, st.logoUrl, st.logoFileId,
+              () => { bg.style.display = ''; fallbackLabel.style.display = 'none'; },
+              () => { img.remove(); bg.remove(); fallbackLabel.style.display = ''; }
+            );
           } else {
-            const lbl = svgEl('text', { x: b.cx, y: b.cy + 4, 'text-anchor': 'middle', 'font-size': b.zone === 'CRA' ? 10.5 : (b.zone === 'B' ? 15 : 13.5), 'font-weight': 800, fill: '#fff' });
+            const fs = b.zone === 'CRA' ? 10.5 : (b.zone === 'B' ? 15 : 13.5);
+            const lbl = svgEl('text', { x: b.cx, y: b.cy + (z.requiresPin ? 1 : fs * 0.35), 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: '#fff' });
             lbl.textContent = b.id;
             g.appendChild(lbl);
-            if (hasLogo) {
-              const bg = svgEl('rect', { x: b.x + 3, y: b.y + 3, width: b.w - 6, height: b.h - 6, rx: 3, fill: '#fff', 'clip-path': `url(#aclip-${b.id})`, class: 'no-pointer' });
-              const img = svgEl('image', { x: b.x + 5, y: b.y + 5, width: b.w - 10, height: b.h - 10, preserveAspectRatio: 'xMidYMid meet', 'clip-path': `url(#aclip-${b.id})`, class: 'no-pointer' });
-              g.appendChild(bg); g.appendChild(img);
-              loadSvgImageWithFallback(img, st.logoUrl, st.logoFileId, () => { lbl.style.display = 'none'; }, () => { img.remove(); bg.remove(); });
+            if (z.requiresPin) {
+              const sub = svgEl('text', { x: b.cx, y: b.cy + 12.5, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: 'rgba(255,255,255,0.9)' });
+              sub.textContent = b.sizeText;
+              g.appendChild(sub);
             }
           }
+
           g.appendChild(b.points
             ? svgEl('polygon', { points: b.points, fill: 'none', stroke, 'stroke-width': sw, class: 'booth-shape no-pointer' })
             : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill: 'none', stroke, 'stroke-width': sw, class: 'booth-shape no-pointer' }));
+
           layer.appendChild(g);
         });
       }
 
-      const admTip = document.getElementById('admTooltip');
-      const admSvg = document.getElementById('adminFloorplanSvg');
-      const admLayer = document.getElementById('adminBoothsLayer');
-      admSvg.addEventListener('pointermove', (e) => {
-        const g = e.target.closest ? e.target.closest('.booth-group') : null;
-        const id = g ? g.getAttribute('data-id') : null;
-        if (id !== state.hoveredBoothId) {
-          if (state.hoveredBoothId) {
-            const p = admLayer.querySelector(`.booth-group[data-id="${state.hoveredBoothId}"]`);
-            if (p) p.classList.remove('booth-hovered');
+      function initAdminFloorplanEvents() {
+        const svg = document.getElementById('adminFloorplanSvg');
+        const layer = document.getElementById('adminBoothsLayer');
+        const tip = document.getElementById('admTooltip');
+        if (!svg || !layer || !tip) return;
+
+        const moveTip = (e) => {
+          if (tip.classList.contains('hidden')) return;
+          const r = tip.getBoundingClientRect();
+          let x = e.clientX + 14, y = e.clientY + 14;
+          if (x + r.width > window.innerWidth - 10) x = e.clientX - r.width - 14;
+          if (y + r.height > window.innerHeight - 10) y = e.clientY - r.height - 14;
+          tip.style.left = `${x}px`;
+          tip.style.top = `${y}px`;
+        };
+
+        svg.addEventListener('pointermove', (e) => {
+          const g = e.target.closest ? e.target.closest('.booth-group') : null;
+          const id = g ? g.getAttribute('data-id') : null;
+          if (id !== state.hoveredBoothId) {
+            if (state.hoveredBoothId) {
+              const prev = layer.querySelector(`.booth-group[data-id="${state.hoveredBoothId}"]`);
+              if (prev) prev.classList.remove('booth-hovered');
+            }
+            state.hoveredBoothId = id;
+            if (id && g) {
+              if (layer.lastElementChild !== g) layer.appendChild(g);
+              void g.getBoundingClientRect();
+              g.classList.add('booth-hovered');
+              const b = BOOTH_BY_ID[id];
+              const z = ZONES[b.zone];
+              const st = state.boothsMap[id] || { status: z.bookable ? 'AVAILABLE' : 'LOCKED', displayName: '' };
+              tip.innerHTML = `
+                <div class="font-extrabold flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:${z.color}"></span>
+                  <span>${esc(b.id)}</span>
+                  <span class="text-orange-200">${esc(b.sizeText)}</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-0.5">${esc(st.status)}</div>
+                ${st.displayName ? `<div class="text-white font-semibold mt-0.5">${esc(st.displayName)}</div>` : ''}`;
+              tip.classList.remove('hidden');
+              moveTip(e);
+            } else {
+              tip.classList.add('hidden');
+            }
+          } else if (id) {
+            moveTip(e);
           }
-          state.hoveredBoothId = id;
-          if (id && g) {
-            admLayer.appendChild(g);
-            void g.getBoundingClientRect();
-            g.classList.add('booth-hovered');
-            const b = BOOTH_BY_ID[id];
-            const st = state.boothsMap[id] || { status: ZONES[b.zone].bookable ? 'AVAILABLE' : 'LOCKED' };
-            admTip.innerHTML = `<div class="font-extrabold">${esc(b.id)} (${esc(b.sizeText)})</div><div class="text-slate-300 text-[11px]">${esc(st.status)}${st.displayName ? ' • ' + esc(st.displayName) : ''}</div>`;
-            admTip.classList.remove('hidden');
-          } else admTip.classList.add('hidden');
-        }
-        if (id && !admTip.classList.contains('hidden')) {
-          admTip.style.left = Math.min(window.innerWidth - 220, e.clientX + 14) + 'px';
-          admTip.style.top = Math.min(window.innerHeight - 80, e.clientY + 14) + 'px';
-        }
-      });
-      admSvg.addEventListener('pointerleave', () => {
-        if (state.hoveredBoothId) {
-          const p = admLayer.querySelector(`.booth-group[data-id="${state.hoveredBoothId}"]`);
-          if (p) p.classList.remove('booth-hovered');
-          state.hoveredBoothId = null;
-        }
-        admTip.classList.add('hidden');
-      });
-      admSvg.addEventListener('click', (e) => {
-        const g = e.target.closest ? e.target.closest('.booth-group') : null;
-        if (!g) return;
-        const id = g.getAttribute('data-id');
-        const activeBk = state.bookings.find((bk) => bk.boothId === id && (bk.status === 'ติดจอง 48 ชม.' || bk.status === 'ยืนยันแล้ว'));
-        if (activeBk) {
-          openDetailModal(activeBk);
-        } else if (!ZONES[BOOTH_BY_ID[id].zone].bookable) {
-          openSpecialModal(id);
-        } else {
-          showToast(`บูธ ${id} ยังว่างอยู่ (ยังไม่มีรายการจอง)`, 'info');
-        }
-      });
+        });
+
+        svg.addEventListener('pointerleave', () => {
+          if (state.hoveredBoothId) {
+            const prev = layer.querySelector(`.booth-group[data-id="${state.hoveredBoothId}"]`);
+            if (prev) prev.classList.remove('booth-hovered');
+            state.hoveredBoothId = null;
+          }
+          tip.classList.add('hidden');
+        });
+
+        svg.addEventListener('click', (e) => {
+          const g = e.target.closest ? e.target.closest('.booth-group') : null;
+          if (!g) return;
+          const id = g.getAttribute('data-id');
+          const b = BOOTH_BY_ID[id];
+          if (!b) return;
+          const activeBk = state.bookings.find((bk) => bk.boothId === id && (bk.status === 'ติดจอง 48 ชม.' || bk.status === 'ยืนยันแล้ว'));
+          if (activeBk) {
+            openDetailModal(activeBk);
+          } else if (!ZONES[b.zone].bookable) {
+            openSpecialModal(id);
+          } else {
+            showToast(`บูธ ${id} (${b.sizeText}) ขณะนี้ยังว่างอยู่`, 'info');
+          }
+        });
+      }
 
       function renderSpecialBoothsPanel() {
         const specialIds = BOOTHS.filter((b) => !ZONES[b.zone].bookable).map((b) => b.id);
@@ -1461,19 +1688,17 @@
         if (!b) return;
         const note = document.getElementById('approveNoteInput').value.trim();
         const btn = document.getElementById('btnConfirmApprove');
-        btn.disabled = true;
-        btn.textContent = 'กำลังยืนยัน...';
+        setBtnLoading(btn, true, 'กำลังยืนยันและส่งเมล...');
         try {
           const res = await callAdminApi('approve', { bookingId: b.bookingId, note });
           if (!res.ok) throw new Error(res.error || 'ยืนยันไม่สำเร็จ');
           closeApprove();
           showToast(res.message || `ยืนยันบูธ ${b.boothId} สำเร็จ!`, 'success');
-          fetchAdminDashboard(true);
+          await fetchAdminDashboard(true, { inlineOnly: true });
         } catch (err) {
           showToast(err.message || 'เกิดข้อผิดพลาดในการยืนยัน', 'error');
         } finally {
-          btn.disabled = false;
-          btn.textContent = '✓ ยืนยันการจอง';
+          setBtnLoading(btn, false);
         }
       });
 
@@ -1504,19 +1729,17 @@
         const reason = document.getElementById('rejectReasonInput').value.trim();
         if (!reason) { showToast('กรุณาระบุเหตุผลในการยกเลิกก่อนยืนยัน', 'warning'); return; }
         const btn = document.getElementById('btnConfirmReject');
-        btn.disabled = true;
-        btn.textContent = 'กำลังยกเลิก...';
+        setBtnLoading(btn, true, 'กำลังยกเลิกและคืนพื้นที่...');
         try {
           const res = await callAdminApi('reject', { bookingId: b.bookingId, reason });
           if (!res.ok) throw new Error(res.error || 'ยกเลิกไม่สำเร็จ');
           closeReject();
           showToast(res.message || `ยกเลิกและคืนบูธ ${b.boothId} สำเร็จ!`, 'success');
-          fetchAdminDashboard(true);
+          await fetchAdminDashboard(true, { inlineOnly: true });
         } catch (err) {
           showToast(err.message || 'เกิดข้อผิดพลาดในการยกเลิก', 'error');
         } finally {
-          btn.disabled = false;
-          btn.textContent = 'ยืนยันยกเลิก & คืนพื้นที่';
+          setBtnLoading(btn, false);
         }
       });
 
@@ -1575,7 +1798,7 @@
         const displayName = document.getElementById('spDisplayName').value.trim();
         const shortText = document.getElementById('spShortText').value.trim();
         const btn = document.getElementById('btnSaveSpecial');
-        btn.disabled = true;
+        setBtnLoading(btn, true, 'กำลังบันทึก...');
         try {
           const res = await callAdminApi('updateSpecialBooth', {
             boothId, displayName, shortText, logo: state.specialLogoData, clearLogo: state.specialClearLogo,
@@ -1583,37 +1806,37 @@
           if (!res.ok) throw new Error(res.error || 'อัปเดตไม่สำเร็จ');
           closeSpecial();
           showToast(res.message || `อัปเดตพื้นที่ ${boothId} แล้ว`, 'success');
-          fetchAdminDashboard(true);
+          await fetchAdminDashboard(true, { inlineOnly: true });
         } catch (err) {
           showToast(err.message || 'อัปเดตไม่สำเร็จ', 'error');
         } finally {
-          btn.disabled = false;
+          setBtnLoading(btn, false);
         }
       });
 
       // --- ปุ่มเครื่องมือ: ปล่อยบูธหมดอายุ / ซิงก์ผัง / ส่งออก CSV ---
       document.getElementById('btnReleaseExpired').addEventListener('click', async () => {
         const btn = document.getElementById('btnReleaseExpired');
-        btn.disabled = true;
+        setBtnLoading(btn, true, 'กำลังตรวจสอบ...');
         try {
           const res = await callAdminApi('releaseExpired');
           if (!res.ok) throw new Error(res.error);
           showToast(res.message, 'success');
-          fetchAdminDashboard(true);
+          await fetchAdminDashboard(true, { inlineOnly: true });
         } catch (err) { showToast(err.message || 'ไม่สำเร็จ', 'error'); }
-        finally { btn.disabled = false; }
+        finally { setBtnLoading(btn, false); }
       });
 
       document.getElementById('btnSyncBooths').addEventListener('click', async () => {
         const btn = document.getElementById('btnSyncBooths');
-        btn.disabled = true;
+        setBtnLoading(btn, true, 'กำลังซิงก์ผัง...');
         try {
           const res = await callAdminApi('syncBooths');
           if (!res.ok) throw new Error(res.error);
           showToast(res.message, 'success');
-          fetchAdminDashboard(true);
+          await fetchAdminDashboard(true, { inlineOnly: true });
         } catch (err) { showToast(err.message || 'ไม่สำเร็จ', 'error'); }
-        finally { btn.disabled = false; }
+        finally { setBtnLoading(btn, false); }
       });
 
       document.getElementById('btnExportCsv').addEventListener('click', () => {
@@ -1651,6 +1874,8 @@
         showToast(`ส่งออกไฟล์ CSV สำเร็จ (${list.length} รายการ)`, 'success');
       });
 
+      // เริ่มต้นระบบ
+      initAdminFloorplanEvents();
       initAuth();
     })();
   </script>
