@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สถานะการจองบูธงาน CRA Job Fair 2027 (ภายในงาน CRA MEGA FAIR 2027)</title>
+  <title>ตรวจสอบสถานะการจองบูธ — CRA Job Fair 2027 (CRA MEGA FAIR 2027)</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,41 +41,33 @@
     body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
     svg text { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
 
-    /* เอฟเฟกต์เน้นตำแหน่งบูธของผู้ใช้งานบนแผนผังย่อ */
-    @keyframes pulseBooth {
-      0%, 100% { filter: drop-shadow(0 0 8px rgba(242, 92, 36, 0.92)); }
-      50% { filter: drop-shadow(0 0 16px rgba(242, 92, 36, 0.42)); }
-    }
-    .mini-booth {
-      transform-box: view-box;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
-    }
-    .mini-booth.is-mine {
-      transform: scale(1.13);
-      animation: pulseBooth 1.6s ease-in-out infinite;
-    }
-
-    /* ซ่อนปุ่มลูกศรในช่องตัวเลขเก้าอี้ (ใช้ปุ่ม − / + ที่ออกแบบเองแทน) */
+    /* ซ่อนปุ่มลูกศรเล็กในช่องจำนวนเก้าอี้ (ใช้ปุ่ม − / + ที่ออกแบบเองแทน) */
     input.no-spin::-webkit-outer-spin-button,
     input.no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input.no-spin[type=number] { -moz-appearance: textfield; }
 
+    @keyframes myBoothPulse {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.35; }
+    }
+    .my-booth-pulse {
+      stroke: #0f172a;
+      stroke-width: 3.2px;
+      animation: myBoothPulse 1.6s ease-in-out infinite;
+    }
+
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; }
-      .print-flat { box-shadow: none !important; border-color: #cbd5e1 !important; }
+      header, .no-print, #editModal, #cancelModal, #toastContainer { display: none !important; }
+      body { background: #ffffff !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .print-break-avoid { break-inside: avoid; }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- แถบแจ้งโหมดทดสอบ (ซ่อนอัตโนมัติเมื่อเชื่อม API และ Client ID จริง) -->
-  <div id="demoBanner" class="no-print hidden bg-amber-500 text-white text-xs py-2 px-4 text-center font-semibold shadow-sm">
-    โหมดทดสอบจำลอง (Demo Mode): แสดงข้อมูลการจองที่บันทึกจากหน้า resjob.html ในเบราว์เซอร์เครื่องนี้
-  </div>
-
-  <!-- ===================== แถบนำทางหลัก (Sticky Header สอดคล้องกับ resjob.html) ===================== -->
-  <header class="no-print bg-gradient-to-r from-craNavy via-craBlue to-[#153673] text-white shadow-lg sticky top-0 z-30">
+  <!-- ===================== แถบนำทางหลัก (Sticky Header) ===================== -->
+  <header class="bg-gradient-to-r from-craNavy via-craBlue to-[#153673] text-white shadow-lg sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-3 group">
         <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
@@ -90,467 +82,495 @@
           <div class="text-sm sm:text-base font-extrabold group-hover:text-orange-200 transition-colors">
             CRA MEGA FAIR <span class="text-craOrangeLight">2027</span>
           </div>
-          <div class="text-[11px] text-blue-200">ระบบตรวจสอบสถานะการจอง & คู่มือผู้ประกอบการ</div>
+          <div class="text-[11px] text-blue-200">ตรวจสอบสถานะ แก้ไขข้อมูล และแนบโลโก้บูธ</div>
         </div>
       </a>
 
       <nav class="flex items-center gap-2 text-xs font-semibold">
         <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">หน้าหลัก</a>
-        <a href="resjob.html" class="px-3 py-1.5 rounded-xl bg-craOrange hover:bg-orange-600 text-white shadow-sm transition-colors">หน้าจองบูธ</a>
+        <a href="edu.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">หลักสูตร CRA</a>
+        <a href="resjob.html" class="px-3 py-1.5 rounded-xl bg-craOrange hover:bg-orange-600 text-white shadow-sm transition-colors">จองบูธออกงาน</a>
         <button id="btnLogout" type="button" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/85 hover:bg-rose-600 text-white transition-colors">ออกจากระบบ</button>
       </nav>
     </div>
   </header>
 
   <!-- ===================== พื้นที่เนื้อหาหลัก ===================== -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-5">
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6">
 
-    <!-- หน้าจอล็อกอิน -->
-    <section id="loginGate" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-7 sm:p-10 text-center max-w-xl mx-auto mt-4 space-y-5">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-craNavy flex items-center justify-center">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+    <!-- 1. หน้าจอเข้าสู่ระบบด้วยบัญชี Google -->
+    <section id="loginGate" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-7 sm:p-10 text-center max-w-xl mx-auto mt-6 space-y-5">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 text-craNavy flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
       </div>
       <div class="space-y-2">
-        <h1 class="text-xl sm:text-2xl font-extrabold text-craNavy">ตรวจสอบสถานะการจองบูธของฉัน</h1>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-craNavy">ตรวจสอบสถานะการจองบูธของคุณ</h1>
         <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          เข้าสู่ระบบด้วยบัญชี Google <strong>อีเมลเดียวกับที่ใช้จองบูธ</strong> เพื่อตรวจสอบสถานะล่าสุด แก้ไขข้อมูลการจอง พิมพ์ใบสรุป หรือเข้ากลุ่ม Line OpenChat
+          เข้าสู่ระบบด้วยบัญชี Google เดียวกับที่ใช้ลงทะเบียน เพื่อดูสถานะบูธ นับถอยหลัง 48 ชม. แก้ไขข้อมูล เพิ่ม/เปลี่ยนโลโก้ หรือเข้ากลุ่ม Line OpenChat
         </p>
       </div>
-      <div class="flex flex-col items-center gap-3 pt-1">
+      <div class="flex flex-col items-center justify-center gap-3 pt-1">
         <div id="googleBtnSlot" class="min-h-[44px] flex items-center justify-center"></div>
-        <button id="btnDemoLogin" type="button" class="hidden px-6 py-3 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-sm font-bold shadow-sm transition-all">
-          เข้าสู่ระบบจำลอง (Demo User)
-        </button>
+        <div id="loginSpinnerHint" class="hidden text-xs font-bold text-craNavy inline-flex items-center gap-1.5"></div>
+      </div>
+      <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+        ยังไม่ได้ลงทะเบียนจองบูธ? <a href="resjob.html" class="text-craOrange font-extrabold hover:underline">ไปหน้าเลือกจองบูธ →</a>
       </div>
     </section>
 
-    <!-- Skeleton Screen ระหว่างรอโหลดข้อมูล (ไม่ปล่อยหน้าขาว) -->
-    <section id="loadingSkeleton" class="hidden space-y-5" aria-busy="true" aria-label="กำลังโหลดข้อมูลการจอง">
-      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm animate-pulse flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex items-center gap-4 flex-1">
+    <!-- 2. Skeleton Screen ระหว่างดึงข้อมูลสถานะการจอง -->
+    <section id="loadingSkeleton" class="hidden space-y-5" aria-busy="true" aria-label="กำลังโหลดข้อมูลการจองของคุณ">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 animate-pulse flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
           <div class="w-20 h-20 rounded-2xl bg-slate-200 shrink-0"></div>
-          <div class="space-y-2.5 flex-1">
-            <div class="flex gap-2">
-              <div class="h-6 w-28 bg-slate-200 rounded-full"></div>
-              <div class="h-6 w-32 bg-slate-200 rounded-full"></div>
-            </div>
-            <div class="h-7 w-48 bg-slate-200 rounded-xl"></div>
-            <div class="h-4 w-3/4 max-w-md bg-slate-100 rounded-lg"></div>
+          <div class="space-y-2.5">
+            <div class="h-5 w-40 bg-slate-200 rounded-full"></div>
+            <div class="h-7 w-56 bg-slate-200 rounded-xl"></div>
+            <div class="h-4 w-72 bg-slate-100 rounded-lg"></div>
           </div>
         </div>
-        <div class="h-20 w-full sm:w-56 bg-slate-100 rounded-2xl"></div>
+        <div class="flex gap-2">
+          <div class="h-10 w-28 bg-slate-200 rounded-xl"></div>
+          <div class="h-10 w-32 bg-slate-200 rounded-xl"></div>
+        </div>
       </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm animate-pulse space-y-4">
-            <div class="h-5 w-48 bg-slate-200 rounded-lg"></div>
-            <div class="flex items-center gap-4 pb-4 border-b border-slate-100">
-              <div class="w-20 h-20 rounded-2xl bg-slate-200 shrink-0"></div>
-              <div class="space-y-2 flex-1">
-                <div class="h-5 w-2/3 bg-slate-200 rounded-lg"></div>
-                <div class="h-3.5 w-1/2 bg-slate-100 rounded-lg"></div>
-                <div class="h-3 w-1/3 bg-slate-100 rounded-lg"></div>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="h-14 bg-slate-100 rounded-xl"></div>
-              <div class="h-14 bg-slate-100 rounded-xl"></div>
-              <div class="h-14 bg-slate-100 rounded-xl"></div>
-              <div class="h-14 bg-slate-100 rounded-xl"></div>
-              <div class="h-14 bg-slate-100 rounded-xl"></div>
-              <div class="h-14 bg-slate-100 rounded-xl"></div>
-            </div>
-          </div>
-          <div class="h-72 bg-slate-200/70 rounded-3xl animate-pulse"></div>
-        </div>
-
-        <div class="lg:col-span-5 space-y-5">
-          <div class="h-80 bg-emerald-100/70 rounded-3xl animate-pulse"></div>
-          <div class="h-64 bg-white rounded-3xl border border-slate-200 p-5 animate-pulse space-y-3">
-            <div class="h-5 w-44 bg-slate-200 rounded-lg"></div>
-            <div class="h-24 bg-slate-100 rounded-2xl"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-pulse">
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+          <div class="h-6 w-48 bg-slate-200 rounded-lg"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="h-16 bg-slate-100 rounded-2xl"></div>
+            <div class="h-16 bg-slate-100 rounded-2xl"></div>
+            <div class="h-16 bg-slate-100 rounded-2xl"></div>
+            <div class="h-16 bg-slate-100 rounded-2xl"></div>
+            <div class="h-16 bg-slate-100 rounded-2xl"></div>
             <div class="h-16 bg-slate-100 rounded-2xl"></div>
           </div>
         </div>
+        <div class="lg:col-span-4 space-y-4">
+          <div class="h-56 bg-slate-200/80 rounded-3xl"></div>
+          <div class="h-64 bg-white border border-slate-200 rounded-3xl"></div>
+        </div>
       </div>
     </section>
 
-    <!-- หน้าจอไม่พบรายการจอง -->
-    <section id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12 text-center max-w-xl mx-auto space-y-4">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-50 text-craOrange flex items-center justify-center">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4m0 4h.01"/>
+    <!-- 3. หน้าจอยังไม่มีรายการจอง -->
+    <section id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
         </svg>
       </div>
-      <h2 class="text-xl font-extrabold text-craNavy">ยังไม่พบรายการจองบูธในบัญชีนี้</h2>
-      <p id="emptyUserEmail" class="text-sm text-slate-500"></p>
-      <a href="resjob.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-craOrange hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition-all">
-        <span>ไปหน้าเลือกบูธ & ลงทะเบียนออกบูธ</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-      </a>
+      <div class="space-y-1.5">
+        <h2 class="text-xl font-extrabold text-craNavy">ยังไม่มีรายการจองบูธในบัญชีนี้</h2>
+        <p id="emptyAccountEmail" class="text-xs sm:text-sm text-slate-500"></p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a href="resjob.html" class="px-6 py-3 rounded-2xl bg-craOrange hover:bg-orange-600 text-white text-sm font-extrabold shadow-md transition-all">เลือกตำแหน่งบูธ &amp; ลงทะเบียนเลย →</a>
+        <button id="btnEmptySwitchAccount" type="button" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">เปลี่ยนบัญชี Google</button>
+      </div>
     </section>
 
-    <!-- หน้าจอแสดงรายละเอียดการจอง -->
-    <div id="dashboardContent" class="hidden space-y-5">
+    <!-- 4. พื้นที่แสดงสถานะการจองจริง -->
+    <div id="statusContent" class="hidden space-y-6">
 
-      <!-- การ์ดสถานะหลัก (มีสี่เหลี่ยมบูธ + ขนาดพื้นที่เหมือน Popup ขั้นตอนที่ 3 ของ resjob.html) -->
-      <section id="statusHeroCard" class="print-flat rounded-3xl p-5 sm:p-6 shadow-sm border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
-          <!-- สี่เหลี่ยมแสดงเลขบูธ & ขนาดพื้นที่ -->
-          <div id="heroBoothSquare" class="w-20 h-20 rounded-2xl border-2 border-white shadow-md flex flex-col items-center justify-center shrink-0 text-white">
-            <span id="heroBoothSquareId" class="text-xl font-extrabold leading-none">-</span>
-            <span id="heroBoothSquareSize" class="text-[10px] font-bold opacity-95 mt-1 leading-none text-center px-1">-</span>
+      <!-- แถบข้อมูลบัญชีที่ล็อกอิน -->
+      <div class="no-print bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="userAvatarImg" referrerpolicy="no-referrer" src="https://placehold.co/64x64/0f2d6b/ffffff?text=U" alt="รูปโปรไฟล์" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0" onerror="this.src='https://placehold.co/64x64/0f2d6b/ffffff?text=U'" />
+          <div class="min-w-0">
+            <div id="userNameText" class="text-xs sm:text-sm font-extrabold text-craNavy truncate">-</div>
+            <div id="userEmailText" class="text-[11px] text-slate-500 truncate">-</div>
           </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <button id="btnSwitchAccount" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">เปลี่ยนบัญชี</button>
+        </div>
+      </div>
 
-          <div class="space-y-1.5 min-w-0">
+      <!-- การ์ดแบนเนอร์สถานะหลัก -->
+      <section id="statusBannerCard" class="rounded-3xl border p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5 print-break-avoid">
+        <div class="flex items-center gap-4 min-w-0">
+          <!-- กล่องสี่เหลี่ยมแสดงรหัสบูธและขนาดพื้นที่จริง -->
+          <div id="statusBoothSquare" class="w-20 h-20 rounded-2xl text-white flex flex-col items-center justify-center shadow-md shrink-0">
+            <span id="statusBoothIdText" class="text-xl font-extrabold leading-none">-</span>
+            <span id="statusBoothSizeText" class="text-[11px] font-bold opacity-95 mt-1 leading-none">2×2 ม.</span>
+          </div>
+          <div class="min-w-0 space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span id="statusBadge" class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full"></span>
-              <span id="bookingIdBadge" class="text-xs font-mono font-bold bg-white/85 px-2.5 py-1 rounded-full border border-slate-200 text-slate-700"></span>
+              <span id="statusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold">-</span>
+              <span id="bookingCodePill" class="px-2.5 py-1 rounded-full bg-white/80 border border-slate-200 text-slate-600 font-mono text-[11px] font-bold">-</span>
             </div>
-            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-tight" id="heroBoothTitle">บูธ -</h1>
-            <p class="text-xs sm:text-sm opacity-90 leading-snug" id="heroSubText">-</p>
+            <h1 id="statusTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">-</h1>
+            <p id="statusDesc" class="text-xs sm:text-sm leading-relaxed">-</p>
           </div>
         </div>
 
-        <!-- กล่องนับถอยหลัง 48 ชั่วโมง (เฉพาะสถานะติดจอง) -->
-        <div id="countdownBox" class="hidden bg-white/95 rounded-2xl p-4 border border-amber-200 text-center min-w-[220px] shadow-sm shrink-0">
-          <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wide">เหลือเวลารอยืนยันก่อนหลุดจอง</div>
-          <div id="countdownTimer" class="text-2xl font-extrabold font-mono text-amber-600 tabular-nums mt-1">48:00:00</div>
-          <div id="countdownDeadline" class="text-[11px] text-slate-500 mt-0.5">-</div>
+        <!-- กล่องนับถอยหลัง 48 ชม. (แสดงเฉพาะสถานะติดจอง 48 ชม.) -->
+        <div id="countdownBox" class="hidden bg-white rounded-2xl border border-amber-200 px-5 py-3 text-center shadow-sm shrink-0">
+          <div class="text-[11px] font-bold text-amber-800">เหลือเวลายืนยันก่อนหลุดจอง</div>
+          <div id="countdownText" class="text-2xl sm:text-3xl font-extrabold text-amber-600 font-mono tabular-nums tracking-wider mt-0.5">--:--:--</div>
+          <div id="countdownExpireAt" class="text-[11px] text-slate-500 mt-0.5">-</div>
         </div>
 
         <!-- ปุ่มจัดการ -->
-        <div id="heroActionButtons" class="no-print flex flex-wrap gap-2 shrink-0">
-          <button id="btnRefreshStatus" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold shadow-sm transition-colors">↻ รีเฟรชสถานะ</button>
-          <button id="btnPrintSummary" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold shadow-sm transition-colors">พิมพ์ / PDF</button>
-          <button id="btnOpenEdit" type="button" class="px-4 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition-colors">แก้ไขข้อมูลการจอง</button>
-          <button id="btnOpenCancel" type="button" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors">ยกเลิกการจอง</button>
+        <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnRefreshStatus" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 disabled:opacity-70 text-slate-700 border border-slate-300 text-xs font-bold shadow-sm transition-colors inline-flex items-center justify-center">
+            ↻ รีเฟรชสถานะ
+          </button>
+          <button id="btnPrintSummary" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold shadow-sm transition-colors inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z"/></svg>
+            <span>พิมพ์ / PDF</span>
+          </button>
+          <button id="btnOpenEdit" type="button" class="hidden px-4 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition-colors">
+            แก้ไขข้อมูล / โลโก้
+          </button>
+          <button id="btnOpenCancel" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition-colors">
+            ยกเลิกการจอง
+          </button>
         </div>
       </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- คอลัมน์ซ้าย: ข้อมูลการจอง + แผนผังย่อ -->
-        <div class="lg:col-span-7 space-y-5">
-          <section class="print-flat bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm font-extrabold text-craNavy">รายละเอียดที่คุณลงทะเบียนไว้</h2>
-              <span class="text-[11px] text-slate-500" id="submittedAtLabel"></span>
-            </div>
-
-            <div class="p-5 space-y-4">
-              <!-- หัวการ์ดหน่วยงาน + กรอบโลโก้พื้นหลังสีขาว -->
-              <div class="flex items-center gap-4 pb-4 border-b border-slate-100">
-                <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm p-2">
-                  <img id="detailLogoImg" referrerpolicy="no-referrer" src="https://placehold.co/160x160/ffffff/64748b?text=LOGO" alt="โลโก้หน่วยงาน" class="max-w-full max-h-full object-contain bg-white" />
-                </div>
-                <div class="min-w-0">
-                  <div class="text-base sm:text-lg font-extrabold text-craNavy break-words leading-snug" id="detailCompany">-</div>
-                  <div class="text-xs font-semibold text-slate-600 mt-0.5 leading-snug" id="detailOrgType">-</div>
-                  <div class="text-xs text-slate-400 mt-1 break-all" id="detailUserEmail">-</div>
-                </div>
-              </div>
-
-              <!-- ตารางรายละเอียดหมายเลข 1–14 สอดคล้องกับฟอร์ม resjob.html -->
-              <dl id="detailGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></dl>
-            </div>
-          </section>
-
-          <!-- แผนผังย่อ (อัปเดตทางเข้า-ออกจุดเดียวด้านบนขวาตามผัง v3 + ไฮไลต์บูธของคุณ) -->
-          <section class="print-flat bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm font-extrabold text-craNavy">ตำแหน่งบูธของคุณภายใน Convention Hall</h2>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-craOrange">
-                <span class="w-2.5 h-2.5 rounded-full bg-craOrange inline-block animate-pulse"></span>
-                <span>กะพริบสีส้ม = บูธของคุณ</span>
-              </span>
-            </div>
-            <div class="p-3 sm:p-4 bg-white">
-              <svg id="miniMapSvg" viewBox="0 0 1018 910" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ตำแหน่งบูธของคุณบนแผนผัง Convention Hall">
-                <path d="M 237 120 L 75 120 L 75 850 L 925 850 L 925 186 M 925 138 L 925 100 L 237 100 L 237 120" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" />
-                <polygon points="920,162 938,151 938,173" fill="#f25c24" />
-                <text x="944" y="159" text-anchor="start" font-size="11" font-weight="800" fill="#f25c24">ทางเข้า-</text>
-                <text x="944" y="172" text-anchor="start" font-size="11" font-weight="800" fill="#f25c24">ออก</text>
-                <rect x="894" y="368" width="31" height="250" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
-
-                <rect x="237" y="100" width="581" height="42" fill="#32353b" />
-                <text x="527" y="128" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">อัฒจันทร์</text>
-                <rect x="118" y="808" width="178" height="42" fill="#32353b" />
-                <text x="207" y="836" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">อัฒจันทร์</text>
-                <rect x="398" y="808" width="415" height="42" fill="#32353b" />
-                <text x="605" y="836" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">อัฒจันทร์</text>
-
-                <g transform="translate(106, 152)">
-                  <rect x="0" y="25" width="135" height="14" fill="#94a3b8" rx="1" />
-                  <text x="67.5" y="62" text-anchor="middle" font-size="20" font-weight="800" fill="#64748b">CONTROL</text>
-                </g>
-
-                <rect x="118" y="400" width="104" height="156" fill="#173873" rx="2" />
-                <text x="172" y="478" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" transform="rotate(-90 172 478)">เวที 6×3 M</text>
-
-                <g transform="translate(158, 718) rotate(-20)">
-                  <rect x="-25" y="-62" width="50" height="124" fill="#a8d1e7" rx="2" />
-                  <text x="4" y="-2" text-anchor="middle" font-size="11" font-weight="700" fill="#173873" transform="rotate(-90 4 -2)">BACKDROP</text>
-                </g>
-                <g id="miniBoothsLayer"></g>
-              </svg>
-            </div>
-          </section>
+      <!-- แถบแจ้งเตือนหากยังไม่ได้แนบโลโก้ (เปิดหน้าต่างแก้ไข/อัปโหลดได้ทันที) -->
+      <div id="missingLogoAlert" class="no-print hidden bg-orange-50 border border-orange-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-orange-950">
+        <div class="flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-craOrange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <div>
+            <div class="font-extrabold text-craOrange">ยังไม่ได้แนบรูปโลโก้หน่วยงาน</div>
+            <p class="text-xs text-orange-900/90 mt-0.5">สามารถอัปโหลดไฟล์โลโก้ (PNG, JPG หรือ WebP) เพื่อแสดงบนแผนผังงานและรายชื่อองค์กรที่เข้าร่วมได้ทันทีครับ</p>
+          </div>
         </div>
+        <button id="btnQuickUploadLogo" type="button" class="px-4 py-2 rounded-xl bg-craOrange hover:bg-orange-600 text-white text-xs font-extrabold shrink-0 shadow-sm transition-colors">
+          + แนบโลโก้ตอนนี้
+        </button>
+      </div>
 
-        <!-- คอลัมน์ขวา: Line OpenChat + ย้ำเตือนการเตรียมตัวก่อนวันงาน -->
-        <div class="lg:col-span-5 space-y-5">
-          <section class="print-flat bg-gradient-to-br from-[#06c755] to-emerald-700 text-white rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
-            <div>
-              <span class="text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">ช่องทางประสานงานวันงาน</span>
-              <h2 class="text-lg sm:text-xl font-extrabold mt-2">เข้ากลุ่ม Line OpenChat</h2>
-              <p class="text-xs text-emerald-50/95 mt-1 leading-relaxed">รับแจ้งกำหนดการเข้าจัดบูธ ผังที่จอดรถ ข่าวสารอัปเดตหน้างาน และติดต่อทีมงานได้โดยตรงตลอดวันงาน</p>
-            </div>
-            <div class="bg-white rounded-2xl p-4 flex flex-col items-center text-center shadow-inner">
-              <img id="lineQrImg" referrerpolicy="no-referrer" src="" alt="QR Code Line OpenChat" class="hidden w-44 h-44 object-contain rounded-xl bg-white" />
-              <div id="lineQrPlaceholder" class="w-44 h-44 rounded-xl bg-slate-50 border-2 border-dashed border-emerald-300 flex flex-col items-center justify-center p-3 text-slate-500">
-                <svg class="w-20 h-20 text-emerald-600/80" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-                  <rect x="6" y="6" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/><rect x="11" y="11" width="8" height="8" rx="1"/>
-                  <rect x="40" y="6" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/><rect x="45" y="11" width="8" height="8" rx="1"/>
-                  <rect x="6" y="40" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="4"/><rect x="11" y="45" width="8" height="8" rx="1"/>
-                  <rect x="30" y="28" width="6" height="6"/><rect x="40" y="30" width="6" height="6"/><rect x="30" y="40" width="8" height="6"/>
-                  <rect x="44" y="42" width="12" height="6"/><rect x="38" y="50" width="8" height="8"/><rect x="52" y="52" width="6" height="6"/>
-                </svg>
-                <span class="text-[11px] font-bold text-slate-600 mt-1">QR Line OpenChat</span>
-                <span class="text-[10px] text-slate-400">ตั้งค่า URL ในแท็บ Settings</span>
+      <!-- เนื้อหาหลัก 2 คอลัมน์ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- ฝั่งซ้าย: รายละเอียดที่ลงทะเบียนไว้ (1–14) -->
+        <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden print-break-avoid">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-craNavy">รายละเอียดที่คุณลงทะเบียนไว้</h2>
+            <span id="bookingTimestampText" class="text-xs text-slate-400">-</span>
+          </div>
+
+          <div class="p-5 space-y-5">
+            <!-- ส่วนหัวหน่วยงาน + โลโก้พื้นหลังสีขาว -->
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+              <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-2 shrink-0">
+                <img id="detailLogoImg" referrerpolicy="no-referrer" src="" alt="โลโก้หน่วยงาน" class="hidden max-w-full max-h-full object-contain bg-white" />
+                <span id="detailLogoEmpty" class="text-[11px] font-bold text-slate-400 text-center leading-tight">ยังไม่ได้แนบ<br />โลโก้</span>
               </div>
-              <p class="text-[11px] text-slate-500 mt-2">สแกน QR ด้วยแอป LINE เพื่อเข้าร่วมกลุ่มทันที</p>
-            </div>
-            <div class="no-print flex flex-col sm:flex-row gap-2">
-              <a id="lineJoinBtn" href="#" target="_blank" rel="noopener" class="flex-1 py-3 px-4 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm text-center shadow-sm transition-colors">เปิดลิงก์เข้ากลุ่ม Line OpenChat</a>
-              <button id="btnCopyLineLink" type="button" class="py-3 px-4 rounded-xl bg-black/20 hover:bg-black/30 text-white font-bold text-xs transition-colors shrink-0">คัดลอกลิงก์</button>
-            </div>
-          </section>
-
-          <section class="print-flat bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
-            <div>
-              <h2 class="text-sm font-extrabold text-craNavy">ย้ำเตือนการเตรียมตัวก่อนวันงาน</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed" id="prepVenueText">วันพุธที่ 3 กุมภาพันธ์ 2570 • Convention Hall อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</p>
-              <p class="text-xs font-semibold text-craOrange mt-1" id="prepSetupText">เวลาเข้าจัดเตรียมบูธ: 07:00 - 08:30 น.</p>
-            </div>
-
-            <!-- สิ่งที่ทางงานจัดเตรียมให้ (แยกไอคอน SVG สอดคล้องกับ index.html / resjob.html) -->
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-950 space-y-2.5">
-              <div class="flex items-center gap-1.5 font-extrabold text-emerald-800" id="prepProvidedTitle">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>
-                <span>สิ่งที่งานจัดเตรียมให้ (พื้นที่ 2×2 ม.)</span>
+              <div class="text-center sm:text-left min-w-0 flex-1 space-y-1">
+                <div class="text-base sm:text-lg font-extrabold text-craNavy leading-snug" id="detailCompanyName">-</div>
+                <div class="text-xs text-slate-600 leading-relaxed" id="detailZoneDesc">-</div>
+                <div id="detailAdminNoteWrap" class="hidden pt-1">
+                  <span class="inline-block text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1" id="detailAdminNote"></span>
+                </div>
               </div>
-              <ul class="space-y-2">
-                <li class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-xl bg-emerald-600/15 text-emerald-700 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8h18v3H3zM5 11v8M19 11v8M5 14h14"/></svg>
-                  </span>
-                  <span>โต๊ะหน้าขาวพร้อมผ้าคลุม ยาว 120–160 ซม. (1 ตัว)</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-xl bg-emerald-600/15 text-emerald-700 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v9h10V4M6 13h12M7 13v7M17 13v7"/></svg>
-                  </span>
-                  <span id="prepChairText">เก้าอี้ 3 ตัว (ขอเพิ่มได้สูงสุดไม่เกิน 10 ตัว)</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-xl bg-emerald-600/15 text-emerald-700 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v11M3 13h9M8 5h8"/></svg>
-                  </span>
-                  <span>อาหารกลางวัน <strong>3 กล่อง / บูธ</strong></span>
-                </li>
+            </div>
+
+            <!-- รายการข้อมูลข้อ 1–14 -->
+            <dl id="detailFieldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm"></dl>
+          </div>
+        </section>
+
+        <!-- ฝั่งขวา: Line OpenChat + เตรียมตัววันงาน + ผังย่อ v3 -->
+        <aside class="lg:col-span-4 space-y-5">
+
+          <!-- การ์ด Line OpenChat -->
+          <div class="rounded-3xl bg-gradient-to-br from-[#06c755] to-emerald-600 text-white p-5 shadow-lg space-y-4 print-break-avoid">
+            <div class="space-y-1">
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">ช่องทางประสานงานวันงาน</span>
+              <h3 class="text-lg font-extrabold leading-tight">เข้ากลุ่ม Line OpenChat</h3>
+              <p class="text-xs text-emerald-50 leading-relaxed">
+                สำหรับรับประกาศเวลาเข้าจัดบูธ ผังจุดจอดรถ และการประสานงานหน้างานกับทีมงานราชวิทยาลัยจุฬาภรณ์
+              </p>
+            </div>
+
+            <div id="lineQrWrap" class="hidden bg-white rounded-2xl p-3 max-w-[190px] mx-auto shadow-md">
+              <img id="lineQrImg" referrerpolicy="no-referrer" alt="QR Code กลุ่ม Line OpenChat" class="w-full h-auto rounded-lg object-contain" />
+            </div>
+
+            <a id="lineOpenChatBtn" href="#" target="_blank" rel="noopener"
+              class="hidden w-full py-3 px-4 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-700 font-extrabold text-xs sm:text-sm text-center shadow-sm transition-colors block">
+              เข้าร่วมกลุ่ม Line OpenChat ↗
+            </a>
+            <div id="lineOpenChatPlaceholder" class="text-xs bg-white/15 border border-white/25 rounded-xl p-3 text-emerald-50">
+              เจ้าหน้าที่จะอัปเดตลิงก์กลุ่ม Line OpenChat และ QR Code ให้เร็ว ๆ นี้
+            </div>
+          </div>
+
+          <!-- การ์ดย้ำเตือนการเตรียมตัววันงาน -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-3.5 text-xs print-break-avoid">
+            <div class="flex items-center gap-2 font-extrabold text-craNavy text-sm">
+              <svg class="w-4 h-4 text-craOrange shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <span>การเตรียมตัวสำหรับวันงาน</span>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-1 text-slate-600">
+              <div><strong class="text-craNavy">วันจัดงาน:</strong> <span id="prepDateText">วันพุธที่ 3 กุมภาพันธ์ 2570</span></div>
+              <div><strong class="text-craNavy">เวลาจัดงาน:</strong> <span id="prepTimeText">08:30 – 16:30 น.</span></div>
+              <div><strong class="text-craNavy">เวลาเข้าจัดบูธ:</strong> <span id="prepSetupText">07:00 – 08:30 น.</span></div>
+              <div><strong class="text-craNavy">สถานที่:</strong> <span id="prepVenueText">ห้องประชุม Convention Hall อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</span></div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1 text-emerald-950">
+              <div class="font-extrabold">✓ สิ่งที่งานจัดเตรียมให้สำหรับบูธของคุณ</div>
+              <ul class="list-disc list-inside space-y-0.5 text-[11.5px]">
+                <li>พื้นที่บูธ <strong id="prepBoothSize">2×2 ม.</strong></li>
+                <li>โต๊ะหน้าขาวพร้อมผ้าคลุม 120–160 ซม. (1 ตัว)</li>
+                <li id="prepChairsLine">เก้าอี้ 3 ตัว (มาตรฐาน)</li>
+                <li>อาหารกลางวัน <strong>3 กล่อง / บูธ</strong></li>
               </ul>
             </div>
 
-            <!-- Checklist สิ่งที่ผู้ประกอบการต้องนำมาเอง -->
-            <div class="space-y-2">
-              <div class="flex items-center gap-1.5 text-xs font-extrabold text-orange-800">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4m0 4h.01"/></svg>
-                <span>Checklist สิ่งที่ต้องนำมาเอง (ติ๊กเก็บไว้กันลืมได้)</span>
-              </div>
-              <div id="prepChecklist" class="space-y-1.5 text-xs text-slate-700"></div>
+            <div class="bg-orange-50 border border-orange-200 rounded-2xl p-3 space-y-1 text-orange-950">
+              <div class="font-extrabold">! สิ่งที่ต้องนำมาเอง</div>
+              <p class="text-[11.5px] leading-relaxed">ของตกแต่งบูธ / Roll-up, โบรชัวร์, ของที่ระลึก, <strong>ปลั๊กต่อพ่วง</strong> และ <strong>Wi-Fi ส่วนตัว</strong></p>
             </div>
-          </section>
-        </div>
+
+            <div class="pt-1 border-t border-slate-100 text-[11px] text-slate-500 space-y-0.5">
+              <div class="font-bold text-slate-700">ติดต่อสอบถาม: งานประชาสัมพันธ์ ฝ่ายสื่อสารองค์กร</div>
+              <div>โทร. <strong id="prepContactPhone" class="text-craNavy">02-576-6772 หรือ 062-373-2311</strong></div>
+              <div>อีเมล: <a id="prepContactEmail" href="mailto:craopenhouse@gmail.com" class="text-craNavy font-bold hover:underline">craopenhouse@gmail.com</a></div>
+            </div>
+          </div>
+
+          <!-- การ์ดผังย่อแสดงตำแหน่งบูธของคุณ (v3 — ทางเข้า-ออกด้านบนขวา) -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 space-y-2.5 print-break-avoid">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold text-craNavy">ตำแหน่งบูธของคุณบนผังงาน</h3>
+              <span id="miniMapBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full text-white bg-craNavy">-</span>
+            </div>
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/50 p-1.5">
+              <svg id="miniFloorplanSvg" viewBox="0 0 1018 910" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังย่อแสดงตำแหน่งบูธของคุณ">
+                <path d="M 237 120 L 75 120 L 75 224 L 89 224 L 89 246 L 75 246 L 75 438 L 89 438 L 89 462 L 75 462 L 75 642 L 89 642 L 89 666 L 75 666 L 75 850 L 925 850 L 925 186 M 925 138 L 925 100 L 237 100 L 237 120"
+                  fill="#ffffff" stroke="#1b3d7a" stroke-width="2.5" stroke-linejoin="round" />
+                <polygon points="920,162 942,148 942,176" fill="#f25c24" />
+                <text x="948" y="159" text-anchor="start" font-size="13" font-weight="800" fill="#f25c24">ทางเข้า-</text>
+                <text x="948" y="175" text-anchor="start" font-size="13" font-weight="800" fill="#f25c24">ออก</text>
+                <rect x="237" y="100" width="581" height="42" fill="#32353b" />
+                <rect x="118" y="808" width="178" height="42" fill="#32353b" />
+                <rect x="398" y="808" width="415" height="42" fill="#32353b" />
+                <rect x="118" y="400" width="104" height="156" fill="#173873" rx="3" />
+                <text x="170" y="485" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff" transform="rotate(-90 170 485)">STAGE</text>
+                <g id="miniBoothsLayer"></g>
+              </svg>
+            </div>
+          </div>
+        </aside>
       </div>
 
-      <!-- ประวัติรายการจองก่อนหน้า -->
-      <section id="historySection" class="print-flat hidden bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- ประวัติการจองก่อนหน้า (กรณีเคยยกเลิกหรือหลุดจองแล้วจองใหม่) -->
+      <section id="historySection" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden no-print">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
-          <h2 class="text-sm font-extrabold text-slate-700">ประวัติรายการจองก่อนหน้า</h2>
+          <h3 class="text-sm font-extrabold text-slate-700">ประวัติรายการจองก่อนหน้า</h3>
         </div>
         <div id="historyList" class="divide-y divide-slate-100 text-xs"></div>
       </section>
     </div>
   </main>
 
-  <!-- ===================== Modal แก้ไขข้อมูลการจอง (สอดคล้องกับ resjob.html ขั้นตอนที่ 3) ===================== -->
-  <div id="editModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+  <!-- ===================== Modal แก้ไขข้อมูลการจอง / เพิ่ม-เปลี่ยนโลโก้ ===================== -->
+  <div id="editModal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[94vh] flex flex-col overflow-hidden border border-slate-200">
       <div class="px-5 py-3.5 bg-gradient-to-r from-craNavy to-craBlue text-white flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="editBoothSquare" class="w-14 h-14 rounded-2xl border-2 border-white/60 shadow-sm flex flex-col items-center justify-center shrink-0">
-            <span id="editBoothSquareId" class="text-sm font-extrabold leading-none">-</span>
-            <span id="editBoothSquareSize" class="text-[9px] font-bold opacity-95 mt-0.5 leading-none">-</span>
-          </div>
+          <div id="editBoothSquare" class="w-14 h-14 rounded-2xl border-2 border-white/60 shadow-sm flex flex-col items-center justify-center shrink-0"></div>
           <div class="min-w-0">
-            <h3 id="editModalTitle" class="text-sm sm:text-base font-extrabold leading-snug">แก้ไขข้อมูลการจอง</h3>
-            <p class="text-[11px] text-blue-200 truncate">เลขบูธจะถูกล็อกไว้ หากต้องการเปลี่ยนตำแหน่งกรุณายกเลิกแล้วจองใหม่</p>
+            <h3 id="editModalTitle" class="text-base font-extrabold leading-tight">แก้ไขข้อมูลการจอง &amp; โลโก้</h3>
+            <p id="editModalSubtitle" class="text-[11px] text-blue-200 truncate">-</p>
           </div>
         </div>
-        <button id="btnCloseEdit" type="button" aria-label="ปิดหน้าต่าง" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold shrink-0">✕</button>
+        <button id="btnCloseEditModal" type="button" aria-label="ปิดหน้าต่าง" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold shrink-0">✕</button>
       </div>
 
-      <form id="editForm" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm" novalidate>
+      <form id="editForm" class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm" novalidate>
         <div>
-          <label for="eCompany" class="block text-xs font-bold text-slate-700 mb-1">1. ชื่อบริษัท / หน่วยงาน <span class="text-rose-500">*</span></label>
+          <label for="eCompany" class="block text-xs font-bold text-slate-700 mb-1.5">1. ชื่อบริษัท / หน่วยงาน <span class="text-rose-500">*</span></label>
           <input id="eCompany" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
         </div>
 
-        <div class="space-y-1.5">
+        <div class="space-y-2">
           <div class="text-xs font-bold text-slate-700">3. ชื่อ-นามสกุล ผู้ประสานงาน <span class="text-rose-500">*</span></div>
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-3">
-              <select id="ePrefix" aria-label="คำนำหน้า" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
-                <option value="">-- ไม่ระบุ --</option>
+              <select id="ePrefix" required aria-label="คำนำหน้า" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-craOrange/40">
+                <option value="">-- คำนำหน้า --</option>
                 <option value="นาย">นาย</option>
                 <option value="นางสาว">นางสาว</option>
                 <option value="นาง">นาง</option>
               </select>
             </div>
             <div class="sm:col-span-4">
-              <input id="eFirstName" type="text" required placeholder="ชื่อจริง" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+              <input id="eFirstName" type="text" required placeholder="ชื่อจริง" aria-label="ชื่อจริง" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
             </div>
             <div class="sm:col-span-5">
-              <input id="eLastName" type="text" required placeholder="นามสกุล" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+              <input id="eLastName" type="text" required placeholder="นามสกุล" aria-label="นามสกุล" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div>
-            <label for="ePosition" class="block text-xs font-bold text-slate-700 mb-1">4. ตำแหน่ง <span class="text-rose-500">*</span></label>
-            <input id="ePosition" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+            <label for="ePosition" class="block text-xs font-bold text-slate-700 mb-1.5">4. ตำแหน่ง <span class="text-rose-500">*</span></label>
+            <input id="ePosition" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
           </div>
           <div>
-            <label for="ePhone" class="block text-xs font-bold text-slate-700 mb-1">5. เบอร์โทรศัพท์ <span class="text-rose-500">*</span></label>
-            <input id="ePhone" type="tel" required maxlength="12" inputmode="numeric" pattern="\d{3}-\d{3}-\d{4}" placeholder="000-000-0000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+            <label for="ePhone" class="block text-xs font-bold text-slate-700 mb-1.5">5. เบอร์โทรศัพท์ <span class="text-rose-500">*</span></label>
+            <input id="ePhone" type="tel" required maxlength="12" inputmode="numeric" placeholder="000-000-0000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
           </div>
           <div>
-            <label for="eLine" class="block text-xs font-bold text-slate-700 mb-1">6. Line ID <span class="text-rose-500">*</span></label>
-            <input id="eLine" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+            <label for="eLine" class="block text-xs font-bold text-slate-700 mb-1.5">6. Line ID ผู้ประสาน <span class="text-rose-500">*</span></label>
+            <input id="eLine" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-          <div>
-            <label for="eStaff" class="block text-xs font-bold text-slate-700 mb-1">7. จำนวนผู้มาออกบูธ (คน) <span class="text-rose-500">*</span></label>
-            <input id="eStaff" type="number" min="1" max="50" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
-            <div id="eLunchAlertBox" class="hidden mt-1.5 bg-orange-50 border border-orange-300 text-orange-900 rounded-xl p-2 text-[11px] font-semibold">
-              แจ้งเตือน: อาหารกลางวันจัดเตรียมให้เพียง <strong>3 กล่องเท่านั้นค่ะ</strong>
-            </div>
-          </div>
+        <hr class="border-slate-100" />
 
+        <!-- ข้อ 7–8: จำนวนคน (1–9) & เก้าอี้ขอเพิ่ม (0–5 พร้อมปุ่มไม่ขอเพิ่ม) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           <div>
-            <label for="eExtraChairCount" class="block text-xs font-bold text-slate-700 mb-1">8. ขอเก้าอี้เพิ่ม (0–10 ตัว)</label>
+            <label for="eStaffCount" class="block text-xs font-bold text-slate-700 mb-1.5">7. จำนวนผู้มาออกบูธ (คน) <span class="text-rose-500">*</span></label>
+            <input id="eStaffCount" type="number" min="1" max="9" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+          </div>
+          <div>
+            <label for="eExtraChairCount" class="block text-xs font-bold text-slate-700 mb-1.5">8. ขอเก้าอี้เพิ่ม (0–5 ตัว)</label>
             <div class="flex items-center gap-2">
+              <button id="btnEditNoChair" type="button" class="px-3.5 h-11 rounded-xl border border-craNavy bg-craNavy text-white text-xs font-bold shrink-0 transition-colors">ไม่ขอเพิ่ม</button>
               <button id="btnEditChairMinus" type="button" aria-label="ลดจำนวนเก้าอี้" class="w-11 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-lg font-extrabold text-craNavy flex items-center justify-center shrink-0">−</button>
-              <input id="eExtraChairCount" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" class="no-spin flex-1 h-11 text-center rounded-xl border border-slate-300 text-base font-extrabold text-craNavy focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+              <input id="eExtraChairCount" type="number" min="0" max="5" step="1" value="0" inputmode="numeric" class="no-spin flex-1 h-11 text-center rounded-xl border border-slate-300 text-base font-extrabold text-craNavy focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
               <button id="btnEditChairPlus" type="button" aria-label="เพิ่มจำนวนเก้าอี้" class="w-11 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-lg font-extrabold text-craNavy flex items-center justify-center shrink-0">+</button>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1">มีให้แล้ว 3 ตัว • <span id="eChairTotalPreview" class="font-bold text-craNavy">รวมทั้งหมด 3 ตัว</span></p>
+            <p class="text-[11px] text-slate-500 mt-1.5">งานจัดเตรียมให้แล้ว 3 ตัว • <span id="editChairTotalPreview" class="font-bold text-craNavy">รวมเก้าอี้ทั้งหมด 3 ตัว</span> (เพิ่มได้สูงสุดไม่เกิน 5 ตัว)</p>
           </div>
         </div>
 
-        <div class="space-y-2.5 pt-1 border-t border-slate-100">
+        <hr class="border-slate-100" />
+
+        <!-- ข้อ 9–10: หนังสือเชิญ & ช่องทางจัดส่ง -->
+        <div class="space-y-3.5">
           <div>
-            <label for="eInviteAttn" class="block text-xs font-bold text-slate-700 mb-1">9. หนังสือเชิญให้เรียน... <span class="text-rose-500">*</span></label>
-            <input id="eInviteAttn" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+            <label for="eInviteAttn" class="block text-xs font-bold text-slate-700 mb-1.5">9. ราชวิทยาลัยจะออกหนังสือเชิญไปยังหน่วยงานของท่าน ให้เรียน... <span class="text-rose-500">*</span></label>
+            <input id="eInviteAttn" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
           </div>
 
           <div class="space-y-2">
-            <div class="text-xs font-bold text-slate-700">10. ต้องการให้จัดส่งหนังสือเชิญช่องทางใด <span class="text-rose-500">*</span></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer has-[:checked]:border-craNavy has-[:checked]:bg-blue-50/50 text-xs font-bold">
-                <input type="radio" name="eInviteChannel" value="email" class="accent-craNavy w-4 h-4" />
-                <span>จัดส่งทางอีเมล</span>
+            <div class="text-xs font-bold text-slate-700">10. ช่องทางจัดส่งหนังสือเชิญ <span class="text-rose-500">*</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer has-[:checked]:border-craNavy has-[:checked]:bg-blue-50/50">
+                <input type="radio" name="eInviteChannel" value="email" checked class="accent-craNavy w-4 h-4 shrink-0" />
+                <span class="text-xs font-bold text-slate-800">จัดส่งทางอีเมล</span>
               </label>
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer has-[:checked]:border-craNavy has-[:checked]:bg-blue-50/50 text-xs font-bold">
-                <input type="radio" name="eInviteChannel" value="post" class="accent-craNavy w-4 h-4" />
-                <span>จัดส่งทางไปรษณีย์</span>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer has-[:checked]:border-craNavy has-[:checked]:bg-blue-50/50">
+                <input type="radio" name="eInviteChannel" value="post" class="accent-craNavy w-4 h-4 shrink-0" />
+                <span class="text-xs font-bold text-slate-800">จัดส่งทางไปรษณีย์</span>
               </label>
             </div>
             <div id="eInviteEmailBox">
-              <input id="eInviteEmail" type="email" placeholder="hr@company.com" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+              <input id="eInviteEmail" type="email" placeholder="hr@company.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
             </div>
             <div id="eInvitePostBox" class="hidden">
-              <textarea id="eInviteAddress" rows="2" placeholder="เลขที่ อาคาร ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40"></textarea>
+              <textarea id="eInviteAddress" rows="3" placeholder="กรอกที่อยู่สำหรับจ่าหน้าซองเอกสาร" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40"></textarea>
             </div>
           </div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-          <div class="text-xs font-bold text-slate-700">11–12. ที่จอดรถและทะเบียนรถ</div>
-          <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="eParking" value="ไม่จอง" class="accent-craNavy w-4 h-4" /> ไม่จองที่จอดรถ</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="eParking" value="จอง" class="accent-craNavy w-4 h-4" /> จองที่จอดรถ (สูงสุด 2 คัน)</label>
-            <select id="eParkingCount" class="rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white text-xs font-bold"><option value="1">1 คัน</option><option value="2">2 คัน</option></select>
+        <hr class="border-slate-100" />
+
+        <!-- ข้อ 11–12: ที่จอดรถ & ทะเบียนรถ -->
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-700">11. การจองที่จอดรถ <span class="text-rose-500">*</span></div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 cursor-pointer text-xs font-bold has-[:checked]:border-craNavy has-[:checked]:bg-blue-50/60">
+              <input type="radio" name="eParkingChoice" value="ไม่จอง" checked class="accent-craNavy w-4 h-4" />
+              <span>ไม่จองที่จอดรถ</span>
+            </label>
+            <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 cursor-pointer text-xs font-bold has-[:checked]:border-craNavy has-[:checked]:bg-blue-50/60">
+              <input type="radio" name="eParkingChoice" value="จอง" class="accent-craNavy w-4 h-4" />
+              <span>จองที่จอดรถ (สูงสุด 2 คัน)</span>
+            </label>
+            <div id="eParkingCountWrap" class="hidden flex items-center gap-2 text-xs font-bold">
+              <label for="eParkingCount" class="text-slate-600">จำนวน:</label>
+              <select id="eParkingCount" class="rounded-xl border border-slate-300 px-3 py-2 bg-white text-xs font-bold">
+                <option value="1">1 คัน</option>
+                <option value="2">2 คัน</option>
+              </select>
+            </div>
           </div>
-          <div id="ePlatesBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="ePlate1" type="text" placeholder="ทะเบียนคันที่ 1 เช่น 1กข 1234 กทม." class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
-            <input id="ePlate2" type="text" placeholder="ทะเบียนคันที่ 2 เช่น 2ขค 5678 กทม." class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+
+          <div id="eCarPlatesBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="eCarPlate1" type="text" placeholder="ทะเบียนรถคันที่ 1 (พร้อมจังหวัด)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+            <div id="eCarPlate2Wrap" class="hidden">
+              <input id="eCarPlate2" type="text" placeholder="ทะเบียนรถคันที่ 2 (พร้อมจังหวัด)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-craOrange/40" />
+            </div>
           </div>
         </div>
 
-        <!-- เปลี่ยนรูปโลโก้พร้อมพรีวิวพื้นหลังขาว -->
-        <div class="space-y-2 pt-1 border-t border-slate-100">
-          <label for="eLogoFile" class="block text-xs font-bold text-slate-700">13. เปลี่ยนรูปโลโก้ใหม่ (PNG, JPG หรือ WebP ไม่เกิน 2.5 MB — เว้นว่างหากใช้ไฟล์เดิม)</label>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
-            <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0">
-              <img id="eLogoPreviewImg" referrerpolicy="no-referrer" src="https://placehold.co/120x120/ffffff/64748b?text=LOGO" alt="ตัวอย่างโลโก้" class="max-w-full max-h-full object-contain bg-white" />
+        <hr class="border-slate-100" />
+
+        <!-- ข้อ 13: อัปโหลด / เปลี่ยนรูปโลโก้ -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-slate-700">13. รูปโลโก้บริษัท / หน่วยงาน (PNG, JPG หรือ WebP ไม่เกิน 2.5 MB)</div>
+          <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-2 shrink-0">
+              <img id="eLogoPreviewImg" referrerpolicy="no-referrer" src="" alt="ตัวอย่างโลโก้" class="hidden max-w-full max-h-full object-contain bg-white" />
+              <span id="eLogoPreviewEmpty" class="text-[11px] font-bold text-slate-400 text-center leading-tight">ยังไม่ได้แนบ<br />โลโก้</span>
             </div>
-            <div class="flex-1 min-w-0 space-y-1">
-              <input id="eLogoFile" type="file" accept="image/png,image/jpeg,image/webp" class="w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-craNavy file:text-white hover:file:bg-blue-900 cursor-pointer" />
-              <div id="eLogoFileHint" class="text-[11px] text-slate-500">แนะนำไฟล์ PNG พื้นหลังโปร่งใส</div>
+            <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+              <input id="eLogoInput" type="file" accept="image/png,image/jpeg,image/webp" class="w-full text-xs text-slate-600 file:mr-2.5 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-craNavy file:text-white hover:file:bg-blue-900 cursor-pointer" />
+              <p id="eLogoStatusNote" class="text-[11px] text-slate-500">เลือกไฟล์ใหม่เพื่อเพิ่มหรือเปลี่ยนโลโก้ (หากไม่เลือกจะคงโลโก้เดิมไว้)</p>
             </div>
           </div>
         </div>
 
-        <div class="pt-3 flex flex-col-reverse sm:flex-row justify-end gap-2 border-t border-slate-100">
+        <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
           <button id="btnCancelEdit" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">ยกเลิก</button>
-          <button id="btnSaveEdit" type="submit" class="px-6 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition-colors">บันทึกการแก้ไข</button>
+          <button id="btnSaveEdit" type="submit" class="px-6 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 disabled:opacity-70 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors inline-flex items-center justify-center">
+            บันทึกการเปลี่ยนแปลง
+          </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal ยืนยันยกเลิกการจอง -->
-  <div id="cancelModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 bg-rose-600 text-white font-bold text-base">ยืนยันการยกเลิกการจองบูธ?</div>
-      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600">
-        <p id="cancelModalDesc">หากยืนยันยกเลิก ระบบจะปล่อยพื้นที่บูธกลับคืนผังกลางเพื่อให้หน่วยงานอื่นจองได้ทันที</p>
-        <div>
-          <label for="cancelReason" class="block text-xs font-bold text-slate-700 mb-1">เหตุผลในการยกเลิก (ไม่บังคับ)</label>
-          <input id="cancelReason" type="text" placeholder="เช่น ต้องการเปลี่ยนโซนบูธ / ไม่สะดวกวันงาน" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+  <!-- ===================== Modal ยืนยันยกเลิกการจอง ===================== -->
+  <div id="cancelModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
+      <div class="px-5 py-4 bg-rose-600 text-white flex items-center justify-between">
+        <h3 id="cancelModalTitle" class="text-base font-extrabold">ยืนยันการยกเลิกการจองบูธ?</h3>
+        <button id="btnCloseCancelModal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+      <form id="cancelForm" class="p-5 space-y-4 text-xs sm:text-sm">
+        <div id="cancelSummaryBox" class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-rose-950 space-y-1"></div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          เมื่อยืนยันยกเลิก ระบบจะปล่อยพื้นที่บูธกลับคืนสู่ผังกลางเพื่อให้หน่วยงานอื่นจองได้ และส่งอีเมลแจ้งยืนยันการยกเลิกให้คุณทันที
+        </p>
+        <div class="space-y-1.5">
+          <label for="cancelReasonInput" class="block text-xs font-bold text-slate-700">เหตุผลการยกเลิก (ไม่บังคับ)</label>
+          <textarea id="cancelReasonInput" rows="2" placeholder="เช่น ต้องการเปลี่ยนตำแหน่งบูธ หรือไม่สะดวกเข้าร่วมงาน" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
         </div>
-      </div>
-      <div class="p-4 bg-slate-50 border-t flex justify-end gap-2">
-        <button id="btnDismissCancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">ไม่ยกเลิก</button>
-        <button id="btnConfirmCancel" type="button" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">ยืนยันยกเลิกการจอง</button>
-      </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="btnBackCancel" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">ไม่ยกเลิก</button>
+          <button id="btnConfirmCancel" type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-70 text-white text-xs font-extrabold shadow-sm inline-flex items-center justify-center">
+            ยืนยันยกเลิกการจอง
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <footer class="no-print max-w-7xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-[11px] text-slate-400">
-    CRA MEGA FAIR 2027 • Unlock Your Career. Expand Your Mind.
+    CRA MEGA FAIR 2027 • งานประชาสัมพันธ์ ฝ่ายสื่อสารองค์กร (02-576-6772 หรือ 062-373-2311)
   </footer>
 
+  <!-- ===================== JavaScript Logic ===================== -->
   <script>
     (function () {
       'use strict';
@@ -558,31 +578,21 @@
       const CONFIG = {
         GAS_API_URL: 'https://script.google.com/macros/s/AKfycbzdeUJ8pJLayyiYbZb5Hj6-iKPFSPl3wff1ph9ToFzZSQnljlHmpFnnUBME-qghzzw5/exec',
         GOOGLE_CLIENT_ID: '795713089801-t8qofs73v5hasohp3a0n06jqrt12bled.apps.googleusercontent.com',
-        LINE_OPENCHAT_URL: '',
-        LINE_QR_URL: '',
         AUTH_STORAGE_KEY: 'CRA_JOBFAIR_2027_AUTH_SESSION',
-        DEMO_STORAGE_KEY: 'CRA_JOBFAIR_2027_DEMO_DB_V2',
-        CHECKLIST_KEY: 'CRA_JOBFAIR_2027_PREP_CHECKS',
         MAX_LOGO_BYTES: 2.5 * 1024 * 1024,
       };
 
-      const HAS_GAS_API = Boolean(CONFIG.GAS_API_URL && !CONFIG.GAS_API_URL.includes('YOUR_'));
-      const HAS_GOOGLE_CLIENT = Boolean(CONFIG.GOOGLE_CLIENT_ID && !CONFIG.GOOGLE_CLIENT_ID.includes('YOUR_'));
-      const IS_DEMO_MODE = !HAS_GAS_API || !HAS_GOOGLE_CLIENT;
-
-      // ข้อมูลโซนสีแบบเต็ม (ตรงกับ resjob.html และ Code.gs)
       const ZONES = {
-        A: { code: 'A', label: 'หน่วยงานด้านเทคโนโลยี ดาต้า ธนาคาร การวิจัย อุตสาหกรรมด้านเครื่องมือแพทย์และอาหารต่าง ๆ', color: '#f25c24', bookable: true, requiresPin: false },
-        H: { code: 'H', label: 'โรงพยาบาลรัฐและเอกชน', color: '#1b3d7a', bookable: true, requiresPin: false },
-        T: { code: 'T', label: 'หน่วยงานรัฐและเอกชน องค์กรเกี่ยวกับด้านการแพทย์ Healthcare', color: '#2eb84a', bookable: true, requiresPin: false },
-        E: { code: 'E', label: 'หน่วยงานด้านการศึกษาต่อต่างประเทศ และการแนะแนวอาชีพ', color: '#ec008c', bookable: true, requiresPin: false },
-        S: { code: 'S', label: 'หน่วยงานสปอนเซอร์', color: '#ed1c24', bookable: true, requiresPin: false },
-        B: { code: 'B', label: 'พื้นที่จัดสรรพิเศษให้กับพาร์ทเนอร์ของงาน', color: '#7c3694', bookable: false, requiresPin: true },
-        CRA: { code: 'CRA', label: 'พื้นที่จัดสรรให้กับบูธของทางราชวิทยาลัยจุฬาภรณ์', color: '#549fda', bookable: false, requiresPin: true },
-        W: { code: 'W', label: 'โซน Workshop ทำกำไลจากวัสดุ Recycle และจุดเก็บขวดแลกชั่วโมงกิจกรรม', color: '#ffd21e', bookable: false, requiresPin: false },
+        A: { code: 'A', label: 'หน่วยงานด้านเทคโนโลยี ดาต้า ธนาคาร การวิจัย อุตสาหกรรมด้านเครื่องมือแพทย์และอาหารต่าง ๆ', color: '#f25c24' },
+        H: { code: 'H', label: 'โรงพยาบาลรัฐและเอกชน', color: '#1b3d7a' },
+        T: { code: 'T', label: 'หน่วยงานรัฐและเอกชน องค์กรเกี่ยวกับด้านการแพทย์ Healthcare', color: '#2eb84a' },
+        E: { code: 'E', label: 'หน่วยงานด้านการศึกษาต่อต่างประเทศ และการแนะแนวอาชีพ', color: '#ec008c' },
+        S: { code: 'S', label: 'หน่วยงานสปอนเซอร์', color: '#ed1c24' },
+        B: { code: 'B', label: 'พื้นที่นี้เป็นการจัดสรรพิเศษให้กับพาร์ทเนอร์ของงาน', color: '#7c3694' },
+        CRA: { code: 'CRA', label: 'พื้นที่นี้เป็นการจัดสรรให้กับบูธของทางราชวิทยาลัยจุฬาภรณ์', color: '#549fda' },
+        W: { code: 'W', label: 'โซน Workshop ทำกำไลจากวัสดุ Recycle และจุดเก็บขวดแลกชั่วโมงกิจกรรม', color: '#ffd21e' },
       };
 
-      // พิกัดบูธทั้ง 62 จุด พร้อมขนาดพื้นที่จริงของแต่ละบูธ
       const BW = 54, BH = 52;
       const std = (id, zone, x, y) => ({ id, zone, x, y, w: BW, h: BH, cx: x + BW / 2, cy: y + BH / 2, sizeText: '2×2 ม.' });
       const BOOTHS = [
@@ -613,31 +623,22 @@
       ];
       const BOOTH_BY_ID = Object.fromEntries(BOOTHS.map((b) => [b.id, b]));
 
-      const PREP_ITEMS = [
-        'ของตกแต่งบูธ / Roll-up / Standy / ป้ายชื่อบริษัท',
-        'โบรชัวร์ เอกสารแนะนำตำแหน่งงาน หรือ QR สมัครงาน',
-        'ของที่ระลึกสำหรับผู้เข้าเยี่ยมชมบูธ',
-        'ปลั๊กต่อพ่วง (สายยาวพอเหมาะ)',
-        'Wi-Fi ส่วนตัว / Pocket Wi-Fi หรือ Hotspot',
-        'บัตรประชาชน / เอกสารยืนยันการเข้าพื้นที่ (หากแจ้งที่จอดรถ)',
-      ];
-
       const state = {
         user: null,
         idToken: '',
         bookings: [],
-        activeBooking: null,
-        boothsMap: {},
-        publicSettings: { lineOpenChatUrl: CONFIG.LINE_OPENCHAT_URL, lineQrUrl: CONFIG.LINE_QR_URL, allowEditWhenConfirmed: true },
-        countdownInterval: null,
+        primaryBooking: null,
+        publicSettings: {},
+        countdownTimer: null,
         editLogoData: null,
       };
       const logoProxyCache = {};
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
+      const SPINNER_SVG = '<svg class="animate-spin inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>';
       const svgEl = (tag, attrs = {}) => {
         const el = document.createElementNS(SVG_NS, tag);
-        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        Object.entries(attrs).forEach(([k, v]) => { if (v !== undefined && v !== null) el.setAttribute(k, String(v)); });
         return el;
       };
       const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -647,80 +648,24 @@
         if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
         return d;
       };
+      const formatThaiDateTime = (iso) => {
+        if (!iso) return '-';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }) + ' น.';
+      };
       const getBoothMeta = (boothId) => {
         const id = String(boothId || '').trim().toUpperCase();
         const b = BOOTH_BY_ID[id];
-        const live = state.boothsMap[id];
-        const zoneCode = (b && b.zone) || (live && live.zone) || (id.startsWith('CRA') ? 'CRA' : id.charAt(0)) || 'A';
-        const z = ZONES[zoneCode] || ZONES.A;
-        const sizeText = (b && (b.zone === 'B' || b.zone === 'CRA' || b.zone === 'W'))
-          ? b.sizeText
-          : ((live && live.sizeText) || (b && b.sizeText) || '2×2 ม.');
-        return { booth: b, zone: z, sizeText };
+        const zoneCode = (b && b.zone) || (id.startsWith('CRA') ? 'CRA' : id.charAt(0)) || 'A';
+        return { booth: b, zone: ZONES[zoneCode] || ZONES.A, sizeText: (b && b.sizeText) || '2×2 ม.' };
       };
-      const parseExtraChairCount = (bk) => {
-        if (bk && typeof bk.extraChairCount === 'number' && !isNaN(bk.extraChairCount)) {
-          return Math.min(10, Math.max(0, Math.floor(bk.extraChairCount)));
-        }
+      const parseExtraChairs = (bk) => {
+        if (typeof bk?.extraChairCount === 'number' && !isNaN(bk.extraChairCount)) return Math.min(5, Math.max(0, bk.extraChairCount));
         const m = String(bk?.extraChairNote || '').match(/ขอเพิ่ม\s*(\d+)\s*ตัว/);
-        if (m) return Math.min(10, Math.max(0, parseInt(m[1], 10)));
-        return 0;
-      };
-      const splitThaiFullName = (fullName) => {
-        const raw = String(fullName || '').trim();
-        let prefix = '', rest = raw;
-        ['นางสาว', 'นาย', 'นาง'].forEach((p) => {
-          if (!prefix && raw.startsWith(p)) {
-            prefix = p;
-            rest = raw.slice(p.length).trim();
-          }
-        });
-        const parts = rest.split(/\s+/);
-        return {
-          prefix,
-          firstName: parts[0] || '',
-          lastName: parts.slice(1).join(' ') || '',
-        };
+        return m ? Math.min(5, parseInt(m[1], 10)) : 0;
       };
 
-      // --- โหลดรูปโลโก้และ QR แบบคงความโปร่งใส (=s0 -> getLogo Proxy) ---
-      function extractDriveFileId(url) {
-        const s = String(url || '').trim();
-        if (!s) return '';
-        const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        return m ? m[1] : '';
-      }
-      function fetchLogoDataUrl(fileId) {
-        if (!fileId || !HAS_GAS_API) return Promise.resolve('');
-        if (logoProxyCache[fileId]) return logoProxyCache[fileId];
-        logoProxyCache[fileId] = fetch(`${CONFIG.GAS_API_URL}?action=getLogo&id=${encodeURIComponent(fileId)}`)
-          .then((r) => r.json())
-          .then((d) => (d && d.ok && d.dataUrl ? d.dataUrl : ''))
-          .catch(() => '');
-        return logoProxyCache[fileId];
-      }
-      function setLogoWithFallback(imgEl, rawUrl, rawFileId, placeholderSrc) {
-        const fid = String(rawFileId || '').trim() || extractDriveFileId(rawUrl);
-        const candidates = fid ? [`https://lh3.googleusercontent.com/d/${fid}=s0`] : (rawUrl ? [rawUrl] : []);
-        let idx = 0, usedProxy = false;
-        const next = () => {
-          if (idx < candidates.length) { imgEl.src = candidates[idx++]; return; }
-          if (!usedProxy && fid) {
-            usedProxy = true;
-            fetchLogoDataUrl(fid).then((dataUrl) => {
-              imgEl.onerror = null;
-              imgEl.src = dataUrl || placeholderSrc;
-            });
-            return;
-          }
-          imgEl.onerror = null;
-          imgEl.src = placeholderSrc;
-        };
-        imgEl.onerror = next;
-        next();
-      }
-
-      // --- แจ้งเตือน Toast ---
       function showToast(msg, type = 'info') {
         const c = document.getElementById('toastContainer');
         const cls = {
@@ -734,22 +679,10 @@
         div.textContent = msg;
         c.appendChild(div);
         requestAnimationFrame(() => div.classList.remove('translate-y-2', 'opacity-0'));
-        setTimeout(() => { div.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => div.remove(), 300); }, 3200);
+        setTimeout(() => { div.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => div.remove(), 300); }, 3400);
       }
 
-      // --- จัดการแคช Session และ Demo DB ---
-      function loadDemoDb() {
-        try { const raw = localStorage.getItem(CONFIG.DEMO_STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (_) {}
-        return { user: null, booths: {}, bookings: [] };
-      }
-      function saveDemoDb(db) { try { localStorage.setItem(CONFIG.DEMO_STORAGE_KEY, JSON.stringify(db)); } catch (_) {} }
-      function saveAuthSession(user, idToken) {
-        try {
-          if (user && idToken && idToken !== 'DEMO_TOKEN') {
-            localStorage.setItem(CONFIG.AUTH_STORAGE_KEY, JSON.stringify({ user, idToken, savedAt: Date.now() }));
-          }
-        } catch (_) {}
-      }
+      // --- Session Storage (แชร์คีย์เดียวกับ resjob.html / admega.html) ---
       function loadAuthSession() {
         try {
           const raw = localStorage.getItem(CONFIG.AUTH_STORAGE_KEY);
@@ -758,40 +691,98 @@
           return (p && p.idToken) ? p : null;
         } catch (_) { return null; }
       }
+      function saveAuthSession(user, idToken) {
+        try {
+          if (user && idToken) {
+            localStorage.setItem(CONFIG.AUTH_STORAGE_KEY, JSON.stringify({ user, idToken, savedAt: Date.now() }));
+          }
+        } catch (_) {}
+      }
       function clearAuthSession() { try { localStorage.removeItem(CONFIG.AUTH_STORAGE_KEY); } catch (_) {} }
 
-      // --- ควบคุม Skeleton Screen ---
-      function setLoadingUI(isLoading) {
-        const sk = document.getElementById('loadingSkeleton');
-        if (sk) sk.classList.toggle('hidden', !isLoading);
-        if (isLoading) {
-          document.getElementById('loginGate').classList.add('hidden');
-          document.getElementById('dashboardContent').classList.add('hidden');
-          document.getElementById('emptyState').classList.add('hidden');
+      // --- โหลดรูปโลโก้ / QR จาก Drive (=s0 -> getLogo Proxy) ---
+      function extractDriveFileId(url) {
+        const s = String(url || '').trim();
+        if (!s) return '';
+        const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : '';
+      }
+      function fetchLogoDataUrl(fileId) {
+        if (!fileId) return Promise.resolve('');
+        if (logoProxyCache[fileId]) return logoProxyCache[fileId];
+        logoProxyCache[fileId] = fetch(`${CONFIG.GAS_API_URL}?action=getLogo&id=${encodeURIComponent(fileId)}`)
+          .then((r) => r.json())
+          .then((d) => (d && d.ok && d.dataUrl ? d.dataUrl : ''))
+          .catch(() => '');
+        return logoProxyCache[fileId];
+      }
+      function attachDriveImageLoader(imgEl, rawUrl, rawFileId, onSuccess, onFail) {
+        if (rawUrl && String(rawUrl).startsWith('data:')) {
+          imgEl.src = rawUrl;
+          if (onSuccess) onSuccess();
+          return;
+        }
+        const fid = String(rawFileId || '').trim() || extractDriveFileId(rawUrl);
+        const candidates = fid ? [`https://lh3.googleusercontent.com/d/${fid}=s0`] : (rawUrl ? [rawUrl] : []);
+        let idx = 0, usedProxy = false;
+        const tryNext = () => {
+          if (idx < candidates.length) { imgEl.src = candidates[idx++]; return; }
+          if (!usedProxy && fid) {
+            usedProxy = true;
+            imgEl.onerror = null;
+            fetchLogoDataUrl(fid).then((dataUrl) => {
+              if (dataUrl) {
+                imgEl.src = dataUrl;
+                if (onSuccess) onSuccess();
+              } else if (onFail) onFail();
+            });
+            return;
+          }
+          imgEl.onerror = null;
+          if (onFail) onFail();
+        };
+        imgEl.onload = () => { if (onSuccess) onSuccess(); };
+        imgEl.onerror = tryNext;
+        tryNext();
+      }
+
+      // --- ควบคุมหน้าจอหลัก ---
+      function showView(viewId) {
+        ['loginGate', 'loadingSkeleton', 'emptyState', 'statusContent'].forEach((id) => {
+          document.getElementById(id).classList.toggle('hidden', id !== viewId);
+        });
+        document.getElementById('btnLogout').classList.toggle('hidden', viewId === 'loginGate');
+      }
+
+      function stopCountdown() {
+        if (state.countdownTimer) {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
         }
       }
 
-      // --- ระบบยืนยันตัวตน ---
+      // --- ระบบยืนยันตัวตน Google ---
       function initAuth() {
-        if (IS_DEMO_MODE) {
-          document.getElementById('demoBanner').classList.remove('hidden');
-          document.getElementById('btnDemoLogin').classList.remove('hidden');
-          const db = loadDemoDb();
-          if (db.user) { state.user = db.user; state.idToken = 'DEMO_TOKEN'; loadMyBookings(); }
-          return;
-        }
-
         const cached = loadAuthSession();
-        if (cached) {
+        if (cached && cached.idToken) {
           state.user = cached.user || {};
           state.idToken = cached.idToken;
-          loadMyBookings();
+          loadMyBookings(true);
+        } else {
+          showView('loginGate');
         }
 
         const waitGsi = setInterval(() => {
           if (window.google && window.google.accounts && window.google.accounts.id) {
             clearInterval(waitGsi);
-            window.google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
+            window.google.accounts.id.initialize({
+              client_id: CONFIG.GOOGLE_CLIENT_ID,
+              callback: (res) => {
+                if (!res || !res.credential) return;
+                state.idToken = res.credential;
+                loadMyBookings(false);
+              },
+            });
             window.google.accounts.id.renderButton(document.getElementById('googleBtnSlot'), {
               theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: 'th', width: 280,
             });
@@ -800,53 +791,15 @@
         setTimeout(() => clearInterval(waitGsi), 10000);
       }
 
-      function handleGoogleCredential(response) {
-        if (!response || !response.credential) return;
-        state.idToken = response.credential;
-        saveAuthSession(state.user || {}, state.idToken);
-        loadMyBookings();
-      }
+      async function loadMyBookings(silentFromCache = false, showSkeleton = true) {
+        if (showSkeleton) showView('loadingSkeleton');
+        const loginHint = document.getElementById('loginSpinnerHint');
+        if (!showSkeleton && loginHint && !document.getElementById('loginGate').classList.contains('hidden')) {
+          loginHint.innerHTML = `${SPINNER_SVG}<span>กำลังเข้าสู่ระบบ...</span>`;
+          loginHint.classList.remove('hidden');
+        }
 
-      document.getElementById('btnDemoLogin').addEventListener('click', () => {
-        const db = loadDemoDb();
-        db.user = db.user || {
-          email: 'demo.exhibitor@example.com',
-          name: 'ผู้ประกอบการทดสอบ (Demo)',
-          picture: 'https://placehold.co/64x64/0f2d6b/ffffff?text=D',
-        };
-        saveDemoDb(db);
-        state.user = db.user;
-        state.idToken = 'DEMO_TOKEN';
-        loadMyBookings();
-      });
-
-      document.getElementById('btnLogout').addEventListener('click', () => {
-        if (state.countdownInterval) { clearInterval(state.countdownInterval); state.countdownInterval = null; }
-        state.user = null;
-        state.idToken = '';
-        clearAuthSession();
-        if (IS_DEMO_MODE) { const db = loadDemoDb(); db.user = null; saveDemoDb(db); }
-        setLoadingUI(false);
-        document.getElementById('loginGate').classList.remove('hidden');
-        document.getElementById('dashboardContent').classList.add('hidden');
-        document.getElementById('emptyState').classList.add('hidden');
-        document.getElementById('btnLogout').classList.add('hidden');
-        showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
-      });
-
-      // --- ดึงข้อมูลการจองของฉัน ---
-      async function loadMyBookings() {
-        setLoadingUI(true);
-        document.getElementById('btnLogout').classList.remove('hidden');
         try {
-          if (IS_DEMO_MODE) {
-            const db = loadDemoDb();
-            state.boothsMap = db.booths || {};
-            state.bookings = (db.bookings || []).filter((b) => b.userEmail === state.user.email);
-            setLoadingUI(false);
-            renderDashboard();
-            return;
-          }
           const res = await fetch(CONFIG.GAS_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -858,349 +811,466 @@
               clearAuthSession();
               state.user = null;
               state.idToken = '';
-              document.getElementById('btnLogout').classList.add('hidden');
+              showView('loginGate');
+              if (!silentFromCache) showToast(data.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 'warning');
+              return false;
             }
-            throw new Error(data.error || 'ดึงข้อมูลไม่สำเร็จ');
+            throw new Error(data.error || 'ไม่สามารถโหลดข้อมูลการจองได้');
           }
+
           state.user = data.user;
-          saveAuthSession(state.user, state.idToken);
           state.bookings = data.bookings || [];
-          state.boothsMap = {};
-          (data.booths || []).forEach((b) => {
-            const id = String(b.id || '').trim().toUpperCase();
-            if (id) state.boothsMap[id] = b;
-          });
-          if (data.publicSettings) state.publicSettings = Object.assign(state.publicSettings, data.publicSettings);
-          setLoadingUI(false);
+          state.publicSettings = data.publicSettings || {};
+          saveAuthSession(state.user, state.idToken);
+
+          if (state.bookings.length === 0) {
+            document.getElementById('emptyAccountEmail').textContent = `เข้าสู่ระบบด้วยบัญชี: ${state.user.email}`;
+            showView('emptyState');
+            return true;
+          }
+
+          state.primaryBooking = state.bookings[0];
+          showView('statusContent');
           renderDashboard();
+          return true;
         } catch (err) {
-          setLoadingUI(false);
-          showToast(err.message || 'ไม่สามารถโหลดข้อมูลการจองได้', 'error');
-          document.getElementById('loginGate').classList.remove('hidden');
+          if (showSkeleton) showView('loginGate');
+          if (!silentFromCache) showToast(err.message || 'ไม่สามารถเชื่อมต่อระบบได้', 'error');
+          return false;
+        } finally {
+          if (loginHint) loginHint.classList.add('hidden');
         }
       }
 
-      // --- เรนเดอร์แดชบอร์ด ---
+      function logout() {
+        stopCountdown();
+        clearAuthSession();
+        state.user = null;
+        state.idToken = '';
+        state.bookings = [];
+        state.primaryBooking = null;
+        showView('loginGate');
+        showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+      }
+      document.getElementById('btnLogout').addEventListener('click', logout);
+      document.getElementById('btnSwitchAccount').addEventListener('click', logout);
+      document.getElementById('btnEmptySwitchAccount').addEventListener('click', logout);
+
+      // --- แสดงผลข้อมูลหน้าตรวจสอบสถานะ ---
       function renderDashboard() {
-        if (!state.bookings || state.bookings.length === 0) {
-          document.getElementById('dashboardContent').classList.add('hidden');
-          document.getElementById('emptyState').classList.remove('hidden');
-          document.getElementById('emptyUserEmail').textContent = `บัญชี: ${state.user?.email || ''}`;
-          return;
-        }
-        document.getElementById('emptyState').classList.add('hidden');
-        document.getElementById('dashboardContent').classList.remove('hidden');
+        const b = state.primaryBooking;
+        if (!b) return;
+        const ps = state.publicSettings || {};
+        const meta = getBoothMeta(b.boothId);
+        const sizeText = b.sizeText || meta.sizeText;
+        const chairs = parseExtraChairs(b);
 
-        const active = state.bookings.find((b) => b.status === 'ติดจอง 48 ชม.' || b.status === 'ยืนยันแล้ว') || state.bookings[0];
-        state.activeBooking = active;
+        // แถบบัญชี
+        document.getElementById('userNameText').textContent = state.user?.name || state.user?.email || '-';
+        document.getElementById('userEmailText').textContent = state.user?.email || '-';
+        if (state.user?.picture) document.getElementById('userAvatarImg').src = state.user.picture;
 
-        const meta = getBoothMeta(active.boothId);
-        const sizeText = active.sizeText || meta.sizeText;
-        const zone = meta.zone;
-        const extraChairs = parseExtraChairCount(active);
+        // กล่องสี่เหลี่ยมบูธ
+        const sq = document.getElementById('statusBoothSquare');
+        sq.style.background = meta.zone.color;
+        sq.style.color = meta.zone.code === 'W' ? '#111827' : '#fff';
+        document.getElementById('statusBoothIdText').textContent = b.boothId;
+        document.getElementById('statusBoothSizeText').textContent = sizeText;
+        document.getElementById('bookingCodePill').textContent = b.bookingId || '-';
 
-        // กล่องสี่เหลี่ยมบูธด้านบน
-        const sq = document.getElementById('heroBoothSquare');
-        sq.style.background = zone.color;
-        sq.style.color = zone.code === 'W' ? '#111827' : '#ffffff';
-        document.getElementById('heroBoothSquareId').textContent = active.boothId;
-        document.getElementById('heroBoothSquareSize').textContent = sizeText;
-
-        const hero = document.getElementById('statusHeroCard');
-        const badge = document.getElementById('statusBadge');
-        const subText = document.getElementById('heroSubText');
+        // สีและข้อความแบนเนอร์ตามสถานะ
+        const card = document.getElementById('statusBannerCard');
+        const pill = document.getElementById('statusPill');
+        const title = document.getElementById('statusTitle');
+        const desc = document.getElementById('statusDesc');
         const cdBox = document.getElementById('countdownBox');
-        const btnEdit = document.getElementById('btnOpenEdit');
-        const btnCancel = document.getElementById('btnOpenCancel');
-        if (state.countdownInterval) { clearInterval(state.countdownInterval); state.countdownInterval = null; }
 
-        if (active.status === 'ยืนยันแล้ว') {
-          hero.className = 'print-flat rounded-3xl p-5 sm:p-6 shadow-sm border bg-emerald-50 border-emerald-200 text-emerald-950 flex flex-col lg:flex-row lg:items-center justify-between gap-4';
-          badge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white';
-          badge.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>ยืนยันสิทธิ์แล้ว</span>`;
-          subText.textContent = 'เจ้าหน้าที่อนุมัติบูธของคุณเรียบร้อยแล้ว กรุณาเข้าร่วมกลุ่ม Line OpenChat เพื่อรับประกาศหน้างาน';
-          cdBox.classList.add('hidden');
-          btnEdit.classList.toggle('hidden', !state.publicSettings.allowEditWhenConfirmed);
-          btnCancel.classList.remove('hidden');
-        } else if (active.status === 'ติดจอง 48 ชม.') {
-          hero.className = 'print-flat rounded-3xl p-5 sm:p-6 shadow-sm border bg-amber-50 border-amber-200 text-amber-950 flex flex-col lg:flex-row lg:items-center justify-between gap-4';
-          badge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500 text-white';
-          badge.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg><span>ติดจอง 48 ชม.</span>`;
-          subText.textContent = 'ระบบกันสิทธิ์พื้นที่ให้คุณชั่วคราวแล้ว กรุณารอเจ้าหน้าที่ตรวจสอบและกดยืนยันสิทธิ์';
-          cdBox.classList.remove('hidden');
-          startCountdown(active.holdExpiresAt);
-          btnEdit.classList.remove('hidden');
-          btnCancel.classList.remove('hidden');
+        stopCountdown();
+        cdBox.classList.add('hidden');
+
+        if (b.status === 'ยืนยันแล้ว') {
+          card.className = 'rounded-3xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5 print-break-avoid';
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white';
+          pill.textContent = '✓ ยืนยันสิทธิ์แล้ว';
+          title.className = 'text-xl sm:text-2xl font-extrabold leading-tight text-emerald-950';
+          title.textContent = `บูธ ${b.boothId} (${sizeText})`;
+          desc.className = 'text-xs sm:text-sm leading-relaxed text-emerald-900';
+          desc.textContent = 'เจ้าหน้าที่ยืนยันสิทธิ์การออกบูธของคุณเรียบร้อยแล้ว กรุณาเข้าร่วมกลุ่ม Line OpenChat เพื่อรับข้อมูลวันงาน';
+        } else if (b.status === 'ติดจอง 48 ชม.') {
+          card.className = 'rounded-3xl border border-amber-300 bg-amber-50/80 p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5 print-break-avoid';
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-white';
+          pill.textContent = 'ติดจอง 48 ชม.';
+          title.className = 'text-xl sm:text-2xl font-extrabold leading-tight text-amber-950';
+          title.textContent = `บูธ ${b.boothId} (${sizeText})`;
+          desc.className = 'text-xs sm:text-sm leading-relaxed text-amber-900';
+          desc.textContent = 'ระบบกันสิทธิ์พื้นที่ให้คุณชั่วคราวแล้ว กรุณารอเจ้าหน้าที่ตรวจสอบและกดยืนยันสิทธิ์';
+          startCountdown(b.holdExpiresAt);
+        } else if (b.status === 'หลุดจอง') {
+          card.className = 'rounded-3xl border border-slate-300 bg-slate-100 p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5 print-break-avoid';
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-600 text-white';
+          pill.textContent = 'หลุดจอง (เกิน 48 ชม.)';
+          title.className = 'text-xl sm:text-2xl font-extrabold leading-tight text-slate-900';
+          title.textContent = `บูธ ${b.boothId} (${sizeText})`;
+          desc.className = 'text-xs sm:text-sm leading-relaxed text-slate-600';
+          desc.textContent = 'รายการนี้ครบกำหนดเวลารอยืนยัน 48 ชม. แล้ว คุณสามารถกลับไปเลือกจองบูธใหม่ที่หน้าจองบูธได้ทันที';
         } else {
-          hero.className = 'print-flat rounded-3xl p-5 sm:p-6 shadow-sm border bg-slate-100 border-slate-300 text-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4';
-          badge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-slate-600 text-white';
-          badge.textContent = active.status || 'ยกเลิก / หลุดจอง';
-          subText.textContent = 'รายการนี้ไม่ได้ถือสิทธิ์บูธแล้ว หากต้องการเข้าร่วมงานสามารถไปเลือกบูธใหม่ได้ที่หน้าจองบูธ';
-          cdBox.classList.add('hidden');
-          btnEdit.classList.add('hidden');
-          btnCancel.classList.add('hidden');
+          card.className = 'rounded-3xl border border-rose-200 bg-rose-50/80 p-5 sm:p-6 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-5 print-break-avoid';
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white';
+          pill.textContent = 'ยกเลิกแล้ว';
+          title.className = 'text-xl sm:text-2xl font-extrabold leading-tight text-rose-950';
+          title.textContent = `บูธ ${b.boothId} (${sizeText})`;
+          desc.className = 'text-xs sm:text-sm leading-relaxed text-rose-900';
+          desc.textContent = 'รายการนี้ถูกยกเลิกและคืนพื้นที่กลับสู่ผังกลางแล้ว หากต้องการออกบูธสามารถจองใหม่ได้ที่หน้าจองบูธ';
         }
 
-        document.getElementById('bookingIdBadge').textContent = active.bookingId || '-';
-        document.getElementById('heroBoothTitle').textContent = `บูธ ${active.boothId} (${sizeText})`;
-        document.getElementById('submittedAtLabel').textContent = active.timestamp
-          ? `บันทึกเมื่อ ${new Date(active.timestamp).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })} น.`
-          : '';
+        // สิทธิ์ปุ่มแก้ไข / ยกเลิก
+        const isActive = b.status === 'ติดจอง 48 ชม.' || b.status === 'ยืนยันแล้ว';
+        const canEdit = b.status === 'ติดจอง 48 ชม.' || (b.status === 'ยืนยันแล้ว' && ps.allowEditWhenConfirmed !== false);
+        document.getElementById('btnOpenEdit').classList.toggle('hidden', !canEdit);
+        document.getElementById('btnOpenCancel').classList.toggle('hidden', !isActive);
 
-        document.getElementById('detailCompany').textContent = active.companyName || '-';
-        document.getElementById('detailOrgType').textContent = `โซน ${zone.code}: ${zone.label}`;
-        document.getElementById('detailUserEmail').textContent = active.userEmail || '-';
+        // แถบเตือนให้แนบโลโก้ถ้ายังไม่ได้อัปโหลด
+        const hasLogo = Boolean(b.logoUrl || b.logoFileId);
+        document.getElementById('missingLogoAlert').classList.toggle('hidden', !canEdit || hasLogo);
 
-        const logoEl = document.getElementById('detailLogoImg');
-        const placeholder = 'https://placehold.co/160x160/ffffff/64748b?text=LOGO';
-        if (active.logoUrl || active.logoFileId) {
-          setLogoWithFallback(logoEl, active.logoUrl, active.logoFileId, placeholder);
+        // รายละเอียดหน่วยงาน & โลโก้
+        document.getElementById('bookingTimestampText').textContent = `บันทึกเมื่อ ${formatThaiDateTime(b.timestamp)}`;
+        document.getElementById('detailCompanyName').textContent = b.companyName || '-';
+        document.getElementById('detailZoneDesc').textContent = `โซน ${meta.zone.code} (${sizeText}) — ${meta.zone.label}`;
+
+        const noteWrap = document.getElementById('detailAdminNoteWrap');
+        if (b.adminNote) {
+          document.getElementById('detailAdminNote').textContent = `หมายเหตุ: ${b.adminNote}`;
+          noteWrap.classList.remove('hidden');
         } else {
-          logoEl.onerror = null;
-          logoEl.src = placeholder;
+          noteWrap.classList.add('hidden');
         }
 
-        const chairLabel = extraChairs > 0
-          ? `ขอเพิ่ม ${extraChairs} ตัว (รวม ${3 + extraChairs} ตัว)`
-          : (active.extraChairNote || 'ไม่ขอเพิ่ม (ใช้ 3 ตัวมาตรฐาน)');
+        const logoImg = document.getElementById('detailLogoImg');
+        const logoEmpty = document.getElementById('detailLogoEmpty');
+        if (hasLogo) {
+          attachDriveImageLoader(
+            logoImg, b.logoUrl, b.logoFileId,
+            () => { logoImg.classList.remove('hidden'); logoEmpty.classList.add('hidden'); },
+            () => { logoImg.classList.add('hidden'); logoEmpty.classList.remove('hidden'); }
+          );
+        } else {
+          logoImg.src = '';
+          logoImg.classList.add('hidden');
+          logoEmpty.classList.remove('hidden');
+        }
 
-        const fields = [
-          ['2. ขนาดพื้นที่บูธ', `${sizeText} (โซน ${zone.code})`],
-          ['3. ผู้ประสานงาน', active.contactFullName],
-          ['4. ตำแหน่ง', active.position],
-          ['5. เบอร์โทรศัพท์', active.phone],
-          ['6. Line ID ผู้ประสาน', active.lineId],
-          ['7. จำนวนผู้มาออกบูธ', `${active.staffCount || 0} คน ${Number(active.staffCount) > 3 ? '(อาหารกลางวัน 3 กล่อง)' : ''}`],
-          ['8. เก้าอี้ที่ขอเพิ่ม', chairLabel],
-          ['9. หนังสือเชิญเรียน...', active.inviteAttn],
-          ['10. ช่องทางจัดส่งหนังสือเชิญ', active.inviteDelivery],
-          ['11–12. ที่จอดรถ / ทะเบียนรถ', `${active.parkingRequest || 'ไม่จอง'}${active.carPlates && active.carPlates !== '-' ? ' — ' + active.carPlates : ''}`],
-          ['14. ความยินยอม PDPA', active.pdpaConsent || 'ยินยอม'],
+        // รายการข้อ 1–14
+        const chairText = chairs > 0
+          ? `ขอเพิ่ม ${chairs} ตัว (รวมทั้งหมด ${3 + chairs} ตัว)`
+          : 'ไม่ขอเพิ่ม (ใช้ 3 ตัวมาตรฐาน)';
+        const rows = [
+          ['1. ชื่อบริษัท / หน่วยงาน', b.companyName],
+          ['2. ประเภทองค์กร & ขนาดพื้นที่', `โซน ${meta.zone.code} (${sizeText}) — ${meta.zone.label}`],
+          ['3. ชื่อ-นามสกุล ผู้ประสานงาน', b.contactFullName],
+          ['4. ตำแหน่ง', b.position],
+          ['5. เบอร์โทรศัพท์', b.phone],
+          ['6. Line ID ผู้ประสาน', b.lineId],
+          ['7. จำนวนผู้มาออกบูธ', `${b.staffCount || 0} คน ${Number(b.staffCount) > 3 ? '(อาหารกลางวัน 3 กล่อง)' : ''}`],
+          ['8. ขอเก้าอี้เพิ่ม', chairText],
+          ['9. หนังสือเชิญเรียน...', b.inviteAttn],
+          ['10. ช่องทางจัดส่งหนังสือเชิญ', b.inviteDelivery],
+          ['11. การจองที่จอดรถ', b.parkingRequest || 'ไม่จอง'],
+          ['12. ทะเบียนรถ', b.carPlates && b.carPlates !== '-' ? b.carPlates : '-'],
+          ['13. โลโก้หน่วยงาน', hasLogo ? 'อัปโหลดเรียบร้อยแล้ว' : 'ยังไม่ได้แนบ (กดแก้ไขเพื่อเพิ่มได้)'],
+          ['14. ความยินยอม PDPA', b.pdpaConsent || 'ยินยอม'],
         ];
-        if (active.adminNote) fields.push(['หมายเหตุจากเจ้าหน้าที่', active.adminNote]);
-
-        document.getElementById('detailGrid').innerHTML = fields.map(([k, v]) => `
-          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
+        document.getElementById('detailFieldsGrid').innerHTML = rows.map(([k, v]) => `
+          <div class="bg-slate-50 border border-slate-200/75 rounded-2xl p-3">
             <dt class="text-[11px] font-bold text-slate-500">${esc(k)}</dt>
             <dd class="font-semibold text-slate-800 mt-0.5 break-words">${esc(v || '-')}</dd>
           </div>`).join('');
 
-        // อัปเดตการ์ดย้ำเตือนอุปกรณ์ให้ตรงกับขนาดบูธและจำนวนเก้าอี้จริงของผู้ประกอบการ
-        document.getElementById('prepProvidedTitle').innerHTML = `
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>
-          <span>สิ่งที่งานจัดเตรียมให้ (พื้นที่ ${esc(sizeText)})</span>`;
-        document.getElementById('prepChairText').innerHTML = extraChairs > 0
-          ? `เก้าอี้ 3 ตัว + ขอเพิ่ม <strong>${extraChairs} ตัว</strong> (รวม <strong>${3 + extraChairs} ตัว</strong>)`
-          : 'เก้าอี้ 3 ตัวมาตรฐาน (แก้ไขขอเพิ่มได้สูงสุดไม่เกิน 10 ตัว)';
-
-        // ประวัติรายการก่อนหน้า
-        const history = state.bookings.filter((b) => b.bookingId !== active.bookingId);
-        const hSec = document.getElementById('historySection');
-        if (history.length > 0) {
-          hSec.classList.remove('hidden');
-          document.getElementById('historyList').innerHTML = history.map((h) => {
-            const hm = getBoothMeta(h.boothId);
-            return `
-              <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <strong>บูธ ${esc(h.boothId)}</strong> (${esc(h.sizeText || hm.sizeText)}) — ${esc(h.companyName)}
-                  <span class="text-slate-400 font-mono">(${esc(h.bookingId)})</span>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">${esc(h.status)}</span>
-              </div>`;
-          }).join('');
+        // การ์ด Line OpenChat
+        const openBtn = document.getElementById('lineOpenChatBtn');
+        const qrWrap = document.getElementById('lineQrWrap');
+        const qrImg = document.getElementById('lineQrImg');
+        const placeholder = document.getElementById('lineOpenChatPlaceholder');
+        const hasLineUrl = Boolean(ps.lineOpenChatUrl);
+        const hasLineQr = Boolean(ps.lineQrUrl);
+        if (hasLineUrl) {
+          openBtn.href = ps.lineOpenChatUrl;
+          openBtn.classList.remove('hidden');
         } else {
-          hSec.classList.add('hidden');
+          openBtn.classList.add('hidden');
+        }
+        if (hasLineQr) {
+          attachDriveImageLoader(qrImg, ps.lineQrUrl, '', () => qrWrap.classList.remove('hidden'), () => qrWrap.classList.add('hidden'));
+        } else {
+          qrWrap.classList.add('hidden');
+        }
+        placeholder.classList.toggle('hidden', hasLineUrl || hasLineQr);
+
+        // การ์ดเตรียมตัววันงาน
+        if (ps.eventDateText) document.getElementById('prepDateText').textContent = ps.eventDateText;
+        if (ps.eventTimeText) document.getElementById('prepTimeText').textContent = ps.eventTimeText;
+        if (ps.setupTimeText) document.getElementById('prepSetupText').textContent = ps.setupTimeText;
+        if (ps.venueText) document.getElementById('prepVenueText').textContent = ps.venueText;
+        document.getElementById('prepBoothSize').textContent = `${b.boothId} (${sizeText})`;
+        document.getElementById('prepChairsLine').textContent = chairs > 0
+          ? `เก้าอี้ 3 ตัว + ขอเพิ่ม ${chairs} ตัว (รวม ${3 + chairs} ตัว)`
+          : 'เก้าอี้ 3 ตัว (มาตรฐาน)';
+        if (ps.contactPhone) document.getElementById('prepContactPhone').textContent = ps.contactPhone;
+        if (ps.contactEmail) {
+          const emailEl = document.getElementById('prepContactEmail');
+          emailEl.textContent = ps.contactEmail;
+          emailEl.href = 'mailto:' + ps.contactEmail;
         }
 
-        if (state.publicSettings.venueText) {
-          document.getElementById('prepVenueText').textContent = `${state.publicSettings.eventDateText || '3 กุมภาพันธ์ 2570'} • ${state.publicSettings.venueText}`;
-        }
-        if (state.publicSettings.setupTimeText) {
-          document.getElementById('prepSetupText').textContent = `เวลาเข้าจัดเตรียมบูธ: ${state.publicSettings.setupTimeText}`;
-        }
+        // ผังย่อ v3
+        renderMiniFloorplan(b.boothId, meta);
 
-        renderMiniMap(active.boothId);
-        renderLineOpenChat();
-        renderPrepChecklist();
+        // ประวัติการจองก่อนหน้า
+        const others = state.bookings.slice(1);
+        const histSec = document.getElementById('historySection');
+        if (others.length > 0) {
+          histSec.classList.remove('hidden');
+          document.getElementById('historyList').innerHTML = others.map((hb) => `
+            <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-extrabold text-craNavy">บูธ ${esc(hb.boothId)}</span>
+                <span class="text-slate-400 font-mono ml-1.5">${esc(hb.bookingId)}</span>
+                <span class="text-slate-600 ml-2">${esc(hb.companyName)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full font-bold bg-slate-100 text-slate-600">${esc(hb.status)}</span>
+                <span class="text-slate-400">${esc(formatThaiDateTime(hb.timestamp))}</span>
+              </div>
+            </div>`).join('');
+        } else {
+          histSec.classList.add('hidden');
+        }
       }
 
-      // --- นับถอยหลัง 48 ชม. ---
       function startCountdown(expiresIso) {
+        const box = document.getElementById('countdownBox');
+        const txt = document.getElementById('countdownText');
+        const expEl = document.getElementById('countdownExpireAt');
         if (!expiresIso) return;
         const target = new Date(expiresIso).getTime();
-        const timerEl = document.getElementById('countdownTimer');
-        const dlEl = document.getElementById('countdownDeadline');
-        dlEl.textContent = `ครบกำหนด ${new Date(target).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })} น.`;
+        if (isNaN(target)) return;
+
+        box.classList.remove('hidden');
+        expEl.textContent = `ครบกำหนด ${formatThaiDateTime(expiresIso)}`;
+
         const tick = () => {
           const diff = target - Date.now();
           if (diff <= 0) {
-            timerEl.textContent = '00:00:00';
-            dlEl.textContent = 'ครบกำหนดเวลาแล้ว';
-            if (state.countdownInterval) { clearInterval(state.countdownInterval); state.countdownInterval = null; }
+            txt.textContent = '00:00:00';
+            stopCountdown();
             return;
           }
-          const h = Math.floor(diff / 3600000);
-          const m = Math.floor((diff % 3600000) / 60000);
-          const s = Math.floor((diff % 60000) / 1000);
-          timerEl.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          const hh = String(Math.floor(diff / 3600000)).padStart(2, '0');
+          const mm = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          const ss = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+          txt.textContent = `${hh}:${mm}:${ss}`;
         };
         tick();
-        state.countdownInterval = setInterval(tick, 1000);
+        state.countdownTimer = setInterval(tick, 1000);
       }
 
-      // --- แผนผังย่อ (แสดงสีโซนจางๆ + เน้นบูธของคุณสีสดกะพริบ + ทางเข้า-ออก v3) ---
-      function renderMiniMap(highlightId) {
+      function renderMiniFloorplan(myBoothId, meta) {
         const layer = document.getElementById('miniBoothsLayer');
         layer.innerHTML = '';
-        let mineNode = null;
+        const badge = document.getElementById('miniMapBadge');
+        badge.textContent = `${myBoothId} • ${meta.sizeText}`;
+        badge.style.background = meta.zone.color;
+        badge.style.color = meta.zone.code === 'W' ? '#111827' : '#fff';
+
+        let myNode = null;
         BOOTHS.forEach((b) => {
-          const isMine = b.id === highlightId;
-          const z = ZONES[b.zone] || ZONES.A;
+          const isMine = b.id === myBoothId;
+          const z = ZONES[b.zone];
           const fill = isMine ? z.color : '#e2e8f0';
-          const fillOpacity = isMine ? '1' : '0.85';
-          const stroke = isMine ? '#0f172a' : '#cbd5e1';
-          const g = svgEl('g', {
-            class: isMine ? 'mini-booth is-mine' : 'mini-booth',
-            style: `transform-origin:${b.cx}px ${b.cy}px;`,
-          });
-          g.appendChild(b.points
-            ? svgEl('polygon', { points: b.points, fill, 'fill-opacity': fillOpacity, stroke, 'stroke-width': isMine ? 3 : 1 })
-            : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill, 'fill-opacity': fillOpacity, stroke, 'stroke-width': isMine ? 3 : 1 }));
+          const stroke = isMine ? '#0f172a' : '#ffffff';
+          const sw = isMine ? 3 : 1.2;
+
+          const g = svgEl('g');
+          const shape = b.points
+            ? svgEl('polygon', { points: b.points, fill, stroke, 'stroke-width': sw, class: isMine ? 'my-booth-pulse' : '' })
+            : svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill, stroke, 'stroke-width': sw, class: isMine ? 'my-booth-pulse' : '' });
+          g.appendChild(shape);
 
           if (isMine) {
-            const textColor = b.zone === 'W' ? '#111827' : '#ffffff';
-            const tx = svgEl('text', { x: b.cx, y: b.cy + 1, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 800, fill: textColor });
-            tx.textContent = b.id;
-            g.appendChild(tx);
-            const sz = svgEl('text', { x: b.cx, y: b.cy + 12.5, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: textColor });
-            sz.textContent = b.sizeText;
-            g.appendChild(sz);
-            mineNode = g;
+            const lbl = svgEl('text', { x: b.cx, y: b.cy + 5, 'text-anchor': 'middle', 'font-size': b.w > 70 ? 18 : 14, 'font-weight': 800, fill: b.zone === 'W' ? '#111827' : '#ffffff' });
+            lbl.textContent = b.id;
+            g.appendChild(lbl);
+            myNode = g;
           } else {
-            // แถบสีจิ๋วด้านบนของแต่ละโซนเพื่อให้ดูอ้างอิงตำแหน่งง่าย
-            const miniDot = svgEl('circle', { cx: b.cx, cy: b.cy, r: b.zone === 'W' ? 10 : 4.5, fill: z.color, opacity: '0.28' });
-            g.appendChild(miniDot);
             layer.appendChild(g);
           }
         });
-        if (mineNode) layer.appendChild(mineNode);
+        if (myNode) layer.appendChild(myNode);
       }
 
-      // --- Line OpenChat & Checklist ---
-      function renderLineOpenChat() {
-        const url = state.publicSettings.lineOpenChatUrl || CONFIG.LINE_OPENCHAT_URL || '';
-        const qrUrl = state.publicSettings.lineQrUrl || CONFIG.LINE_QR_URL || '';
-        const qrImg = document.getElementById('lineQrImg');
-        const qrPh = document.getElementById('lineQrPlaceholder');
-        const joinBtn = document.getElementById('lineJoinBtn');
-        if (qrUrl) {
-          qrImg.classList.remove('hidden');
-          qrPh.classList.add('hidden');
-          setLogoWithFallback(qrImg, qrUrl, extractDriveFileId(qrUrl), '');
-        } else {
-          qrImg.classList.add('hidden');
-          qrPh.classList.remove('hidden');
+      // --- ปุ่มรีเฟรชสถานะ (พร้อม Spinner) & พิมพ์ ---
+      document.getElementById('btnRefreshStatus').addEventListener('click', async () => {
+        const btn = document.getElementById('btnRefreshStatus');
+        btn.disabled = true;
+        btn.innerHTML = `${SPINNER_SVG}<span>กำลังรีเฟรช...</span>`;
+        try {
+          const ok = await loadMyBookings(false, false);
+          if (ok) showToast('อัปเดตสถานะล่าสุดเรียบร้อยแล้ว', 'success');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '↻ รีเฟรชสถานะ';
         }
-        if (url) {
-          joinBtn.href = url;
-          joinBtn.classList.remove('opacity-60', 'pointer-events-none');
-          joinBtn.textContent = 'เปิดลิงก์เข้ากลุ่ม Line OpenChat';
-        } else {
-          joinBtn.href = '#';
-          joinBtn.classList.add('opacity-60', 'pointer-events-none');
-          joinBtn.textContent = 'รอลิงก์ Line OpenChat จากทีมงาน';
-        }
-      }
-
-      function renderPrepChecklist() {
-        let checks = {};
-        try { checks = JSON.parse(localStorage.getItem(CONFIG.CHECKLIST_KEY) || '{}'); } catch (_) {}
-        const wrap = document.getElementById('prepChecklist');
-        wrap.innerHTML = PREP_ITEMS.map((txt, idx) => `
-          <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition-colors">
-            <input type="checkbox" data-idx="${idx}" ${checks[idx] ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-craOrange shrink-0" />
-            <span class="${checks[idx] ? 'line-through text-slate-400' : ''}">${esc(txt)}</span>
-          </label>`).join('');
-        wrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-          cb.addEventListener('change', () => {
-            checks[cb.getAttribute('data-idx')] = cb.checked;
-            try { localStorage.setItem(CONFIG.CHECKLIST_KEY, JSON.stringify(checks)); } catch (_) {}
-            renderPrepChecklist();
-          });
-        });
-      }
-
-      // --- ปุ่มคัดลอกลิงก์ / รีเฟรช / พิมพ์ ---
-      document.getElementById('btnCopyLineLink').addEventListener('click', () => {
-        const url = state.publicSettings.lineOpenChatUrl || CONFIG.LINE_OPENCHAT_URL || '';
-        if (!url) { showToast('ยังไม่ได้ตั้งค่าลิงก์ Line OpenChat ใน Settings', 'warning'); return; }
-        const ta = document.createElement('textarea');
-        ta.value = url;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('คัดลอกลิงก์ Line OpenChat แล้ว!', 'success');
-      });
-      document.getElementById('btnRefreshStatus').addEventListener('click', () => {
-        loadMyBookings();
-        showToast('กำลังอัปเดตสถานะล่าสุด...', 'info');
       });
       document.getElementById('btnPrintSummary').addEventListener('click', () => window.print());
 
-      // --- Modal แก้ไขข้อมูล (สเต็ปเปอร์เก้าอี้ 0–10 + เบอร์ 10 หลัก + ช่องทางหนังสือเชิญ + พรีวิวโลโก้พื้นขาว) ---
+      // --- Modal แก้ไขข้อมูล & อัปโหลด/เปลี่ยนโลโก้ ---
       const eChairInput = document.getElementById('eExtraChairCount');
+      const btnEditNoChair = document.getElementById('btnEditNoChair');
+
       function updateEditChairPreview() {
         let v = parseInt(eChairInput.value, 10);
         if (isNaN(v)) v = 0;
         if (v < 0) { v = 0; eChairInput.value = '0'; }
-        if (v > 10) {
-          v = 10;
-          eChairInput.value = '10';
-          showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 10 ตัวครับ', 'warning');
+        if (v > 5) {
+          v = 5;
+          eChairInput.value = '5';
+          showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 5 ตัวครับ', 'warning');
         }
-        document.getElementById('eChairTotalPreview').textContent = `รวมทั้งหมด ${3 + v} ตัว`;
-      }
-      function syncEditInviteUI() {
-        const ch = document.querySelector('input[name="eInviteChannel"]:checked')?.value || 'email';
-        document.getElementById('eInviteEmailBox').classList.toggle('hidden', ch !== 'email');
-        document.getElementById('eInvitePostBox').classList.toggle('hidden', ch !== 'post');
-      }
-      function syncEditParkingUI() {
-        const want = document.querySelector('input[name="eParking"]:checked')?.value === 'จอง';
-        const cnt = Number(document.getElementById('eParkingCount').value || 1);
-        document.getElementById('eParkingCount').classList.toggle('hidden', !want);
-        document.getElementById('ePlatesBox').classList.toggle('hidden', !want);
-        document.getElementById('ePlate2').classList.toggle('hidden', !(want && cnt === 2));
+        btnEditNoChair.className = v === 0
+          ? 'px-3.5 h-11 rounded-xl border border-craNavy bg-craNavy text-white text-xs font-bold shrink-0 transition-colors'
+          : 'px-3.5 h-11 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shrink-0 transition-colors';
+        document.getElementById('editChairTotalPreview').textContent = `รวมเก้าอี้ทั้งหมด ${3 + v} ตัว`;
       }
 
-      document.getElementById('ePhone').addEventListener('input', (e) => { e.target.value = formatThaiPhone(e.target.value); });
-      document.getElementById('eStaff').addEventListener('input', (e) => {
-        document.getElementById('eLunchAlertBox').classList.toggle('hidden', Number(e.target.value || 0) <= 3);
-      });
+      btnEditNoChair.addEventListener('click', () => { eChairInput.value = '0'; updateEditChairPreview(); });
       document.getElementById('btnEditChairMinus').addEventListener('click', () => {
         eChairInput.value = String(Math.max(0, (parseInt(eChairInput.value, 10) || 0) - 1));
         updateEditChairPreview();
       });
       document.getElementById('btnEditChairPlus').addEventListener('click', () => {
         const cur = parseInt(eChairInput.value, 10) || 0;
-        if (cur >= 10) { showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 10 ตัวครับ', 'warning'); return; }
+        if (cur >= 5) { showToast('สามารถขอเก้าอี้เพิ่มได้สูงสุดไม่เกิน 5 ตัวครับ', 'warning'); return; }
         eChairInput.value = String(cur + 1);
         updateEditChairPreview();
       });
       eChairInput.addEventListener('input', updateEditChairPreview);
+
+      document.getElementById('ePhone').addEventListener('input', (e) => { e.target.value = formatThaiPhone(e.target.value); });
+      document.getElementById('eStaffCount').addEventListener('input', (e) => {
+        if (e.target.value === '') return;
+        const n = parseInt(e.target.value, 10);
+        if (isNaN(n)) return;
+        if (n < 1) e.target.value = '1';
+        if (n > 9) { e.target.value = '9'; showToast('สามารถระบุจำนวนผู้มาออกบูธได้สูงสุดไม่เกิน 9 คนครับ', 'warning'); }
+      });
+
+      function syncEditInviteUI() {
+        const ch = document.querySelector('input[name="eInviteChannel"]:checked')?.value || 'email';
+        document.getElementById('eInviteEmailBox').classList.toggle('hidden', ch !== 'email');
+        document.getElementById('eInvitePostBox').classList.toggle('hidden', ch !== 'post');
+      }
       document.querySelectorAll('input[name="eInviteChannel"]').forEach((r) => r.addEventListener('change', syncEditInviteUI));
-      document.querySelectorAll('input[name="eParking"]').forEach((r) => r.addEventListener('change', syncEditParkingUI));
+
+      function syncEditParkingUI() {
+        const choice = document.querySelector('input[name="eParkingChoice"]:checked')?.value || 'ไม่จอง';
+        const cnt = Number(document.getElementById('eParkingCount').value || 1);
+        const want = choice === 'จอง';
+        document.getElementById('eParkingCountWrap').classList.toggle('hidden', !want);
+        document.getElementById('eCarPlatesBox').classList.toggle('hidden', !want);
+        document.getElementById('eCarPlate2Wrap').classList.toggle('hidden', !(want && cnt === 2));
+      }
+      document.querySelectorAll('input[name="eParkingChoice"]').forEach((r) => r.addEventListener('change', syncEditParkingUI));
       document.getElementById('eParkingCount').addEventListener('change', syncEditParkingUI);
 
-      document.getElementById('eLogoFile').addEventListener('change', (e) => {
+      function parseThaiFullName(fullName) {
+        const raw = String(fullName || '').trim();
+        const prefixes = ['นางสาว', 'นาย', 'นาง'];
+        let prefix = '', rest = raw;
+        for (const p of prefixes) {
+          if (raw.startsWith(p)) { prefix = p; rest = raw.slice(p.length).trim(); break; }
+        }
+        const parts = rest.split(/\s+/).filter(Boolean);
+        return { prefix, firstName: parts[0] || '', lastName: parts.slice(1).join(' ') };
+      }
+
+      function openEditModal(focusLogo = false) {
+        const b = state.primaryBooking;
+        if (!b) return;
+        const meta = getBoothMeta(b.boothId);
+        const sz = b.sizeText || meta.sizeText;
+
+        const sq = document.getElementById('editBoothSquare');
+        sq.style.background = meta.zone.color;
+        sq.style.color = meta.zone.code === 'W' ? '#111827' : '#fff';
+        sq.innerHTML = `<span class="text-base font-extrabold leading-none">${esc(b.boothId)}</span><span class="text-[9.5px] font-bold mt-1 leading-none">${esc(sz)}</span>`;
+        document.getElementById('editModalSubtitle').textContent = `${b.bookingId} • โซน ${meta.zone.code} (${sz})`;
+
+        document.getElementById('eCompany').value = b.companyName || '';
+        const parsedName = parseThaiFullName(b.contactFullName);
+        document.getElementById('ePrefix').value = parsedName.prefix;
+        document.getElementById('eFirstName').value = parsedName.firstName;
+        document.getElementById('eLastName').value = parsedName.lastName;
+        document.getElementById('ePosition').value = b.position || '';
+        document.getElementById('ePhone').value = formatThaiPhone(b.phone || '');
+        document.getElementById('eLine').value = b.lineId || '';
+        document.getElementById('eStaffCount').value = String(Math.min(9, Math.max(1, Number(b.staffCount) || 3)));
+        eChairInput.value = String(parseExtraChairs(b));
+        updateEditChairPreview();
+
+        document.getElementById('eInviteAttn').value = b.inviteAttn || '';
+        const inv = String(b.inviteDelivery || '');
+        const isPost = inv.startsWith('ไปรษณีย์:');
+        document.querySelector(`input[name="eInviteChannel"][value="${isPost ? 'post' : 'email'}"]`).checked = true;
+        document.getElementById('eInviteEmail').value = !isPost ? inv.replace(/^อีเมล:\s*/, '').trim() : '';
+        document.getElementById('eInviteAddress').value = isPost ? inv.replace(/^ไปรษณีย์:\s*/, '').trim() : '';
+        syncEditInviteUI();
+
+        const wantPark = String(b.parkingRequest || '').includes('จอง') && !String(b.parkingRequest || '').includes('ไม่จอง');
+        const pCount = String(b.parkingRequest || '').includes('2 คัน') ? '2' : '1';
+        document.querySelector(`input[name="eParkingChoice"][value="${wantPark ? 'จอง' : 'ไม่จอง'}"]`).checked = true;
+        document.getElementById('eParkingCount').value = pCount;
+        const plates = String(b.carPlates || '').split(',').map((s) => s.trim()).filter((s) => s && s !== '-');
+        document.getElementById('eCarPlate1').value = plates[0] || '';
+        document.getElementById('eCarPlate2').value = plates[1] || '';
+        syncEditParkingUI();
+
+        state.editLogoData = null;
+        document.getElementById('eLogoInput').value = '';
+        document.getElementById('eLogoStatusNote').textContent = 'เลือกไฟล์ใหม่เพื่อเพิ่มหรือเปลี่ยนโลโก้ (หากไม่เลือกจะคงโลโก้เดิมไว้)';
+        const prevImg = document.getElementById('eLogoPreviewImg');
+        const prevEmpty = document.getElementById('eLogoPreviewEmpty');
+        if (b.logoUrl || b.logoFileId) {
+          attachDriveImageLoader(
+            prevImg, b.logoUrl, b.logoFileId,
+            () => { prevImg.classList.remove('hidden'); prevEmpty.classList.add('hidden'); },
+            () => { prevImg.classList.add('hidden'); prevEmpty.classList.remove('hidden'); }
+          );
+        } else {
+          prevImg.src = '';
+          prevImg.classList.add('hidden');
+          prevEmpty.classList.remove('hidden');
+        }
+
+        document.getElementById('editModal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        if (focusLogo) {
+          setTimeout(() => document.getElementById('eLogoInput').scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+        }
+      }
+
+      const closeEditModal = () => {
+        document.getElementById('editModal').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      };
+      document.getElementById('btnOpenEdit').addEventListener('click', () => openEditModal(false));
+      document.getElementById('btnQuickUploadLogo').addEventListener('click', () => openEditModal(true));
+      document.getElementById('btnCloseEditModal').addEventListener('click', closeEditModal);
+      document.getElementById('btnCancelEdit').addEventListener('click', closeEditModal);
+
+      document.getElementById('eLogoInput').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) { state.editLogoData = null; return; }
-        const okTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
-        if (!okTypes.includes(file.type)) {
+        if (!['image/png', 'image/jpeg', 'image/jpg', 'image/webp'].includes(file.type)) {
           showToast('รองรับเฉพาะไฟล์ PNG, JPG หรือ WebP เท่านั้น', 'error');
           e.target.value = '';
           return;
@@ -1213,248 +1283,134 @@
         const reader = new FileReader();
         reader.onload = () => {
           state.editLogoData = { base64Data: String(reader.result), mimeType: file.type, fileName: file.name };
-          document.getElementById('eLogoPreviewImg').src = state.editLogoData.base64Data;
-          document.getElementById('eLogoFileHint').textContent = `เลือกไฟล์ใหม่: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+          const prevImg = document.getElementById('eLogoPreviewImg');
+          prevImg.src = state.editLogoData.base64Data;
+          prevImg.classList.remove('hidden');
+          document.getElementById('eLogoPreviewEmpty').classList.add('hidden');
+          document.getElementById('eLogoStatusNote').textContent = `✓ เตรียมอัปโหลดไฟล์ใหม่: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
         };
-        reader.onerror = () => showToast('อ่านไฟล์รูปไม่สำเร็จ', 'error');
         reader.readAsDataURL(file);
       });
 
-      document.getElementById('btnOpenEdit').addEventListener('click', () => {
-        const b = state.activeBooking;
-        if (!b) return;
-        const meta = getBoothMeta(b.boothId);
-        const sizeText = b.sizeText || meta.sizeText;
-        const sq = document.getElementById('editBoothSquare');
-        sq.style.background = meta.zone.color;
-        sq.style.color = meta.zone.code === 'W' ? '#111827' : '#ffffff';
-        document.getElementById('editBoothSquareId').textContent = b.boothId;
-        document.getElementById('editBoothSquareSize').textContent = sizeText;
-
-        document.getElementById('eCompany').value = b.companyName || '';
-        const nm = splitThaiFullName(b.contactFullName);
-        document.getElementById('ePrefix').value = nm.prefix;
-        document.getElementById('eFirstName').value = nm.firstName;
-        document.getElementById('eLastName').value = nm.lastName;
-        document.getElementById('ePosition').value = b.position || '';
-        document.getElementById('ePhone').value = formatThaiPhone(b.phone || '');
-        document.getElementById('eLine').value = b.lineId || '';
-
-        const stNum = Number(b.staffCount || 1);
-        document.getElementById('eStaff').value = stNum;
-        document.getElementById('eLunchAlertBox').classList.toggle('hidden', stNum <= 3);
-
-        eChairInput.value = String(parseExtraChairCount(b));
-        updateEditChairPreview();
-
-        document.getElementById('eInviteAttn').value = b.inviteAttn || '';
-        const invStr = String(b.inviteDelivery || '');
-        const isPost = invStr.startsWith('ไปรษณีย์:');
-        document.querySelectorAll('input[name="eInviteChannel"]').forEach((r) => { r.checked = (r.value === (isPost ? 'post' : 'email')); });
-        document.getElementById('eInviteEmail').value = isPost ? '' : invStr.replace(/^อีเมล:\s*/, '').trim();
-        document.getElementById('eInviteAddress').value = isPost ? invStr.replace(/^ไปรษณีย์:\s*/, '').trim() : '';
-        syncEditInviteUI();
-
-        const wantPark = String(b.parkingRequest || '').includes('จอง') && !String(b.parkingRequest || '').includes('ไม่จอง');
-        document.querySelectorAll('input[name="eParking"]').forEach((r) => { r.checked = (r.value === (wantPark ? 'จอง' : 'ไม่จอง')); });
-        document.getElementById('eParkingCount').value = String(b.parkingRequest || '').includes('2 คัน') ? '2' : '1';
-        const plates = String(b.carPlates || '').split(',').map((s) => s.trim());
-        document.getElementById('ePlate1').value = (plates[0] && plates[0] !== '-') ? plates[0] : '';
-        document.getElementById('ePlate2').value = plates[1] || '';
-        syncEditParkingUI();
-
-        state.editLogoData = null;
-        document.getElementById('eLogoFile').value = '';
-        document.getElementById('eLogoFileHint').textContent = 'แนะนำไฟล์ PNG พื้นหลังโปร่งใส (เว้นว่างหากใช้ไฟล์เดิม)';
-        const prevImg = document.getElementById('eLogoPreviewImg');
-        const placeholder = 'https://placehold.co/120x120/ffffff/64748b?text=LOGO';
-        if (b.logoUrl || b.logoFileId) setLogoWithFallback(prevImg, b.logoUrl, b.logoFileId, placeholder);
-        else { prevImg.onerror = null; prevImg.src = placeholder; }
-
-        document.getElementById('editModal').classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-      });
-
-      const closeEdit = () => {
-        document.getElementById('editModal').classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      };
-      document.getElementById('btnCloseEdit').addEventListener('click', closeEdit);
-      document.getElementById('btnCancelEdit').addEventListener('click', closeEdit);
-
       document.getElementById('editForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const b = state.activeBooking;
+        const b = state.primaryBooking;
         if (!b) return;
 
         const companyName = document.getElementById('eCompany').value.trim();
         const prefix = document.getElementById('ePrefix').value;
         const firstName = document.getElementById('eFirstName').value.trim();
         const lastName = document.getElementById('eLastName').value.trim();
-        const contactFullName = `${prefix}${firstName} ${lastName}`.trim();
         const position = document.getElementById('ePosition').value.trim();
-        const formattedPhone = formatThaiPhone(document.getElementById('ePhone').value);
-        document.getElementById('ePhone').value = formattedPhone;
+        const phone = formatThaiPhone(document.getElementById('ePhone').value);
+        document.getElementById('ePhone').value = phone;
         const lineId = document.getElementById('eLine').value.trim();
-        const staffCount = Number(document.getElementById('eStaff').value || 0);
+        const staffCount = parseInt(document.getElementById('eStaffCount').value, 10);
         const extraChairCount = parseInt(eChairInput.value, 10);
         const inviteAttn = document.getElementById('eInviteAttn').value.trim();
         const inviteChannel = document.querySelector('input[name="eInviteChannel"]:checked')?.value || 'email';
         const inviteEmail = document.getElementById('eInviteEmail').value.trim();
         const inviteAddress = document.getElementById('eInviteAddress').value.trim();
-        const parkChoice = document.querySelector('input[name="eParking"]:checked')?.value || 'ไม่จอง';
-        const parkCount = Number(document.getElementById('eParkingCount').value || 1);
-        const carPlate1 = document.getElementById('ePlate1').value.trim();
-        const carPlate2 = document.getElementById('ePlate2').value.trim();
+        const parkingChoice = document.querySelector('input[name="eParkingChoice"]:checked')?.value || 'ไม่จอง';
+        const parkingCount = Number(document.getElementById('eParkingCount').value || 1);
+        const carPlate1 = document.getElementById('eCarPlate1').value.trim();
+        const carPlate2 = document.getElementById('eCarPlate2').value.trim();
 
         if (!companyName) { showToast('กรุณากรอกชื่อบริษัท / หน่วยงาน', 'warning'); return; }
-        if (!firstName || !lastName) { showToast('กรุณากรอกชื่อและนามสกุลผู้ประสานงานให้ครบ', 'warning'); return; }
+        if (!prefix || !firstName || !lastName) { showToast('กรุณากรอกคำนำหน้า ชื่อ และนามสกุลให้ครบ', 'warning'); return; }
         if (!position) { showToast('กรุณากรอกตำแหน่งผู้ประสานงาน', 'warning'); return; }
-        if (formattedPhone.replace(/\D/g, '').length !== 10) { showToast('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก (000-000-0000)', 'warning'); document.getElementById('ePhone').focus(); return; }
+        if (phone.replace(/\D/g, '').length !== 10) { showToast('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก', 'warning'); return; }
         if (!lineId) { showToast('กรุณากรอก Line ID ผู้ประสานงาน', 'warning'); return; }
-        if (!staffCount || staffCount < 1 || staffCount > 50) { showToast('จำนวนผู้มาออกบูธต้องอยู่ระหว่าง 1–50 คน', 'warning'); return; }
-        if (isNaN(extraChairCount) || extraChairCount < 0 || extraChairCount > 10) { showToast('จำนวนเก้าอี้ขอเพิ่มต้องอยู่ระหว่าง 0–10 ตัวเท่านั้น', 'warning'); return; }
-        if (!inviteAttn) { showToast('กรุณาระบุชื่อ/ตำแหน่งผู้รับหนังสือเชิญ', 'warning'); return; }
+        if (isNaN(staffCount) || staffCount < 1 || staffCount > 9) { showToast('จำนวนผู้มาออกบูธต้องอยู่ระหว่าง 1–9 คน', 'warning'); return; }
+        if (isNaN(extraChairCount) || extraChairCount < 0 || extraChairCount > 5) { showToast('จำนวนเก้าอี้ขอเพิ่มต้องอยู่ระหว่าง 0–5 ตัวเท่านั้น', 'warning'); return; }
+        if (!inviteAttn) { showToast('กรุณากรอกชื่อ/ตำแหน่งผู้รับหนังสือเชิญ', 'warning'); return; }
         if (inviteChannel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inviteEmail)) { showToast('กรุณากรอกอีเมลสำหรับรับหนังสือเชิญให้ถูกต้อง', 'warning'); return; }
-        if (inviteChannel === 'post' && inviteAddress.length < 10) { showToast('กรุณากรอกที่อยู่จัดส่งหนังสือเชิญให้ครบถ้วน', 'warning'); return; }
-        if (parkChoice === 'จอง') {
+        if (inviteChannel === 'post' && inviteAddress.length < 10) { showToast('กรุณากรอกที่อยู่สำหรับจัดส่งทางไปรษณีย์ให้ครบถ้วน', 'warning'); return; }
+        if (parkingChoice === 'จอง') {
           if (!carPlate1) { showToast('กรุณากรอกทะเบียนรถคันที่ 1', 'warning'); return; }
-          if (parkCount === 2 && !carPlate2) { showToast('กรุณากรอกทะเบียนรถคันที่ 2', 'warning'); return; }
+          if (parkingCount === 2 && !carPlate2) { showToast('กรุณากรอกทะเบียนรถคันที่ 2', 'warning'); return; }
         }
 
         const btn = document.getElementById('btnSaveEdit');
         btn.disabled = true;
-        btn.textContent = 'กำลังบันทึก...';
+        btn.innerHTML = `${SPINNER_SVG}<span>กำลังบันทึก...</span>`;
         try {
-          const payload = {
-            bookingId: b.bookingId,
-            companyName,
-            prefix,
-            firstName,
-            lastName,
-            contactFullName,
-            position,
-            phone: formattedPhone,
-            lineId,
-            staffCount,
-            extraChairCount,
-            inviteAttn,
-            inviteChannel,
-            inviteEmail,
-            inviteAddress,
-            parkingChoice: parkChoice,
-            parkingCount: parkCount,
-            carPlate1,
-            carPlate2,
-            logo: state.editLogoData,
-          };
-
-          if (IS_DEMO_MODE) {
-            const db = loadDemoDb();
-            const idx = (db.bookings || []).findIndex((x) => x.bookingId === b.bookingId);
-            if (idx >= 0) {
-              const chairNote = extraChairCount > 0
-                ? `ขอเพิ่ม ${extraChairCount} ตัว (รวม ${3 + extraChairCount} ตัว)`
-                : 'ไม่ขอเพิ่ม (ใช้ 3 ตัวมาตรฐาน)';
-              Object.assign(db.bookings[idx], {
-                companyName,
-                contactFullName,
-                position,
-                phone: formattedPhone,
-                lineId,
-                staffCount,
-                extraChairCount,
-                extraChairNote: chairNote,
-                inviteAttn,
-                inviteDelivery: inviteChannel === 'email' ? `อีเมล: ${inviteEmail}` : `ไปรษณีย์: ${inviteAddress}`,
-                parkingRequest: parkChoice === 'จอง' ? `จอง (${parkCount} คัน)` : 'ไม่จอง',
-                carPlates: parkChoice === 'จอง' ? (parkCount === 2 ? `${carPlate1}, ${carPlate2}` : carPlate1) : '-',
-              });
-              if (state.editLogoData) db.bookings[idx].logoUrl = state.editLogoData.base64Data;
-              if (db.booths && db.booths[b.boothId]) {
-                db.booths[b.boothId].displayName = companyName;
-                db.booths[b.boothId].shortText = companyName.slice(0, 10);
-                if (state.editLogoData) db.booths[b.boothId].logoUrl = state.editLogoData.base64Data;
-              }
-              saveDemoDb(db);
-            }
-            closeEdit();
-            loadMyBookings();
-            showToast('บันทึกการแก้ไขข้อมูลแล้ว (โหมดทดสอบ)', 'success');
-            return;
-          }
-
           const res = await fetch(CONFIG.GAS_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'updateMyBooking', idToken: state.idToken, payload }),
+            body: JSON.stringify({
+              action: 'updateMyBooking',
+              idToken: state.idToken,
+              payload: {
+                bookingId: b.bookingId,
+                companyName, prefix, firstName, lastName, position, phone, lineId,
+                staffCount, extraChairCount, inviteAttn, inviteChannel, inviteEmail, inviteAddress,
+                parkingChoice, parkingCount, carPlate1, carPlate2,
+                logo: state.editLogoData,
+              },
+            }),
           });
           const data = await res.json();
-          if (!data.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
-          closeEdit();
-          loadMyBookings();
-          showToast('บันทึกการแก้ไขข้อมูลเรียบร้อยแล้ว', 'success');
+          if (!data.ok) throw new Error(data.error || 'บันทึกการแก้ไขไม่สำเร็จ');
+          closeEditModal();
+          showToast(data.message || 'บันทึกการแก้ไขข้อมูลเรียบร้อยแล้ว!', 'success');
+          await loadMyBookings(false, false);
         } catch (err) {
-          showToast(err.message || 'แก้ไขไม่สำเร็จ', 'error');
+          showToast(err.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล', 'error');
         } finally {
           btn.disabled = false;
-          btn.textContent = 'บันทึกการแก้ไข';
+          btn.textContent = 'บันทึกการเปลี่ยนแปลง';
         }
       });
 
-      // --- Modal ยกเลิกการจอง ---
+      // --- Modal ยืนยันยกเลิกการจอง (พร้อม Spinner) ---
       document.getElementById('btnOpenCancel').addEventListener('click', () => {
-        const b = state.activeBooking;
-        if (b) {
-          const meta = getBoothMeta(b.boothId);
-          document.getElementById('cancelModalDesc').textContent =
-            `หากยืนยันยกเลิก ระบบจะปล่อยพื้นที่บูธ ${b.boothId} (${b.sizeText || meta.sizeText}) คืนสู่ผังงานกลางทันที`;
-        }
+        const b = state.primaryBooking;
+        if (!b) return;
+        const meta = getBoothMeta(b.boothId);
+        document.getElementById('cancelSummaryBox').innerHTML = `
+          <div><strong>บูธที่จะยกเลิก:</strong> ${esc(b.boothId)} (${esc(b.sizeText || meta.sizeText)})</div>
+          <div><strong>รหัสการจอง:</strong> <span class="font-mono">${esc(b.bookingId)}</span></div>
+          <div><strong>หน่วยงาน:</strong> ${esc(b.companyName)}</div>`;
+        document.getElementById('cancelReasonInput').value = '';
         document.getElementById('cancelModal').classList.remove('hidden');
       });
-      document.getElementById('btnDismissCancel').addEventListener('click', () => document.getElementById('cancelModal').classList.add('hidden'));
+      const closeCancelModal = () => document.getElementById('cancelModal').classList.add('hidden');
+      document.getElementById('btnCloseCancelModal').addEventListener('click', closeCancelModal);
+      document.getElementById('btnBackCancel').addEventListener('click', closeCancelModal);
 
-      document.getElementById('btnConfirmCancel').addEventListener('click', async () => {
-        const b = state.activeBooking;
+      document.getElementById('cancelForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const b = state.primaryBooking;
         if (!b) return;
-        const reason = document.getElementById('cancelReason').value.trim() || 'ผู้ประกอบการยกเลิกด้วยตนเอง';
+        const reason = document.getElementById('cancelReasonInput').value.trim() || 'ผู้ประกอบการยกเลิกด้วยตนเอง';
         const btn = document.getElementById('btnConfirmCancel');
         btn.disabled = true;
+        btn.innerHTML = `${SPINNER_SVG}<span>กำลังยกเลิก...</span>`;
         try {
-          if (IS_DEMO_MODE) {
-            const db = loadDemoDb();
-            const target = (db.bookings || []).find((x) => x.bookingId === b.bookingId);
-            if (target) target.status = 'ยกเลิก';
-            const meta = getBoothMeta(b.boothId);
-            if (db.booths && db.booths[b.boothId]) {
-              db.booths[b.boothId].status = meta.zone.bookable ? 'AVAILABLE' : 'LOCKED';
-              db.booths[b.boothId].hasActiveBooking = false;
-              db.booths[b.boothId].displayName = '';
-              db.booths[b.boothId].logoUrl = '';
-            }
-            saveDemoDb(db);
-            document.getElementById('cancelModal').classList.add('hidden');
-            loadMyBookings();
-            showToast(`ยกเลิกการจองและคืนบูธ ${b.boothId} เรียบร้อยแล้ว`, 'info');
-            return;
-          }
           const res = await fetch(CONFIG.GAS_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'cancelMyBooking', idToken: state.idToken, payload: { bookingId: b.bookingId, reason } }),
+            body: JSON.stringify({
+              action: 'cancelMyBooking',
+              idToken: state.idToken,
+              payload: { bookingId: b.bookingId, reason },
+            }),
           });
           const data = await res.json();
           if (!data.ok) throw new Error(data.error || 'ยกเลิกไม่สำเร็จ');
-          document.getElementById('cancelModal').classList.add('hidden');
-          loadMyBookings();
-          showToast(data.message || 'ยกเลิกการจองแล้ว', 'success');
+          closeCancelModal();
+          showToast(data.message || `ยกเลิกการจองบูธ ${b.boothId} เรียบร้อยแล้ว`, 'success');
+          await loadMyBookings(false, false);
         } catch (err) {
           showToast(err.message || 'เกิดข้อผิดพลาดในการยกเลิก', 'error');
         } finally {
           btn.disabled = false;
+          btn.textContent = 'ยืนยันยกเลิกการจอง';
         }
       });
 
+      // เริ่มต้นระบบ
       initAuth();
     })();
   </script>
