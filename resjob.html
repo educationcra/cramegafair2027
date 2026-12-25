@@ -182,6 +182,7 @@
 
         <div class="flex flex-col items-center justify-center gap-3 py-1">
           <div id="googleBtnSlot" class="min-h-[44px] flex items-center justify-center"></div>
+          <div id="loginLoadingHint" class="hidden text-xs font-bold text-craNavy inline-flex items-center justify-center gap-1.5"></div>
           <button id="btnDemoLogin" type="button" class="hidden px-6 py-3 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-sm font-bold shadow-md transition-all">
             เข้าสู่ระบบจำลอง (Demo User)
           </button>
@@ -319,54 +320,37 @@
 
                     <!-- แม่แบบเก้าอี้ 1 ตัว (นำมาวางซ้ำ 3 ตัวตามแนวหลังโต๊ะ) -->
                     <g id="isoBoothChair">
-                      <!-- เงาขาเก้าอี้ -->
                       <ellipse cx="181" cy="138" rx="18" ry="8" fill="#0f2d6b" fill-opacity="0.1" />
-                      <!-- ขาเก้าอี้ -->
                       <line x1="159.3" y1="111.5" x2="159.3" y2="137.3" stroke="#475569" stroke-width="2.4" stroke-linecap="round" />
                       <line x1="181.3" y1="122.3" x2="181.3" y2="148.5" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
                       <line x1="180.1" y1="100.1" x2="180.1" y2="127.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
                       <line x1="202.2" y1="111.5" x2="202.2" y2="137.9" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
-                      <!-- เบาะนั่ง 3 มิติ -->
                       <polygon points="159.3,110.9 181.3,122.3 181.3,126.3 159.3,114.9" fill="#0f2d6b" />
                       <polygon points="181.3,122.3 202.2,111.5 202.2,115.5 181.3,126.3" fill="#172554" />
                       <polygon points="180.1,100.1 202.2,111.5 181.3,122.3 159.3,110.9" fill="#1d4ed8" stroke="#0f2d6b" stroke-width="0.9" stroke-linejoin="round" />
-                      <!-- เสาพนักพิง -->
                       <line x1="180.1" y1="100.1" x2="180.1" y2="73.5" stroke="#475569" stroke-width="2.2" stroke-linecap="round" />
                       <line x1="202.2" y1="111.5" x2="202.2" y2="84.9" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
-                      <!-- พนักพิง -->
                       <polygon points="180.1,72.5 202.2,83.9 202.2,100.5 180.1,89.1" fill="url(#chairBackGrad)" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round" />
                       <line x1="183.5" y1="77.5" x2="198.8" y2="85.4" stroke="#93c5fd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7" />
                     </g>
 
                     <!-- แม่แบบกล่องอาหารกลางวัน 1 กล่อง (นำมาวางเรียง 3 กล่องบนโต๊ะ) -->
                     <g id="isoLunchBox">
-                      <!-- เงากล่องบนผ้าปูโต๊ะขาว -->
                       <polygon points="151.6,113.8 165.6,121.0 150.4,129.0 136.5,121.8" fill="#0f2d6b" fill-opacity="0.16" />
-                      <!-- ด้านข้างกล่อง -->
                       <polygon points="135.5,113.6 149.4,120.8 149.4,127.4 135.5,120.2" fill="#d97706" />
                       <polygon points="149.4,120.8 164.5,113.0 164.5,119.6 149.4,127.4" fill="#b45309" />
-                      <!-- ฝากล่อง -->
                       <polygon points="150.6,105.8 164.5,113.0 149.4,120.8 135.5,113.6" fill="#fff7ed" stroke="#f25c24" stroke-width="1" stroke-linejoin="round" />
-                      <!-- แถบคาดกล่องอาหารสีส้ม -->
                       <polygon points="147.8,107.3 153.4,110.2 141.3,116.5 135.7,113.6" fill="#f25c24" opacity="0.9" />
                     </g>
                   </defs>
 
-                  <!-- ขอบมิติผนังด้านหลัง (เส้นประโปร่งแสงบอกกรอบพื้นที่ 2 ม.) -->
                   <polygon points="190,104 306,164 306,93 190,33" fill="url(#boothBackWallGrad)" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round" />
                   <line x1="74" y1="164" x2="74" y2="112" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="3 3" />
-
-                  <!-- เงาใต้ฐานพื้น 2×2 ม. -->
                   <polygon points="190,122 308,180 190,242 72,180" fill="#020617" fill-opacity="0.28" />
-
-                  <!-- ฐานความหนาแผ่นพื้น (Plinth) -->
                   <polygon points="74,164 190,224 190,233 74,173" fill="#94a3b8" stroke="#64748b" stroke-width="0.6" />
                   <polygon points="190,224 306,164 306,173 190,233" fill="#64748b" stroke="#475569" stroke-width="0.6" />
-
-                  <!-- พื้นบูธมาตรฐาน 2×2 ม. -->
                   <polygon points="190,104 306,164 190,224 74,164" fill="url(#boothFloorGrad)" />
 
-                  <!-- ตารางกริด 0.5 ม. × 0.5 ม. (4×4 ช่อง = 2×2 ม.) -->
                   <g stroke="#cbd5e1" stroke-width="0.85" stroke-opacity="0.85">
                     <line x1="219" y1="119" x2="103" y2="179" />
                     <line x1="248" y1="134" x2="132" y2="194" />
@@ -376,34 +360,25 @@
                     <line x1="103" y1="149" x2="219" y2="209" />
                   </g>
 
-                  <!-- เส้นประสีส้มแสดงขอบเขตพื้นที่บูธ 2×2 ม. -->
                   <polygon points="190,104 306,164 190,224 74,164" fill="none" stroke="#f25c24" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" />
 
-                  <!-- เก้าอี้ 3 ตัว (เรียงหลังโต๊ะจากซ้ายไปขวา) -->
                   <use href="#isoBoothChair" />
                   <use href="#isoBoothChair" transform="translate(30.2, 15.6)" />
                   <use href="#isoBoothChair" transform="translate(60.3, 31.2)" />
 
-                  <!-- เงาตกกระทบบนพื้นใต้โต๊ะ -->
                   <polygon points="146,144 235,189 199,208 111,163" fill="#0f2d6b" fill-opacity="0.16" />
 
-                  <!-- โต๊ะหน้าขาวพร้อมผ้าคลุม (120–160 ซม. 1 ตัว) -->
                   <g>
-                    <!-- ผ้าคลุมด้านหน้า (ยาว) -->
                     <polygon points="108.8,116.6 195.8,161.6 195.8,204.2 108.8,159.2" fill="url(#tableFrontGrad)" stroke="#94a3b8" stroke-width="0.9" stroke-linejoin="round" />
-                    <!-- รอยพับผ้าคลุมเล็กน้อยให้ดูมีมิติ -->
                     <g stroke="#cbd5e1" stroke-width="0.8">
                       <line x1="115" y1="121" x2="115" y2="161" />
                       <line x1="138" y1="133" x2="138" y2="173" />
                       <line x1="167" y1="148" x2="167" y2="188" />
                       <line x1="189" y1="159" x2="189" y2="200" />
                     </g>
-                    <!-- ผ้าคลุมด้านข้าง (สั้น) -->
                     <polygon points="195.8,161.6 230.6,143.6 230.6,186.2 195.8,204.2" fill="url(#tableSideGrad)" stroke="#94a3b8" stroke-width="0.9" stroke-linejoin="round" />
                     <line x1="201" y1="160" x2="201" y2="200" stroke="#94a3b8" stroke-width="0.7" stroke-opacity="0.55" />
-                    <!-- หน้าโต๊ะสีขาวสว่าง -->
                     <polygon points="143.6,98.6 230.6,143.6 195.8,161.6 108.8,116.6" fill="#ffffff" stroke="#94a3b8" stroke-width="1" stroke-linejoin="round" />
-                    <!-- แถบชี้ขนาดโต๊ะ 120–160 ซม. บนผ้าคลุมด้านหน้า -->
                     <line x1="115" y1="140" x2="189" y2="178" stroke="#0f2d6b" stroke-width="1.2" stroke-opacity="0.75" />
                     <line x1="115" y1="135" x2="115" y2="145" stroke="#0f2d6b" stroke-width="1.2" stroke-opacity="0.75" />
                     <line x1="189" y1="173" x2="189" y2="183" stroke="#0f2d6b" stroke-width="1.2" stroke-opacity="0.75" />
@@ -411,21 +386,17 @@
                     <text x="152.5" y="161.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">120–160 ซม.</text>
                   </g>
 
-                  <!-- อาหารกลางวัน 3 กล่อง (วางเรียงบนหน้าโต๊ะขาว) -->
                   <use href="#isoLunchBox" />
                   <use href="#isoLunchBox" transform="translate(19.7, 10.2)" />
                   <use href="#isoLunchBox" transform="translate(39.4, 20.4)" />
 
-                  <!-- เส้นบอกขนาดพื้นที่ 2.0 ม. × 2.0 ม. -->
                   <g>
-                    <!-- ด้านหน้าซ้าย -->
                     <line x1="65" y1="180" x2="181" y2="240" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" />
                     <line x1="71" y1="170" x2="61" y2="186" stroke="#fde68a" stroke-width="1.4" />
                     <line x1="187" y1="230" x2="177" y2="246" stroke="#fde68a" stroke-width="1.4" />
                     <rect x="103" y="202" width="42" height="17" rx="8.5" fill="#0f2d6b" stroke="#fde68a" stroke-width="1" />
                     <text x="124" y="213.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">2.0 ม.</text>
 
-                    <!-- ด้านหน้าขวา -->
                     <line x1="199" y1="240" x2="315" y2="180" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" />
                     <line x1="193" y1="230" x2="203" y2="246" stroke="#fde68a" stroke-width="1.4" />
                     <line x1="309" y1="170" x2="319" y2="186" stroke="#fde68a" stroke-width="1.4" />
@@ -433,19 +404,15 @@
                     <text x="256" y="213.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">2.0 ม.</text>
                   </g>
 
-                  <!-- หมุดตัวเลขชี้ตำแหน่งอุปกรณ์ 1-2-3 -->
                   <g>
-                    <!-- หมุด 1: โต๊ะหน้าขาว + ผ้าคลุม -->
                     <line x1="90" y1="133" x2="112" y2="135" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="2 2" />
                     <circle cx="80" cy="132" r="9.5" fill="#0f2d6b" stroke="#ffffff" stroke-width="1.8" />
                     <text x="80" y="135.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">1</text>
 
-                    <!-- หมุด 2: เก้าอี้ 3 ตัว -->
                     <line x1="227" y1="64" x2="222" y2="83" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="2 2" />
                     <circle cx="229" cy="54" r="9.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.8" />
                     <text x="229" y="57.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">2</text>
 
-                    <!-- หมุด 3: อาหารกลางวัน 3 กล่อง -->
                     <line x1="127" y1="90" x2="145" y2="109" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="2 2" />
                     <circle cx="120" cy="83" r="9.5" fill="#f25c24" stroke="#ffffff" stroke-width="1.8" />
                     <text x="120" y="86.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">3</text>
@@ -523,7 +490,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span id="liveRefreshBadge" class="text-[11px] font-medium text-slate-400"></span>
-              <button id="btnRefreshMap" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">↻ รีเฟรชสถานะบูธ</button>
+              <button id="btnRefreshMap" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-70 text-slate-700 text-xs font-semibold transition-colors inline-flex items-center justify-center">↻ รีเฟรชสถานะบูธ</button>
             </div>
           </div>
 
@@ -715,7 +682,7 @@
 
         <div class="flex gap-2 pt-1">
           <button id="btnCancelPin" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">ยกเลิก</button>
-          <button id="btnVerifyPin" type="submit" class="flex-1 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 text-white text-xs font-extrabold shadow-sm transition-colors">ยืนยันรหัส PIN</button>
+          <button id="btnVerifyPin" type="submit" class="flex-1 py-2.5 rounded-xl bg-craNavy hover:bg-blue-900 disabled:opacity-70 text-white text-xs font-extrabold shadow-sm transition-colors inline-flex items-center justify-center">ยืนยันรหัส PIN</button>
         </div>
       </form>
     </div>
@@ -758,7 +725,7 @@
 
       <!-- แถบยืนยันเมื่อผู้ใช้กดปิดทั้งที่กำลังกรอกข้อมูลอยู่ -->
       <div id="closeConfirmStrip" class="hidden bg-amber-50 border-b border-amber-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 shrink-0">
-        <span class="font-semibold">ต้องการปิดหน้าต่างนี้หรือไม่? (ข้อมูลที่กรอกไว้จะถูกล้าง)</span>
+        <span class="font-semibold">ต้องการปิดหน้าต่างนี้เพื่อเปลี่ยนบูธหรือไม่? (ข้อมูลที่กรอกไว้จะยังคงอยู่)</span>
         <div class="flex items-center gap-2">
           <button id="btnKeepEditing" type="button" class="px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold hover:bg-amber-100">กรอกต่อ</button>
           <button id="btnConfirmCloseModal" type="button" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold hover:bg-rose-700">ปิดหน้าต่าง</button>
@@ -1000,7 +967,7 @@
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
                 <p class="text-xs font-bold text-slate-700">คลิกเพื่อเลือกไฟล์โลโก้ของหน่วยงาน</p>
-                <p class="text-[11px] text-slate-400">แนะนำไฟล์ PNG พื้นหลังโปร่งใส (ไฟล์จะแสดงบนผังงานและรายชื่อองค์กรที่ยืนยันแล้ว)</p>
+                <p class="text-[11px] text-slate-400">แนะนำไฟล์ PNG พื้นหลังโปร่งใส (ไฟล์จะแสดงบนผังงานและรายชื่อองค์กรที่ยืนยันแล้ว และเปลี่ยนใหม่ภายหลังได้)</p>
               </div>
               <div id="logoPreviewWrap" class="hidden flex flex-col sm:flex-row items-center justify-center gap-4">
                 <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-2 shrink-0">
@@ -1060,6 +1027,7 @@
             </div>
             <div id="reviewLogoBox" class="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0">
               <img id="reviewLogoImg" src="" alt="โลโก้ที่อัปโหลด" class="max-w-full max-h-full object-contain" />
+              <span id="reviewLogoEmpty" class="hidden text-[9px] font-bold text-slate-400 text-center leading-tight px-1">ยังไม่แนบ<br />เพิ่มทีหลังได้</span>
             </div>
           </div>
 
@@ -1069,10 +1037,47 @@
             <button id="btnBackToForm" type="button" class="px-5 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 transition-colors">
               ← กลับไปแก้ไขข้อมูล
             </button>
-            <button id="btnFinalConfirm" type="button" class="px-7 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-900/20 transition-all">
+            <button id="btnFinalConfirm" type="button" class="px-7 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-70 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-900/20 transition-all inline-flex items-center justify-center">
               ✓ ยืนยันการจองบูธ
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Popup แจ้งเตือนเมื่อจองบูธชนกัน + แนะนำบูธว่างข้างเคียง ===================== -->
+  <div id="boothTakenModal" class="fixed inset-0 z-[65] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="boothTakenTitle">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 to-craOrange text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+          </div>
+          <div>
+            <h3 id="boothTakenTitle" class="text-base font-extrabold leading-tight">มีผู้จองบูธนี้ตัดหน้าไปแล้ว</h3>
+            <p id="boothTakenSub" class="text-[11px] text-white/90">กรุณาเลือกบูธว่างตำแหน่งอื่น</p>
+          </div>
+        </div>
+        <button id="btnCloseTakenModal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-emerald-950 flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <div class="font-extrabold">ข้อมูลและโลโก้ของคุณยังอยู่ครบ!</div>
+            <p class="text-[11px] sm:text-xs text-emerald-800 mt-0.5">ไม่ต้องกรอกใหม่ครับ กดเลือกบูธว่างที่แนะนำด้านล่างเพื่อเปลี่ยนตำแหน่งแล้วยืนยันต่อได้ทันที</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-craNavy" id="suggestedHeading">บูธว่างที่ใกล้เคียงในโซนเดียวกัน</div>
+          <div id="suggestedBoothsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap justify-end gap-2">
+          <button id="btnTakenPickMap" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">กลับไปเลือกเองบนผัง</button>
         </div>
       </div>
     </div>
@@ -1236,7 +1241,7 @@
         unlockedPins: {},        // { B: '2559', CRA: '2559' }
         pendingPinZone: null,
         pendingPinBoothId: null,
-        logoData: null,          // { base64Data, mimeType, fileName }
+        logoData: null,          // { base64Data, mimeType, fileName } หรือ null
         zoomPercent: 100,
         formTimerInterval: null,
         formSecondsLeft: CONFIG.FORM_TIMEOUT_SECONDS,
@@ -1248,6 +1253,7 @@
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const XLINK_NS = 'http://www.w3.org/1999/xlink';
+      const SPINNER_SVG = '<svg class="animate-spin inline-block w-4 h-4 mr-1.5 -mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>';
       const svgEl = (tag, attrs = {}) => {
         const el = document.createElementNS(SVG_NS, tag);
         Object.entries(attrs).forEach(([k, v]) => { if (v !== undefined && v !== null) el.setAttribute(k, String(v)); });
@@ -1288,7 +1294,7 @@
         div.textContent = msg;
         c.appendChild(div);
         requestAnimationFrame(() => div.classList.remove('translate-y-2', 'opacity-0'));
-        setTimeout(() => { div.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => div.remove(), 300); }, 3200);
+        setTimeout(() => { div.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => div.remove(), 300); }, 3400);
       }
 
       // --- แคช Session และ Demo DB ---
@@ -1468,10 +1474,15 @@
         }
       }
 
-      // --- ดึงข้อมูลผังบูธสาธารณะ ---
+      // --- ดึงข้อมูลผังบูธสาธารณะ (พร้อม Spinner บนปุ่มรีเฟรช) ---
       async function fetchPublicData() {
         const badge = document.getElementById('liveRefreshBadge');
+        const refreshBtn = document.getElementById('btnRefreshMap');
         if (badge) badge.textContent = 'กำลังอัปเดตสถานะ...';
+        if (refreshBtn) {
+          refreshBtn.disabled = true;
+          refreshBtn.innerHTML = `${SPINNER_SVG}<span>กำลังรีเฟรช...</span>`;
+        }
 
         if (!HAS_GAS_API) {
           const db = loadDemoDb();
@@ -1479,6 +1490,10 @@
           renderZoneCards();
           renderFloorplan();
           if (badge) badge.textContent = 'โหมดจำลอง';
+          if (refreshBtn) {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = '↻ รีเฟรชสถานะบูธ';
+          }
           return;
         }
         try {
@@ -1501,6 +1516,11 @@
           console.warn('fetchPublicData error:', err);
           if (badge) badge.textContent = 'โหลดสถานะไม่สำเร็จ';
           showToast('ไม่สามารถดึงสถานะบูธล่าสุดได้ กรุณากดรีเฟรชอีกครั้ง', 'warning');
+        } finally {
+          if (refreshBtn) {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = '↻ รีเฟรชสถานะบูธ';
+          }
         }
         renderZoneCards();
         renderFloorplan();
@@ -1558,6 +1578,11 @@
       }
 
       async function verifyAndEnterStep2(silentFromCache) {
+        const hint = document.getElementById('loginLoadingHint');
+        if (hint) {
+          hint.innerHTML = `${SPINNER_SVG}<span>กำลังเข้าสู่ระบบ...</span>`;
+          hint.classList.remove('hidden');
+        }
         try {
           const res = await fetch(CONFIG.GAS_API_URL, {
             method: 'POST',
@@ -1583,6 +1608,8 @@
           afterLoginSuccess();
         } catch (err) {
           if (!silentFromCache) showToast(err.message || 'ไม่สามารถเชื่อมต่อระบบได้', 'error');
+        } finally {
+          if (hint) hint.classList.add('hidden');
         }
       }
 
@@ -2063,7 +2090,7 @@
         }
 
         btn.disabled = true;
-        btn.textContent = 'กำลังตรวจสอบ...';
+        btn.innerHTML = `${SPINNER_SVG}<span>กำลังตรวจสอบ...</span>`;
         errEl.classList.add('hidden');
         try {
           if (IS_DEMO_MODE) {
@@ -2149,11 +2176,9 @@
         }
       }
 
-      function openBookingModal(booth) {
+      function syncModalBoothHeader(booth) {
         const z = ZONES[booth.zone];
         const sizeText = getBoothSize(booth);
-
-        // เติมข้อมูลสี่เหลี่ยมบูธที่เลือก
         const sq = document.getElementById('modalBoothSquare');
         sq.style.background = z.color;
         document.getElementById('modalBoothSquareId').textContent = booth.id;
@@ -2161,6 +2186,10 @@
         document.getElementById('modalZoneSubtitle').textContent = `โซน ${booth.zone}: ${z.label} • ขนาด ${sizeText}`;
         document.getElementById('modalPinUnlockedTag').classList.toggle('hidden', !z.requiresPin);
         document.getElementById('fOrgTypeDisplay').value = `โซน ${booth.zone} (${sizeText}) — ${z.label}`;
+      }
+
+      function openBookingModal(booth) {
+        syncModalBoothHeader(booth);
         document.getElementById('fEmailDisplay').textContent = state.user?.email || '-';
 
         // Pre-fill ค่าเริ่มต้นจากโปรไฟล์ผู้ใช้ (ถ้ามี)
@@ -2353,7 +2382,7 @@
         document.getElementById('logoEmptyPrompt').classList.remove('hidden');
       });
 
-      // รวบรวมและตรวจสอบข้อมูลฟอร์ม
+      // รวบรวมและตรวจสอบข้อมูลฟอร์ม (บังคับแนบโลโก้ในข้อ 13)
       function collectAndValidatePayload() {
         const booth = BOOTH_BY_ID[state.selectedBoothId];
         if (!booth) { showToast('กรุณาเลือกบูธใหม่อีกครั้ง', 'error'); return null; }
@@ -2396,7 +2425,11 @@
           if (!carPlate1) { showToast('กรุณากรอกข้อ 12: ทะเบียนรถคันที่ 1', 'warning'); document.getElementById('fCarPlate1').focus(); return null; }
           if (parkingCount === 2 && !carPlate2) { showToast('กรุณากรอกข้อ 12: ทะเบียนรถคันที่ 2', 'warning'); document.getElementById('fCarPlate2').focus(); return null; }
         }
-        if (!state.logoData) { showToast('กรุณาแนบรูปโลโก้บริษัท/หน่วยงานในข้อ 13', 'warning'); return null; }
+        if (!state.logoData) {
+          showToast('กรุณาแนบรูปโลโก้บริษัท/หน่วยงานในข้อ 13', 'warning');
+          document.getElementById('logoDropZone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return null;
+        }
         if (!pdpaAccepted) { showToast('กรุณากดยอมรับข้อตกลง PDPA ในข้อ 14', 'warning'); return null; }
 
         return {
@@ -2446,7 +2479,18 @@
         chip.innerHTML = `<span class="text-base leading-none">${esc(p.boothId)}</span><span class="text-[10px] font-semibold mt-1">${esc(sz)}</span>`;
         document.getElementById('reviewCompanyTitle').textContent = p.companyName;
         document.getElementById('reviewOrgSubtitle').textContent = `โซน ${p.zoneCode}: ${z.label}`;
-        document.getElementById('reviewLogoImg').src = p.logo.base64Data;
+
+        const revImg = document.getElementById('reviewLogoImg');
+        const revEmpty = document.getElementById('reviewLogoEmpty');
+        if (p.logo && p.logo.base64Data) {
+          revImg.src = p.logo.base64Data;
+          revImg.classList.remove('hidden');
+          revEmpty.classList.add('hidden');
+        } else {
+          revImg.src = '';
+          revImg.classList.add('hidden');
+          revEmpty.classList.remove('hidden');
+        }
 
         const chairTxt = p.extraChairCount > 0
           ? `ขอเพิ่ม ${p.extraChairCount} ตัว (รวม ${3 + p.extraChairCount} ตัว)`
@@ -2466,6 +2510,7 @@
           ['9. หนังสือเชิญเรียน...', p.inviteAttn],
           ['10. ช่องทางจัดส่ง', inviteTxt],
           ['11–12. ที่จอดรถ / ทะเบียน', parkTxt],
+          ['13. โลโก้หน่วยงาน', p.logo ? p.logo.fileName : 'ยังไม่แนบ (เพิ่มภายหลังได้)'],
           ['14. ความยินยอม PDPA', 'ยินยอม'],
         ];
         document.getElementById('reviewSummaryGrid').innerHTML = rows.map(([k, v]) => `
@@ -2480,11 +2525,91 @@
         bookingForm.classList.remove('hidden');
       });
 
+      // --- Popup แนะนำบูธว่างเมื่อจองชนกัน (ข้อมูลและโลโก้เดิมยังอยู่ครบ) ---
+      function openBoothTakenModal(takenBoothId) {
+        const taken = BOOTH_BY_ID[takenBoothId];
+        const zCode = taken ? taken.zone : state.selectedZone;
+        document.getElementById('boothTakenSub').textContent = `บูธ ${takenBoothId} ถูกจองไปแล้วระหว่างที่กรอกข้อมูล`;
+
+        // ค้นหาบูธว่างในโซนเดียวกันก่อน (สำหรับโซนพิเศษต้องปลดล็อก PIN แล้ว)
+        let candidates = BOOTHS.filter((b) => {
+          if (b.id === takenBoothId || b.zone !== zCode) return false;
+          if (!isBoothAvailableForBooking(b)) return false;
+          if (ZONES[b.zone].requiresPin && !state.unlockedPins[b.zone]) return false;
+          return true;
+        });
+
+        let headingText = `บูธว่างที่ใกล้เคียงในโซน ${zCode}`;
+        if (candidates.length === 0) {
+          headingText = 'โซนนี้เต็มแล้ว — บูธว่างอื่นที่ใกล้เคียง';
+          candidates = BOOTHS.filter((b) => b.id !== takenBoothId && ZONES[b.zone].bookable && isBoothAvailableForBooking(b));
+        }
+
+        // เรียงจากบูธที่ตำแหน่งอยู่ใกล้บูธเดิมมากที่สุด
+        if (taken) {
+          candidates.sort((a, b) => Math.hypot(a.cx - taken.cx, a.cy - taken.cy) - Math.hypot(b.cx - taken.cx, b.cy - taken.cy));
+        }
+
+        document.getElementById('suggestedHeading').textContent = headingText;
+        const grid = document.getElementById('suggestedBoothsGrid');
+
+        if (candidates.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center text-xs text-slate-500 py-4 bg-slate-50 rounded-xl">ขณะนี้ไม่มีบูธว่างที่เปิดให้จองเหลืออยู่ครับ</div>';
+        } else {
+          grid.innerHTML = candidates.slice(0, 6).map((b) => {
+            const bz = ZONES[b.zone];
+            return `
+              <button type="button" data-pick-booth="${esc(b.id)}"
+                class="flex flex-col items-center justify-center gap-0.5 rounded-2xl p-2.5 border-2 border-transparent hover:border-craNavy text-white shadow-sm transition-all hover:-translate-y-0.5"
+                style="background:${bz.color}">
+                <span class="text-sm font-extrabold leading-none">${esc(b.id)}</span>
+                <span class="text-[10px] font-semibold opacity-95">${esc(getBoothSize(b))}</span>
+                <span class="text-[9.5px] font-bold bg-white/20 px-2 py-0.5 rounded-full mt-0.5">เลือกบูธนี้ →</span>
+              </button>`;
+          }).join('');
+
+          grid.querySelectorAll('button[data-pick-booth]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const newId = btn.getAttribute('data-pick-booth');
+              const newBooth = BOOTH_BY_ID[newId];
+              if (!newBooth || !pendingSubmitPayload) return;
+
+              state.selectedZone = newBooth.zone;
+              state.selectedBoothId = newBooth.id;
+              pendingSubmitPayload.boothId = newBooth.id;
+              pendingSubmitPayload.zoneCode = newBooth.zone;
+              pendingSubmitPayload.zonePin = ZONES[newBooth.zone].requiresPin ? (state.unlockedPins[newBooth.zone] || '') : '';
+
+              document.getElementById('boothTakenModal').classList.add('hidden');
+              renderZoneCards();
+              renderFloorplan();
+              syncModalBoothHeader(newBooth);
+              renderReviewSummary(pendingSubmitPayload);
+
+              document.getElementById('closeConfirmStrip').classList.add('hidden');
+              document.getElementById('formTimeoutView').classList.add('hidden');
+              bookingForm.classList.add('hidden');
+              document.getElementById('reviewView').classList.remove('hidden');
+              document.getElementById('bookingModal').classList.remove('hidden');
+              document.body.classList.add('overflow-hidden');
+
+              updateStepIndicators(3);
+              startFormTimer();
+              showToast(`เปลี่ยนเป็นบูธ ${newBooth.id} เรียบร้อยแล้ว กดยืนยันการจองได้เลยครับ`, 'success');
+            });
+          });
+        }
+
+        document.getElementById('boothTakenModal').classList.remove('hidden');
+      }
+      document.getElementById('btnCloseTakenModal').addEventListener('click', () => document.getElementById('boothTakenModal').classList.add('hidden'));
+      document.getElementById('btnTakenPickMap').addEventListener('click', () => document.getElementById('boothTakenModal').classList.add('hidden'));
+
       document.getElementById('btnFinalConfirm').addEventListener('click', async () => {
         if (!pendingSubmitPayload || state.formTimedOut) return;
         const btn = document.getElementById('btnFinalConfirm');
         btn.disabled = true;
-        btn.textContent = 'กำลังบันทึกข้อมูล...';
+        btn.innerHTML = `${SPINNER_SVG}<span>กำลังบันทึกข้อมูล...</span>`;
 
         try {
           let createdBooking = null;
@@ -2493,6 +2618,7 @@
             const now = new Date();
             const exp = new Date(now.getTime() + 48 * 3600 * 1000);
             const p = pendingSubmitPayload;
+            const logoUrlVal = (p.logo && p.logo.base64Data) ? p.logo.base64Data : '';
             const bId = `DEMO27-${String((db.bookings || []).length + 1).padStart(3, '0')}-${p.boothId}`;
             createdBooking = {
               bookingId: bId,
@@ -2512,7 +2638,7 @@
               parkingRequest: p.parkingChoice === 'จอง' ? `จอง (${p.parkingCount} คัน)` : 'ไม่จอง',
               carPlates: p.parkingChoice === 'จอง' ? (p.parkingCount === 2 ? `${p.carPlate1}, ${p.carPlate2}` : p.carPlate1) : '-',
               pdpaConsent: 'ยินยอม',
-              logoUrl: p.logo.base64Data,
+              logoUrl: logoUrlVal,
               timestamp: now.toISOString(),
               holdExpiresAt: exp.toISOString(),
             };
@@ -2523,7 +2649,7 @@
               status: 'HELD',
               displayName: p.companyName,
               shortText: p.companyName.slice(0, 10),
-              logoUrl: p.logo.base64Data,
+              logoUrl: logoUrlVal,
               hasActiveBooking: true,
               sizeText: getBoothSize(BOOTH_BY_ID[p.boothId]),
             };
@@ -2542,8 +2668,11 @@
                 renderZoneCards();
                 renderFloorplan();
               } else if (data.code === 'BOOTH_TAKEN') {
+                const takenId = pendingSubmitPayload.boothId;
                 closeBookingModalDirect();
-                fetchPublicData();
+                await fetchPublicData();
+                openBoothTakenModal(takenId);
+                return;
               }
               throw new Error(data.error || 'บันทึกไม่สำเร็จ');
             }
