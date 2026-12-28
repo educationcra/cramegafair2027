@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลงทะเบียนเข้าร่วมงาน — CRA MEGA FAIR 2027</title>
+
+  <!-- Tailwind CSS & Fonts ให้เข้าชุดกับหน้าหลัก CRA MEGA FAIR 2027 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Google Identity Services (Sign in with Google) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- QRCode.js สำหรับสร้าง QR Code คมชัดทันทีในเบราว์เซอร์ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- DotLottie Web Component สำหรับแสดงอนิเมชันกราฟิก .lottie -->
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+
+  <!-- Flaticon UIcons -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-straight/css/uicons-solid-straight.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-bold-rounded/css/uicons-bold-rounded.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'] },
+          colors: {
+            craNavy: '#0f2d6b',
+            craBlue: '#1b3d7a',
+            craOrange: '#f25c24',
+            craOrangeLight: '#ff7a45',
+            craSky: '#549fda',
+            craPink: '#ec008c',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; overflow-x: hidden; }
+    div:where(.swal2-container) { font-family: 'Noto Sans Thai', sans-serif !important; }
+    div:where(.swal2-popup) { border-radius: 22px !important; }
+
+    .hero-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(242, 92, 36, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(84, 159, 218, 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(242, 92, 36, 0.16) 0%, transparent 42%),
+        linear-gradient(135deg, #0b2254 0%, #0f2d6b 48%, #1b3d7a 100%);
+    }
+    .grid-overlay {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 55px -16px rgba(11, 34, 84, 0.35);
+    }
+
+    .input-field {
+      background-color: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+    .input-field:focus {
+      background-color: #ffffff;
+      border-color: #f25c24;
+      box-shadow: 0 0 0 4px rgba(242, 92, 36, 0.12);
+      outline: none;
+    }
+
+    /* Animated Checkbox */
+    .cbx-wrap { position: relative; display: inline-flex; align-items: center; }
+    .cbx-wrap input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 22px; height: 22px;
+      border: 2px solid #cbd5e1; border-radius: 7px;
+      background: #fff; cursor: pointer;
+      transition: all 0.2s ease; flex-shrink: 0;
+    }
+    .cbx-wrap input[type="checkbox"]:checked {
+      background: #f25c24; border-color: #f25c24;
+      box-shadow: 0 0 0 4px rgba(242, 92, 36, 0.15);
+    }
+    .cbx-wrap svg {
+      position: absolute; left: 4px; top: 4px; width: 14px; height: 14px;
+      pointer-events: none; opacity: 0; transform: scale(0.6);
+      transition: all 0.2s ease;
+    }
+    .cbx-wrap input[type="checkbox"]:checked + svg { opacity: 1; transform: scale(1); }
+
+    /* Ticket Notch Effect */
+    .ticket-divider {
+      position: relative;
+      border-top: 2px dashed #e2e8f0;
+    }
+    .ticket-divider::before, .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #0f2d6b;
+    }
+    .ticket-divider::before { left: -32px; }
+    .ticket-divider::after { right: -32px; }
+
+    /* QR Box Styling */
+    .qr-box img, .qr-box canvas {
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+
+    .fade-in { animation: fadeIn 0.35s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .spinner {
+      width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    .spinner-dark {
+      width: 18px; height: 18px; border: 2.5px solid rgba(15,45,107,0.2);
+      border-top-color: #0f2d6b; border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen hero-bg text-slate-800 relative flex flex-col">
+  <div class="fixed inset-0 grid-overlay pointer-events-none"></div>
+
+  <!-- ===================== แถบด้านบน ===================== -->
+  <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
+    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur transition">
+      <i class="fi fi-sr-arrow-small-left text-lg leading-none mt-0.5"></i>
+      <span>กลับหน้าหลัก</span>
+    </a>
+    <div class="text-right text-white">
+      <div class="text-xs sm:text-sm font-extrabold tracking-tight">CRA MEGA FAIR <span class="text-craOrangeLight">2027</span></div>
+      <div class="text-[10px] sm:text-xs text-blue-200">3 ก.พ. 2570 • 08.30 – 17.00 น.</div>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 py-4 sm:py-6 flex flex-col justify-center">
+
+    <!-- ==================== VIEW 1: SIGN IN WITH GOOGLE ==================== -->
+    <section id="viewAuth" class="glass-card rounded-[2rem] p-6 sm:p-10 text-center space-y-6 fade-in overflow-hidden relative">
+      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-craNavy via-craOrange to-amber-400"></div>
+
+      <div class="space-y-3 pt-1">
+        <!-- แถบแสดงโหมดปัจจุบัน (Pre-Register หรือ Walk-in) -->
+        <div id="modeBadgeAuth" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-craNavy border border-blue-200 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-craOrange animate-pulse"></span>
+          <span id="modeBadgeText">กำลังตรวจสอบสถานะการลงทะเบียน...</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-craNavy tracking-tight leading-tight">
+          ลงทะเบียนเข้าร่วมงาน<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-craOrange to-amber-500">CRA MEGA FAIR 2027</span>
+        </h1>
+        <p class="text-xs sm:text-sm font-semibold text-slate-500">“Unlock Your Career. Expand Your Mind.”</p>
+      </div>
+
+      <!-- อนิเมชันกราฟิก Lottie ขนาดใหญ่แบบ Responsive -->
+      <div class="relative w-full max-w-[320px] sm:max-w-[440px] md:max-w-[520px] h-64 sm:h-80 md:h-[360px] mx-auto my-2 flex items-center justify-center">
+        <dotlottie-wc
+          src="https://lottie.host/dd0236ad-0250-458f-ab86-5850906084ef/TZOwgIQtCn.lottie"
+          autoplay
+          loop
+          class="w-full h-full block"
+          style="width: 100%; height: 100%;"
+        ></dotlottie-wc>
+      </div>
+
+      <!-- สรุปวัน เวลา สถานที่ -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 text-left space-y-2.5 text-xs sm:text-sm text-slate-700">
+        <div class="flex items-start gap-2.5">
+          <i class="fi fi-sr-calendar text-craOrange text-base mt-0.5 shrink-0"></i>
+          <div><strong class="text-craNavy">วันจัดงาน:</strong> วันพุธที่ 3 กุมภาพันธ์ 2570 &nbsp;|&nbsp; <strong class="text-craNavy">เวลา:</strong> 08.30 – 17.00 น.</div>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <i class="fi fi-sr-marker text-craOrange text-base mt-0.5 shrink-0"></i>
+          <div><strong class="text-craNavy">สถานที่:</strong> ณ ห้องประชุม Convention Hall ชั้น 6 อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์ เขตหลักสี่ กรุงเทพมหานคร</div>
+        </div>
+      </div>
+
+      <!-- แบนเนอร์สิทธิพิเศษ Photobooth -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-500 via-craOrange to-amber-500 p-[2px] shadow-lg shadow-orange-500/20">
+        <div class="bg-gradient-to-r from-orange-50 via-white to-amber-50 rounded-[14px] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-craOrange to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/30">
+              <i class="fi fi-sr-camera text-lg leading-none"></i>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-craOrange text-white text-[11px] font-extrabold tracking-wide shadow-sm">
+              <i class="fi fi-sr-sparkles text-xs leading-none"></i>
+              <span>พิเศษ!</span>
+            </span>
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="text-sm sm:text-base font-extrabold text-craNavy leading-snug">
+              ผู้ลงทะเบียนจะรับคูปอง <span class="text-craOrange">Photobooth</span> ภายในงานฟรี!
+            </p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+              รับสิทธิ์ทันทีหลังเช็คอินหน้างาน ผ่านระบบบัตรเข้างานออนไลน์ (1 บัญชี / 1 สิทธิ์)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ปุ่ม Sign in with Google -->
+      <div class="pt-2 space-y-3">
+        <p class="text-xs sm:text-sm font-bold text-slate-700">
+          เข้าสู่ระบบด้วยบัญชี Google เพื่อลงทะเบียน หรือเปิดดูบัตรเข้างาน / คูปองของคุณ
+        </p>
+
+        <div id="googleBtnWrap" class="flex justify-center min-h-[48px] items-center">
+          <div id="gBtnLoader" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold">
+            <span class="spinner-dark"></span>
+            <span>กำลังเตรียมปุ่มเข้าสู่ระบบ Google...</span>
+          </div>
+          <div id="gSignInBtn"></div>
+        </div>
+
+        <!-- แสดงสถานะกำลังตรวจสอบบัญชี Google -->
+        <div id="authLoading" class="hidden inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-craNavy text-white text-xs sm:text-sm font-bold shadow">
+          <span class="spinner"></span>
+          <span>กำลังตรวจสอบข้อมูลบัญชีของคุณ...</span>
+        </div>
+
+        <!-- ข้อความแจ้งเตือนกรณีผู้ดูแลระบบยังไม่ได้กรอก GOOGLE_CLIENT_ID ในแท็บ Settings -->
+        <div id="clientIdNotice" class="hidden max-w-md mx-auto p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs text-left leading-relaxed">
+          <strong>หมายเหตุสำหรับผู้ดูแลระบบ:</strong> กรุณาตรวจสอบว่าใส่ <code>API_URL</code> ในไฟล์นี้แล้ว และกรอก <code>GOOGLE_CLIENT_ID</code> ในแท็บ <strong>Settings</strong> ของ Google Sheets เรียบร้อยแล้ว
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-400 pt-2">
+        ระบบใช้บัญชี Google เพื่อผูกสิทธิ์บัตรเข้างานและคูปองโฟโต้บูธ (1 บัญชี / 1 สิทธิ์)
+      </p>
+    </section>
+
+    <!-- ==================== VIEW 2: REGISTRATION FORM ==================== -->
+    <section id="viewForm" class="hidden glass-card rounded-[2rem] p-5 sm:p-9 relative overflow-visible fade-in">
+      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-craNavy via-craOrange to-amber-400 rounded-t-[2rem]"></div>
+
+      <!-- แถบแสดงบัญชี Google ที่ล็อกอินอยู่ -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-6">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="formGoogleAvatar" src="" alt="Google Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover bg-blue-100 shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-extrabold text-craNavy truncate" id="formGoogleName">-</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold shrink-0">ยืนยัน Google แล้ว</span>
+            </div>
+            <div class="text-xs text-slate-500 truncate" id="formGoogleEmail">-</div>
+          </div>
+        </div>
+        <button type="button" onclick="signOutGoogle()" class="text-xs font-bold text-slate-500 hover:text-red-600 px-3 py-1.5 rounded-xl hover:bg-red-50 transition">
+          เปลี่ยนบัญชี
+        </button>
+      </div>
+
+      <!-- แบนเนอร์แจ้งโหมด Walk-in กรณีเป็นวันงาน -->
+      <div id="walkInBannerForm" class="hidden mb-6 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center gap-2.5">
+        <i class="fi fi-sr-badge-check text-xl text-emerald-600 shrink-0"></i>
+        <div><strong>โหมดลงทะเบียนหน้างาน (Walk-in):</strong> เมื่อยืนยันการลงทะเบียน ระบบจะเช็คอินและเปิดสิทธิ์คูปองโฟโต้บูธให้ทันที!</div>
+      </div>
+
+      <!-- Stepper 2 ขั้นตอน -->
+      <div class="mb-8 px-4 relative">
+        <div class="flex items-center justify-between relative max-w-md mx-auto">
+          <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-200 rounded-full"></div>
+          <div id="progressBar" class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-craOrange rounded-full transition-all duration-500" style="width: 0%;"></div>
+
+          <div class="relative z-10 flex flex-col items-center gap-1.5">
+            <div id="stepDot1" class="w-10 h-10 rounded-full bg-craOrange text-white flex items-center justify-center font-extrabold shadow-md ring-4 ring-white transition">1</div>
+            <span class="text-xs font-bold text-craNavy">ข้อมูลส่วนตัว</span>
+          </div>
+          <div class="relative z-10 flex flex-col items-center gap-1.5">
+            <div id="stepDot2" class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-extrabold ring-4 ring-white transition">2</div>
+            <span id="stepLabel2" class="text-xs font-semibold text-slate-400">ติดต่อ & ยืนยัน</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="regForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+
+        <!-- ========== STEP 1: ข้อมูลส่วนตัว & สถานะ ========== -->
+        <div id="step1" class="space-y-6 fade-in">
+          <h2 class="text-lg sm:text-xl font-extrabold text-craNavy border-l-4 border-craOrange pl-3">
+            ข้อมูลผู้ลงทะเบียน
+          </h2>
+
+          <!-- ชื่อ-นามสกุล (3 ช่อง: คำนำหน้า + ชื่อจริง + นามสกุล) -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-4">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-venus-mars text-slate-400 mr-1.5 align-middle"></i>คำนำหน้า <span class="text-red-500">*</span>
+              </label>
+              <select name="prefixSelect" id="prefixSelect" onchange="handlePrefixChange(this.value)" class="w-full input-field rounded-xl p-3 text-sm text-slate-700 font-medium" required>
+                <option value="">-- เลือกคำนำหน้า --</option>
+                <option value="นาย">นาย</option>
+                <option value="นางสาว">นางสาว</option>
+                <option value="นาง">นาง</option>
+                <option value="OTHER">อื่นๆ (โปรดระบุ)</option>
+              </select>
+              <input type="text" id="prefixOtherInput" class="hidden w-full input-field rounded-xl p-2.5 text-sm mt-2 fade-in" placeholder="ระบุคำนำหน้า เช่น ดร., พญ., คุณ" />
+            </div>
+
+            <div class="sm:col-span-4">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-br-circle-user text-slate-400 mr-1.5 align-middle"></i>ชื่อจริง <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="fname" id="fnameInput" class="w-full input-field rounded-xl p-3 text-sm" placeholder="เช่น เด็กดี" required />
+            </div>
+
+            <div class="sm:col-span-4">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-rr-signature text-slate-400 mr-1.5 align-middle"></i>นามสกุล <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="lname" id="lnameInput" class="w-full input-field rounded-xl p-3 text-sm" placeholder="เช่น ใจดี" required />
+            </div>
+          </div>
+
+          <!-- ตัวอย่างการแสดงชื่อ-นามสกุล -->
+          <div id="fullNamePreviewWrap" class="hidden text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+            รูปแบบชื่อที่จะแสดงบนบัตรเข้างาน: <strong id="fullNamePreview" class="text-craNavy"></strong>
+          </div>
+
+          <!-- ประเภทผู้ลงทะเบียน -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-3">
+              <i class="fi fi-sr-id-badge text-slate-400 mr-1.5 align-middle"></i>ประเภทผู้ลงทะเบียน <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="cursor-pointer relative group block h-full">
+                <input type="radio" name="userType" value="นักศึกษาและบุคลากรราชวิทยาลัยจุฬาภรณ์" class="peer sr-only" onchange="toggleFields()" required />
+                <div class="border-2 border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center text-center gap-2 transition-all bg-white hover:border-craOrange/50 hover:shadow-md peer-checked:border-craOrange peer-checked:bg-orange-50/70 peer-checked:ring-2 peer-checked:ring-orange-200 h-full">
+                  <div class="w-11 h-11 rounded-full bg-blue-50 text-craNavy flex items-center justify-center shrink-0">
+                    <i class="fi fi-sr-graduation-cap text-xl leading-none"></i>
+                  </div>
+                  <span class="text-xs font-bold text-slate-700 leading-snug">นักศึกษา / บุคลากร CRA</span>
+                  <div class="absolute top-2 right-2 text-craOrange opacity-0 peer-checked:opacity-100 transition-opacity"><i class="fi fi-sr-check-circle"></i></div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative group block h-full">
+                <input type="radio" name="userType" value="นักศึกษา" class="peer sr-only" onchange="toggleFields()" />
+                <div class="border-2 border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center text-center gap-2 transition-all bg-white hover:border-craOrange/50 hover:shadow-md peer-checked:border-craOrange peer-checked:bg-orange-50/70 peer-checked:ring-2 peer-checked:ring-orange-200 h-full">
+                  <div class="w-11 h-11 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                    <i class="fi fi-sr-backpack text-xl leading-none"></i>
+                  </div>
+                  <span class="text-xs font-bold text-slate-700 leading-snug">นักเรียน / นักศึกษา (สถาบันอื่น)</span>
+                  <div class="absolute top-2 right-2 text-craOrange opacity-0 peer-checked:opacity-100 transition-opacity"><i class="fi fi-sr-check-circle"></i></div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative group block h-full">
+                <input type="radio" name="userType" value="อาจารย์และนักวิชาการ" class="peer sr-only" onchange="toggleFields()" />
+                <div class="border-2 border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center text-center gap-2 transition-all bg-white hover:border-craOrange/50 hover:shadow-md peer-checked:border-craOrange peer-checked:bg-orange-50/70 peer-checked:ring-2 peer-checked:ring-orange-200 h-full">
+                  <div class="w-11 h-11 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i class="fi fi-sr-chalkboard-user text-xl leading-none"></i>
+                  </div>
+                  <span class="text-xs font-bold text-slate-700 leading-snug">อาจารย์และนักวิชาการ</span>
+                  <div class="absolute top-2 right-2 text-craOrange opacity-0 peer-checked:opacity-100 transition-opacity"><i class="fi fi-sr-check-circle"></i></div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative group block h-full">
+                <input type="radio" name="userType" value="ประชาชนทั่วไป" class="peer sr-only" onchange="toggleFields()" />
+                <div class="border-2 border-slate-200 rounded-2xl p-3.5 flex flex-col items-center justify-center text-center gap-2 transition-all bg-white hover:border-craOrange/50 hover:shadow-md peer-checked:border-craOrange peer-checked:bg-orange-50/70 peer-checked:ring-2 peer-checked:ring-orange-200 h-full">
+                  <div class="w-11 h-11 rounded-full bg-orange-50 text-craOrange flex items-center justify-center shrink-0">
+                    <i class="fi fi-sr-users text-xl leading-none"></i>
+                  </div>
+                  <span class="text-xs font-bold text-slate-700 leading-snug">ประชาชนทั่วไป</span>
+                  <div class="absolute top-2 right-2 text-craOrange opacity-0 peer-checked:opacity-100 transition-opacity"><i class="fi fi-sr-check-circle"></i></div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- กล่อง Dynamic Fields ตามสถานะที่เลือก -->
+          <div id="dynamicFields" class="hidden bg-slate-50/90 border border-slate-200 rounded-2xl p-5 space-y-4 relative z-30 fade-in">
+
+            <!-- ประเภทใน CRA -->
+            <div id="field-cra-type" class="hidden relative z-[60]">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-building text-slate-400 mr-1.5 align-middle"></i>ประเภทในราชวิทยาลัยจุฬาภรณ์ <span class="text-red-500">*</span>
+              </label>
+              <input type="hidden" name="craType" id="craTypeInput" />
+              <div id="craTypeTrigger" onclick="toggleCRADropdown()" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 flex justify-between items-center cursor-pointer hover:border-craOrange transition shadow-sm">
+                <span id="craTypeDisplayText" class="text-sm text-slate-500">-- เลือกประเภทใน CRA --</span>
+                <i class="fi fi-sr-angle-small-down text-xl text-slate-400 transition-transform duration-200" id="craTypeArrow"></i>
+              </div>
+              <div id="craTypeOptions" class="hidden absolute top-full left-0 w-full mt-2 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-[70]"></div>
+            </div>
+
+            <!-- รหัสนักศึกษา CRA -->
+            <div id="field-student-id" class="hidden">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-id-card-clip-alt text-slate-400 mr-1.5 align-middle"></i>รหัสนักศึกษา (7 หลัก) <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="studentId" id="studentIdInput" maxlength="7" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full input-field rounded-xl p-3 text-sm tracking-wider" placeholder="กรอกรหัสนักศึกษา 7 หลัก" />
+            </div>
+
+            <!-- หลักสูตร CRA (11 หลักสูตร) -->
+            <div id="field-curriculum" class="hidden relative z-50">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-book-alt text-slate-400 mr-1.5 align-middle"></i>หลักสูตร <span class="text-red-500">*</span>
+              </label>
+              <input type="hidden" name="curriculum" id="curriculumInput" />
+              <div id="curriculumTrigger" onclick="toggleCurriculumDropdown()" class="w-full bg-white border border-slate-300 rounded-xl p-3.5 flex justify-between items-center cursor-pointer hover:border-craOrange transition shadow-sm">
+                <span id="curriculumTriggerText" class="text-sm text-slate-500">-- เลือกหลักสูตร --</span>
+                <i class="fi fi-sr-angle-small-down text-xl text-slate-400 transition-transform duration-200" id="curriculumArrow"></i>
+              </div>
+              <div id="curriculumOptions" class="hidden absolute top-full left-0 w-full mt-2 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-y-auto max-h-[300px] z-[60]"></div>
+            </div>
+
+            <!-- ชั้นปี CRA -->
+            <div id="field-year" class="hidden">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-rr-layers text-slate-400 mr-1.5 align-middle"></i>ชั้นปี <span class="text-red-500">*</span>
+              </label>
+              <select name="year" id="yearSelect" class="w-full input-field rounded-xl p-3 text-sm">
+                <option value="">-- เลือกชั้นปี --</option>
+              </select>
+            </div>
+
+            <!-- สังกัด CRA (สำหรับบุคลากร/อาจารย์ CRA) -->
+            <div id="field-department" class="hidden">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-structure text-slate-400 mr-1.5 align-middle"></i>สังกัด <span class="text-red-500">*</span>
+              </label>
+              <select name="department" id="departmentSelect" class="w-full input-field rounded-xl p-3 text-sm">
+                <option value="">-- เลือกสังกัด --</option>
+                <option value="สำนักงานราชวิทยาลัยจุฬาภรณ์">สำนักงานราชวิทยาลัยจุฬาภรณ์</option>
+                <option value="วิทยาลัยวิทยาศาสตร์การแพทย์เจ้าฟ้าจุฬาภรณ์">วิทยาลัยวิทยาศาสตร์การแพทย์เจ้าฟ้าจุฬาภรณ์</option>
+                <option value="โรงพยาบาลจุฬาภรณ์">โรงพยาบาลจุฬาภรณ์</option>
+                <option value="คณะแพทยศาสตรศรีสวางควัฒน">คณะแพทยศาสตรศรีสวางควัฒน</option>
+                <option value="คณะพยาบาลศาสตร์อัครราชกุมารี">คณะพยาบาลศาสตร์อัครราชกุมารี</option>
+                <option value="คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ">คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ</option>
+                <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+                <option value="โครงการจัดตั้งคณะวิศวกรรมศาสตร์">โครงการจัดตั้งคณะวิศวกรรมศาสตร์</option>
+                <option value="โครงการจัดตั้งนวัตกรรมอาหารและโภชนาการ">โครงการจัดตั้งนวัตกรรมอาหารและโภชนาการ</option>
+              </select>
+            </div>
+
+            <!-- สถาบันการศึกษา (นักศึกษาสถาบันอื่น) -->
+            <div id="field-institution" class="hidden">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-school text-slate-400 mr-1.5 align-middle"></i>สถาบันการศึกษา <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="institution" id="institutionInput" class="w-full input-field rounded-xl p-3 text-sm" placeholder="ระบุชื่อโรงเรียน / มหาวิทยาลัย" />
+            </div>
+
+            <!-- หลักสูตรและชั้นปี (นักศึกษาสถาบันอื่น) -->
+            <div id="field-gen-student-info" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                  <i class="fi fi-sr-diploma text-slate-400 mr-1.5 align-middle"></i>หลักสูตร / คณะ / สาขาวิชา <span class="text-red-500">*</span>
+                </label>
+                <input type="text" name="genCurriculum" id="genCurriculumInput" class="w-full input-field rounded-xl p-3 text-sm" placeholder="ระบุคณะหรือสาขาวิชา (หรือระดับมัธยม)" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                  <i class="fi fi-sr-layer-group text-slate-400 mr-1.5 align-middle"></i>ชั้นปี <span class="text-red-500">*</span>
+                </label>
+                <select name="genYear" id="genYearSelect" class="w-full input-field rounded-xl p-3 text-sm">
+                  <option value="">-- เลือกชั้นปี --</option>
+                  <option value="มัธยมศึกษา">ระดับมัธยมศึกษา</option>
+                  <option value="ปี 1">ชั้นปีที่ 1</option>
+                  <option value="ปี 2">ชั้นปีที่ 2</option>
+                  <option value="ปี 3">ชั้นปีที่ 3</option>
+                  <option value="ปี 4">ชั้นปีที่ 4</option>
+                  <option value="ปี 5 ขึ้นไป">ชั้นปีที่ 5 ขึ้นไป</option>
+                  <option value="บัณฑิตศึกษา">ปริญญาโท / เอก</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- สถานที่ทำงาน (อาจารย์/นักวิชาการ และประชาชนทั่วไป) -->
+            <div id="field-workplace" class="hidden">
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-briefcase text-slate-400 mr-1.5 align-middle"></i>สถานที่ทำงานในปัจจุบัน <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="workplace" id="workplaceInput" class="w-full input-field rounded-xl p-3 text-sm" placeholder="ระบุชื่อหน่วยงาน / บริษัท (หากอิสระให้ระบุ อิสระ)" />
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="nextStep()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-craOrange to-orange-600 hover:from-orange-600 hover:to-red-600 text-white font-extrabold text-sm shadow-lg shadow-orange-500/25 transition active:scale-95 flex items-center gap-2">
+              <span>ถัดไป</span>
+              <i class="fi fi-sr-arrow-small-right text-xl leading-none mt-0.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ========== STEP 2: ข้อมูลติดต่อ & ยืนยัน ========== -->
+        <div id="step2" class="hidden space-y-6 fade-in">
+          <h2 class="text-lg sm:text-xl font-extrabold text-craNavy border-l-4 border-craOrange pl-3">
+            ข้อมูลติดต่อและช่องทางข่าวสาร
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- อีเมล (ดึงจาก Google อัตโนมัติ) -->
+            <div>
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-envelope text-slate-400 mr-1.5 align-middle"></i>อีเมล (บัญชี Google) <span class="text-red-500">*</span>
+              </label>
+              <input type="email" name="email" id="emailInput" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-600 font-medium cursor-not-allowed" />
+            </div>
+
+            <!-- เบอร์โทร -->
+            <div>
+              <label class="block text-sm font-semibold mb-1.5 text-slate-700">
+                <i class="fi fi-sr-phone-call text-slate-400 mr-1.5 align-middle"></i>เบอร์โทรศัพท์ <span class="text-red-500">*</span>
+              </label>
+              <input type="tel" name="phone" id="phoneInput" oninput="formatPhone(this)" inputmode="numeric" maxlength="12" class="w-full input-field rounded-xl p-3.5 text-sm tracking-wider font-medium" placeholder="0XX-XXX-XXXX" required />
+            </div>
+          </div>
+
+          <!-- ทราบข่าวสารงานจากช่องทางใด -->
+          <div>
+            <label class="block text-sm font-semibold mb-2.5 text-slate-700">
+              ท่านทราบข่าวสารงานจากช่องทางใด (เลือกได้มากกว่า 1 ข้อ) <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-craOrange/50 hover:bg-orange-50/40 cursor-pointer transition">
+                <span class="cbx-wrap">
+                  <input type="checkbox" name="channel" value="สื่อสังคมออนไลน์ และเว็บไซต์ข่าว" />
+                  <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-700 font-medium">สื่อสังคมออนไลน์ และเว็บไซต์ข่าว</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-craOrange/50 hover:bg-orange-50/40 cursor-pointer transition">
+                <span class="cbx-wrap">
+                  <input type="checkbox" name="channel" value="ประชาสัมพันธ์ภายในราชวิทยาลัยจุฬาภรณ์" />
+                  <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-700 font-medium">ประชาสัมพันธ์ภายในราชวิทยาลัยจุฬาภรณ์</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-craOrange/50 hover:bg-orange-50/40 cursor-pointer transition">
+                <span class="cbx-wrap">
+                  <input type="checkbox" name="channel" value="เพื่อน / อาจารย์ / สถาบันการศึกษา" />
+                  <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-700 font-medium">เพื่อน / อาจารย์ / สถาบันการศึกษา</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-craOrange/50 hover:bg-orange-50/40 cursor-pointer transition">
+                <span class="cbx-wrap">
+                  <input type="checkbox" name="channel" value="ป้ายประชาสัมพันธ์ / โบรชัวร์" />
+                  <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-700 font-medium">ป้ายประชาสัมพันธ์ / โบรชัวร์</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-craOrange/50 hover:bg-orange-50/40 cursor-pointer transition">
+                <span class="cbx-wrap">
+                  <input type="checkbox" name="channel" value="ผู้ปกครอง" />
+                  <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-700 font-medium">ผู้ปกครอง</span>
+              </label>
+
+              <div class="p-3 bg-white rounded-xl border border-slate-200 hover:border-craOrange/50 transition flex flex-col justify-center">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <span class="cbx-wrap">
+                    <input type="checkbox" id="chOther" name="channel" value="OTHER" onchange="toggleOtherChannel(this)" />
+                    <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="text-xs sm:text-sm text-slate-700 font-medium">อื่นๆ โปรดระบุ</span>
+                </label>
+                <input type="text" id="otherChannelInput" class="hidden w-full mt-2 text-xs sm:text-sm border-b border-slate-300 focus:border-craOrange outline-none py-1 bg-transparent fade-in" placeholder="ระบุช่องทางที่ทราบข่าว..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- PDPA Consent -->
+          <div class="p-4 bg-orange-50/80 border border-orange-200 rounded-2xl">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <span class="cbx-wrap mt-0.5">
+                <input type="checkbox" id="pdpaConsent" name="pdpaConsent" value="ยินยอม" required />
+                <svg viewBox="0 0 15 14" fill="none"><path d="M2 7.5L5.8 11.2L13 2.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text-xs sm:text-sm text-slate-700 leading-relaxed select-none">
+                ข้าพเจ้ายินยอมให้ทีมงานผู้จัดงาน <strong>CRA MEGA FAIR 2027</strong> นำข้อมูลส่วนบุคคลไปใช้เพื่อการลงทะเบียน เช็คอินเข้าร่วมงาน การให้สิทธิ์กิจกรรม และการประชาสัมพันธ์ภายในงานครั้งนี้เท่านั้น <span class="text-red-500 font-bold">*</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+            <button type="button" onclick="prevStep()" class="px-5 py-3 rounded-xl text-slate-500 hover:text-craNavy hover:bg-slate-100 font-bold text-sm transition flex items-center gap-1.5">
+              <i class="fi fi-sr-arrow-small-left text-lg leading-none mt-0.5"></i>
+              <span>ย้อนกลับ</span>
+            </button>
+            <button type="submit" id="btnSubmit" class="px-8 sm:px-10 py-3.5 rounded-2xl bg-gradient-to-r from-craOrange to-orange-600 hover:from-orange-600 hover:to-red-600 text-white font-extrabold text-sm shadow-lg shadow-orange-500/25 transition active:scale-95 flex items-center gap-2">
+              <i class="fi fi-sr-check-circle text-base"></i>
+              <span>ยืนยันการลงทะเบียน</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 3: DIGITAL E-TICKET & PHOTOBOOTH COUPON ==================== -->
+    <section id="viewTicket" class="hidden space-y-5 fade-in">
+
+      <!-- การ์ดบัตรเข้างานหลัก -->
+      <div class="glass-card rounded-[2rem] overflow-hidden shadow-2xl">
+        <!-- ส่วนหัวบัตร -->
+        <div class="bg-gradient-to-r from-craNavy via-craBlue to-[#1e40af] text-white p-6 sm:p-7 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-orange-300">Official E-Pass • 3 ก.พ. 2570</div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">CRA MEGA FAIR 2027</h2>
+            </div>
+            <span id="ticketModePill" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">
+              -
+            </span>
+          </div>
+
+          <!-- ข้อมูลผู้ถือบัตร -->
+          <div class="mt-5 flex items-center gap-3.5 relative z-10">
+            <img id="ticketAvatar" src="" alt="Avatar" class="w-12 h-12 rounded-2xl border-2 border-white/40 object-cover bg-white/20 shrink-0" />
+            <div class="min-w-0">
+              <div id="ticketFullName" class="text-lg sm:text-xl font-extrabold leading-tight truncate">-</div>
+              <div id="ticketSubInfo" class="text-xs text-blue-100/90 mt-0.5 truncate">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- เนื้อหา QR เช็คอิน -->
+        <div class="p-6 sm:p-8 bg-white space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">รหัสผู้เข้าร่วมงาน (User ID)</div>
+              <div id="ticketUserId" class="text-2xl sm:text-3xl font-extrabold text-craNavy tracking-wider tabular-nums">MF27-0000</div>
+            </div>
+            <div id="ticketCheckinBadge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold">
+              -
+            </div>
+          </div>
+
+          <!-- กล่อง QR เช็คอิน -->
+          <div id="checkinQrCard" class="rounded-2xl border-2 border-slate-100 bg-slate-50/80 p-5 text-center space-y-3">
+            <div class="text-xs font-extrabold text-craNavy uppercase tracking-wider">QR Code สำหรับเช็คอินหน้างาน</div>
+            <div id="checkinQrBox" class="qr-box bg-white p-3.5 rounded-2xl inline-block shadow-sm border border-slate-200"></div>
+            <p id="checkinHelperText" class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+              แสดง QR Code นี้ที่จุดลงทะเบียนหน้างาน Convention Hall ชั้น 6 เพื่อเช็คอินและปลดล็อกคูปองโฟโต้บูธ
+            </p>
+          </div>
+
+          <!-- เส้นปรุแบ่งส่วนบัตร -->
+          <div class="ticket-divider my-2"></div>
+
+          <!-- ส่วนคูปองโฟโต้บูธ -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-orange-100 text-craOrange flex items-center justify-center">
+                  <i class="fi fi-sr-camera text-base leading-none"></i>
+                </span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-craNavy">คูปองโฟโต้บูธ (Photobooth Coupon)</h3>
+                  <p class="text-[11px] text-slate-500">รับสิทธิ์ถ่ายภาพที่ระลึกฟรี 1 สิทธิ์ ภายในงาน</p>
+                </div>
+              </div>
+              <span id="photoStatusBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0">-</span>
+            </div>
+
+            <!-- กรณีที่ 1: ยังไม่เช็คอิน (ล็อกคูปอง) -->
+            <div id="photoLockedBox" class="hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-6 text-center space-y-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-slate-200/80 text-slate-500 flex items-center justify-center mx-auto">
+                <i class="fi fi-sr-lock text-2xl leading-none"></i>
+              </div>
+              <div class="text-sm font-extrabold text-slate-700">คูปองยังถูกล็อกอยู่</div>
+              <p class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+                กรุณานำ QR Code ด้านบนไปสแกนเช็คอินที่จุดลงทะเบียนหน้างานในวันที่ 3 ก.พ. 2570 จากนั้นกดปุ่ม <strong>"รีเฟรชสถานะ"</strong> เพื่อเปิดใช้งานคูปอง
+              </p>
+            </div>
+
+            <!-- กรณีที่ 2: เช็คอินแล้ว & คูปองพร้อมใช้งาน -->
+            <div id="photoReadyBox" class="hidden rounded-2xl border-2 border-craOrange/40 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-5 text-center space-y-3 shadow-sm">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-craOrange text-white text-[11px] font-extrabold">
+                <i class="fi fi-sr-sparkles"></i>
+                <span>ปลดล็อกสิทธิ์แล้ว • แสดง QR นี้ที่บูธ Photobooth</span>
+              </div>
+              <div id="photoQrBox" class="qr-box bg-white p-3.5 rounded-2xl inline-block shadow-md border border-orange-200"></div>
+              <div class="text-sm font-extrabold text-craOrange tracking-wider tabular-nums" id="ticketPhotoCode">PB-MF27-0000</div>
+              <p class="text-[11px] text-slate-500">เจ้าหน้าที่จะทำการสแกน QR คูปองนี้เพื่อตัดสิทธิ์ 1 ครั้ง</p>
+            </div>
+
+            <!-- กรณีที่ 3: ใช้สิทธิ์โฟโต้บูธไปแล้ว -->
+            <div id="photoUsedBox" class="hidden rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-6 text-center space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i class="fi fi-sr-check-circle text-2xl leading-none"></i>
+              </div>
+              <div class="text-sm font-extrabold text-emerald-800">ใช้สิทธิ์คูปองโฟโต้บูธเรียบร้อยแล้ว</div>
+              <div class="text-xs text-emerald-700" id="ticketPhotoUsedTime">-</div>
+            </div>
+          </div>
+
+          <!-- ปุ่มควบคุมด้านล่างบัตร -->
+          <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+            <button type="button" id="btnRefreshTicket" onclick="refreshTicketStatus()" class="flex-1 py-3 px-4 rounded-2xl bg-craNavy hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center justify-center gap-2">
+              <i class="fi fi-sr-refresh text-sm leading-none"></i>
+              <span>รีเฟรชสถานะเช็คอิน / คูปอง</span>
+            </button>
+            <button type="button" onclick="signOutGoogle()" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+              ออกจากระบบ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ข้อมูลสถานที่จัดงาน -->
+      <div class="text-center text-blue-100/90 text-xs space-y-1 pb-4">
+        <div>📍 ห้องประชุม Convention Hall ชั้น 6 อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</div>
+        <div>วันพุธที่ 3 กุมภาพันธ์ 2570 เวลา 08.30 – 17.00 น.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== การตั้งค่าการเชื่อมต่อ ====================
+    // [สำคัญ] ใส่แค่ Web App URL ที่ Deploy จาก Code.gs เท่านั้น
+    // ส่วน GOOGLE_CLIENT_ID ระบบจะดึงจากแท็บ "Settings" ใน Google Sheets อัตโนมัติ!
+    const CONFIG = {
+      API_URL: "https://script.google.com/macros/s/AKfycbwjqbJ0xQWkS_t1GJ6buWgC7iqVF747_XmCfqF-cKy3wWP2hr_8z3Gbl45_JJKEFG4J/exec"
+    };
+
+    // ==================== ตัวแปรสถานะ ====================
+    let currentIdToken = sessionStorage.getItem("cra27_id_token") || "";
+    let currentGoogleUser = null;
+    let currentEffectiveMode = "Pre-Register";
+
+    // ==================== 1. เชื่อมต่อ Backend API (CORS-Safe) ====================
+    async function callAPI(action, payload = {}) {
+      if (!CONFIG.API_URL || CONFIG.API_URL.includes("YOUR_APPS_SCRIPT")) {
+        return { ok: false, status: "error", message: "ยังไม่ได้ตั้งค่า API_URL ของ Google Apps Script" };
+      }
+      try {
+        const res = await fetch(CONFIG.API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, payload })
+        });
+        return await res.json();
+      } catch (err) {
+        console.error("API Error:", err);
+        return { ok: false, status: "error", message: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง" };
+      }
+    }
+
+    // ==================== 2. โหลดสถานะ + ดึง GOOGLE_CLIENT_ID จากชีท Settings ====================
+    async function initAppFromSheet() {
+      const badgeText = document.getElementById("modeBadgeText");
+      const badgeWrap = document.getElementById("modeBadgeAuth");
+      const res = await callAPI("getPublicStatus", {});
+
+      if (res && res.ok) {
+        currentEffectiveMode = res.effectiveMode || "Pre-Register";
+        if (currentEffectiveMode === "Walk-in") {
+          badgeText.textContent = "เปิดลงทะเบียนหน้างาน (Walk-in) • เช็คอินอัตโนมัติรับคูปองทันที!";
+          badgeWrap.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold";
+          document.getElementById("walkInBannerForm").classList.remove("hidden");
+        } else {
+          badgeText.textContent = "เปิดลงทะเบียนล่วงหน้า (Pre-Register) • 3 ก.พ. 2570";
+          badgeWrap.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-craNavy border border-blue-200 text-xs font-bold";
+          document.getElementById("walkInBannerForm").classList.add("hidden");
+        }
+
+        // สร้างปุ่ม Google Sign-in จากค่า GOOGLE_CLIENT_ID ที่ดึงมาจากชีท Settings
+        initGoogleSignIn(res.googleClientId || "");
+      } else {
+        badgeText.textContent = "วันพุธที่ 3 กุมภาพันธ์ 2570 • 08.30 – 17.00 น.";
+        document.getElementById("gBtnLoader").classList.add("hidden");
+        document.getElementById("clientIdNotice").classList.remove("hidden");
+      }
+
+      // ถ้ามี Token เดิมในเซสชัน ให้ตรวจสอบผู้ใช้ทันที
+      if (currentIdToken) {
+        checkUserSession();
+      }
+    }
+
+    function initGoogleSignIn(clientId) {
+      const loader = document.getElementById("gBtnLoader");
+      const notice = document.getElementById("clientIdNotice");
+      const cleanId = String(clientId || "").trim();
+
+      if (!cleanId) {
+        loader.classList.add("hidden");
+        notice.classList.remove("hidden");
+        return;
+      }
+
+      const tryRender = () => {
+        if (window.google && google.accounts && google.accounts.id) {
+          loader.classList.add("hidden");
+          notice.classList.add("hidden");
+          google.accounts.id.initialize({
+            client_id: cleanId,
+            callback: handleGoogleCredentialResponse,
+            auto_select: false
+          });
+          google.accounts.id.renderButton(document.getElementById("gSignInBtn"), {
+            theme: "filled_blue",
+            size: "large",
+            shape: "pill",
+            text: "signin_with",
+            locale: "th",
+            width: 280
+          });
+        } else {
+          setTimeout(tryRender, 200);
+        }
+      };
+      tryRender();
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential) return;
+      currentIdToken = response.credential;
+      sessionStorage.setItem("cra27_id_token", currentIdToken);
+      await checkUserSession();
+    }
+
+    async function checkUserSession() {
+      if (!currentIdToken) {
+        showView("viewAuth");
+        return;
+      }
+
+      document.getElementById("googleBtnWrap").classList.add("hidden");
+      document.getElementById("authLoading").classList.remove("hidden");
+
+      const res = await callAPI("checkUser", { idToken: currentIdToken });
+
+      document.getElementById("authLoading").classList.add("hidden");
+      document.getElementById("googleBtnWrap").classList.remove("hidden");
+
+      if (!res || !res.ok) {
+        sessionStorage.removeItem("cra27_id_token");
+        currentIdToken = "";
+        showView("viewAuth");
+        Swal.fire({
+          icon: "warning",
+          title: "ไม่สามารถเข้าสู่ระบบได้",
+          text: (res && res.message) ? res.message : "กรุณาเข้าสู่ระบบด้วยบัญชี Google ใหม่อีกครั้ง",
+          confirmButtonColor: "#0f2d6b"
+        });
+        return;
+      }
+
+      currentGoogleUser = res.googleUser;
+      currentEffectiveMode = res.effectiveMode || currentEffectiveMode;
+
+      if (res.registered && res.user) {
+        renderTicketView(res.user);
+        showView("viewTicket");
+      } else {
+        if (res.registrationOpen === false) {
+          Swal.fire({
+            icon: "info",
+            title: "ปิดรับลงทะเบียนชั่วคราว",
+            text: "ขณะนี้ระบบปิดรับลงทะเบียนชั่วคราว กรุณาติดต่อเจ้าหน้าที่หน้างาน",
+            confirmButtonColor: "#0f2d6b"
+          });
+          return;
+        }
+        setupFormWithGoogleProfile(currentGoogleUser);
+        showView("viewForm");
+      }
+    }
+
+    function setupFormWithGoogleProfile(gUser) {
+      document.getElementById("formGoogleName").textContent = gUser.name || gUser.email;
+      document.getElementById("formGoogleEmail").textContent = gUser.email;
+      document.getElementById("emailInput").value = gUser.email;
+
+      const avatar = document.getElementById("formGoogleAvatar");
+      avatar.src = gUser.picture || "https://placehold.co/80x80/0f2d6b/ffffff?text=CRA";
+      avatar.onerror = () => { avatar.src = "https://placehold.co/80x80/0f2d6b/ffffff?text=CRA"; };
+
+      if (currentEffectiveMode === "Walk-in") {
+        document.getElementById("walkInBannerForm").classList.remove("hidden");
+      } else {
+        document.getElementById("walkInBannerForm").classList.add("hidden");
+      }
+    }
+
+    function signOutGoogle() {
+      sessionStorage.removeItem("cra27_id_token");
+      currentIdToken = "";
+      currentGoogleUser = null;
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
+      document.getElementById("regForm").reset();
+      prevStep();
+      toggleFields();
+      showView("viewAuth");
+    }
+
+    function showView(viewId) {
+      ["viewAuth", "viewForm", "viewTicket"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== 3. ฟอร์มลงทะเบียน & Dynamic Fields ====================
+
+    function handlePrefixChange(val) {
+      const otherInput = document.getElementById("prefixOtherInput");
+      if (val === "OTHER") {
+        otherInput.classList.remove("hidden");
+        otherInput.required = true;
+        otherInput.focus();
+      } else {
+        otherInput.classList.add("hidden");
+        otherInput.required = false;
+        otherInput.value = "";
+      }
+      updateFullNamePreview();
+    }
+
+    function getFinalPrefix() {
+      const sel = document.getElementById("prefixSelect").value;
+      if (sel === "OTHER") return document.getElementById("prefixOtherInput").value.trim();
+      return sel;
+    }
+
+    function updateFullNamePreview() {
+      const p = getFinalPrefix();
+      const f = document.getElementById("fnameInput").value.trim();
+      const l = document.getElementById("lnameInput").value.trim();
+      const wrap = document.getElementById("fullNamePreviewWrap");
+      const prev = document.getElementById("fullNamePreview");
+      if (p && f && l) {
+        prev.textContent = `${p}${f} ${l}`;
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    ["prefixOtherInput", "fnameInput", "lnameInput"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateFullNamePreview);
+    });
+
+    function toggleFields() {
+      const typeEl = document.querySelector('input[name="userType"]:checked');
+      const type = typeEl ? typeEl.value : "";
+      const container = document.getElementById("dynamicFields");
+
+      container.querySelectorAll('[id^="field-"]').forEach((el) => {
+        el.classList.add("hidden");
+        el.querySelectorAll("input, select").forEach((inp) => {
+          inp.value = "";
+          if (inp.type !== "hidden") inp.required = false;
+        });
+      });
+
+      document.getElementById("craTypeDisplayText").textContent = "-- เลือกประเภทใน CRA --";
+      document.getElementById("craTypeDisplayText").className = "text-sm text-slate-500";
+      document.getElementById("craTypeInput").value = "";
+
+      document.getElementById("curriculumTriggerText").textContent = "-- เลือกหลักสูตร --";
+      document.getElementById("curriculumTriggerText").className = "text-sm text-slate-500";
+      document.getElementById("curriculumInput").value = "";
+
+      if (!type) {
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+
+      if (type === "นักศึกษาและบุคลากรราชวิทยาลัยจุฬาภรณ์") {
+        document.getElementById("field-cra-type").classList.remove("hidden");
+      } else if (type === "นักศึกษา") {
+        const fInst = document.getElementById("field-institution");
+        const fGen = document.getElementById("field-gen-student-info");
+        fInst.classList.remove("hidden");
+        fGen.classList.remove("hidden");
+        document.getElementById("institutionInput").required = true;
+        document.getElementById("genCurriculumInput").required = true;
+        document.getElementById("genYearSelect").required = true;
+      } else {
+        const fWork = document.getElementById("field-workplace");
+        fWork.classList.remove("hidden");
+        document.getElementById("workplaceInput").required = true;
+      }
+    }
+
+    function toggleCRASubFields() {
+      const craType = document.getElementById("craTypeInput").value;
+      const fSid = document.getElementById("field-student-id");
+      const fCurr = document.getElementById("field-curriculum");
+      const fYear = document.getElementById("field-year");
+      const fDept = document.getElementById("field-department");
+
+      [fSid, fCurr, fYear, fDept].forEach((f) => {
+        f.classList.add("hidden");
+        f.querySelectorAll("input, select").forEach((i) => { i.required = false; });
+      });
+
+      if (craType === "นักศึกษา") {
+        fSid.classList.remove("hidden");
+        fCurr.classList.remove("hidden");
+        fYear.classList.remove("hidden");
+        document.getElementById("studentIdInput").required = true;
+        document.getElementById("yearSelect").required = true;
+      } else if (craType !== "") {
+        fDept.classList.remove("hidden");
+        document.getElementById("departmentSelect").required = true;
+      }
+    }
+
+    const craTypeData = [
+      { name: "นักศึกษา", icon: "fi-sr-graduation-cap" },
+      { name: "อาจารย์และนักวิชาการ", icon: "fi-sr-chalkboard-user" },
+      { name: "บุคลากรทางการแพทย์", icon: "fi-ss-stethoscope" },
+      { name: "บุคลากร", icon: "fi-sr-id-badge" }
+    ];
+
+    function initCRADropdown() {
+      const container = document.getElementById("craTypeOptions");
+      container.innerHTML = craTypeData.map((item) => `
+        <div onclick="selectCRAType('${item.name}')" class="flex items-center gap-3 p-3.5 hover:bg-orange-50 cursor-pointer border-b border-slate-100 last:border-0 transition">
+          <div class="w-9 h-9 rounded-full bg-blue-50 text-craNavy flex items-center justify-center shrink-0">
+            <i class="fi ${item.icon} text-base leading-none"></i>
+          </div>
+          <span class="text-slate-700 font-semibold text-sm">${item.name}</span>
+        </div>
+      `).join("");
+    }
+
+    function toggleCRADropdown() {
+      document.getElementById("craTypeOptions").classList.toggle("hidden");
+      document.getElementById("craTypeArrow").classList.toggle("rotate-180");
+    }
+
+    function selectCRAType(val) {
+      const lbl = document.getElementById("craTypeDisplayText");
+      lbl.textContent = val;
+      lbl.className = "text-sm text-slate-800 font-bold";
+      document.getElementById("craTypeInput").value = val;
+      toggleCRADropdown();
+      toggleCRASubFields();
+    }
+
+    const curriculumData = [
+      { name: "แพทยศาสตรบัณฑิต", icon: "fi-sr-stethoscope" },
+      { name: "วท.บ. สาขาวิชาวิทยาศาสตร์ข้อมูลสุขภาพ", icon: "fi-sr-chart-histogram" },
+      { name: "พยาบาลศาสตรบัณฑิต", icon: "fi-sr-heart" },
+      { name: "พยาบาลศาสตรบัณฑิต (หลักสูตรนานาชาติ)", icon: "fi-sr-globe" },
+      { name: "พยาบาลศาสตรบัณฑิต รับผู้สำเร็จปริญญาตรีสาขาอื่น", icon: "fi-sr-heart" },
+      { name: "วท.บ. สาขาวิชารังสีเทคนิค", icon: "fi-sr-radiation" },
+      { name: "วท.บ. สาขาวิชาวิทยาศาสตร์การเคลื่อนไหวและสุขภาพ", icon: "fi-sr-running" },
+      { name: "วท.บ. สาขาวิชาฉุกเฉินการแพทย์", icon: "fi-sr-ambulance" },
+      { name: "วท.บ. สาขาวิชานวัตกรรมวิทยาศาสตร์การแพทย์", icon: "fi-sr-microscope" },
+      { name: "วศ.บ. สาขาวิชาวิศวกรรมชีวการแพทย์", icon: "fi-sr-microchip" },
+      { name: "วท.บ. สาขาวิชาเทคโนโลยีอาหารทางการแพทย์และสุขภาพ", icon: "fi-sr-carrot" }
+    ];
+
+    function initCurriculumDropdown() {
+      const container = document.getElementById("curriculumOptions");
+      container.innerHTML = curriculumData.map((item) => `
+        <div onclick="selectCurriculum('${item.name}')" class="flex items-center gap-3 p-3 hover:bg-orange-50 cursor-pointer border-b border-slate-100 last:border-0 transition">
+          <div class="w-9 h-9 rounded-full bg-orange-50 text-craOrange flex items-center justify-center shrink-0">
+            <i class="fi ${item.icon} text-base leading-none"></i>
+          </div>
+          <span class="text-slate-700 font-medium text-xs sm:text-sm leading-snug">${item.name}</span>
+        </div>
+      `).join("");
+    }
+
+    function toggleCurriculumDropdown() {
+      document.getElementById("curriculumOptions").classList.toggle("hidden");
+      document.getElementById("curriculumArrow").classList.toggle("rotate-180");
+    }
+
+    function selectCurriculum(name) {
+      const lbl = document.getElementById("curriculumTriggerText");
+      lbl.textContent = name;
+      lbl.className = "text-sm text-slate-800 font-bold";
+      document.getElementById("curriculumInput").value = name;
+      toggleCurriculumDropdown();
+      updateYearOptions(name);
+    }
+
+    function updateYearOptions(curr) {
+      const yearSelect = document.getElementById("yearSelect");
+      yearSelect.innerHTML = '<option value="">-- เลือกชั้นปี --</option>';
+      let maxYear = 4;
+      if (curr.includes("แพทยศาสตรบัณฑิต")) maxYear = 7;
+      else if (curr.includes("รับผู้สำเร็จปริญญาตรีสาขาอื่น")) maxYear = 2;
+
+      for (let i = 1; i <= maxYear; i++) {
+        const opt = document.createElement("option");
+        opt.value = "ปี " + i;
+        opt.textContent = "ชั้นปีที่ " + i;
+        yearSelect.appendChild(opt);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const ct = document.getElementById("craTypeTrigger");
+      const co = document.getElementById("craTypeOptions");
+      if (ct && co && !ct.contains(e.target) && !co.contains(e.target) && !co.classList.contains("hidden")) {
+        toggleCRADropdown();
+      }
+      const curT = document.getElementById("curriculumTrigger");
+      const curO = document.getElementById("curriculumOptions");
+      if (curT && curO && !curT.contains(e.target) && !curO.contains(e.target) && !curO.classList.contains("hidden")) {
+        toggleCurriculumDropdown();
+      }
+    });
+
+    function toggleOtherChannel(cb) {
+      const inp = document.getElementById("otherChannelInput");
+      if (cb.checked) {
+        inp.classList.remove("hidden");
+        inp.focus();
+      } else {
+        inp.classList.add("hidden");
+        inp.value = "";
+      }
+    }
+
+    function formatPhone(input) {
+      let v = input.value.replace(/\D/g, "").slice(0, 10);
+      if (v.length > 6) v = v.slice(0, 3) + "-" + v.slice(3, 6) + "-" + v.slice(6);
+      else if (v.length > 3) v = v.slice(0, 3) + "-" + v.slice(3);
+      input.value = v;
+    }
+
+    // ==================== 4. การเปลี่ยนขั้นตอน (Step 1 <-> Step 2) ====================
+    function nextStep() {
+      const prefix = getFinalPrefix();
+      const fname = document.getElementById("fnameInput").value.trim();
+      const lname = document.getElementById("lnameInput").value.trim();
+
+      if (!prefix || !fname || !lname) {
+        Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาระบุคำนำหน้า ชื่อจริง และนามสกุลให้ครบถ้วน", confirmButtonColor: "#f25c24" });
+        return;
+      }
+
+      const userTypeEl = document.querySelector('input[name="userType"]:checked');
+      if (!userTypeEl) {
+        Swal.fire({ icon: "warning", title: "ยังไม่ได้เลือกสถานะ", text: "กรุณาเลือกประเภทผู้ลงทะเบียน", confirmButtonColor: "#f25c24" });
+        return;
+      }
+
+      const uType = userTypeEl.value;
+      if (uType === "นักศึกษาและบุคลากรราชวิทยาลัยจุฬาภรณ์") {
+        const craType = document.getElementById("craTypeInput").value;
+        if (!craType) {
+          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาเลือกประเภทในราชวิทยาลัยจุฬาภรณ์", confirmButtonColor: "#f25c24" });
+          return;
+        }
+        if (craType === "นักศึกษา") {
+          const sid = document.getElementById("studentIdInput").value.trim();
+          const curr = document.getElementById("curriculumInput").value;
+          const yr = document.getElementById("yearSelect").value;
+          if (sid.length !== 7) {
+            Swal.fire({ icon: "warning", title: "รหัสนักศึกษาไม่ถูกต้อง", text: "กรุณากรอกรหัสนักศึกษา 7 หลัก", confirmButtonColor: "#f25c24" });
+            return;
+          }
+          if (!curr || !yr) {
+            Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาเลือกหลักสูตรและชั้นปี", confirmButtonColor: "#f25c24" });
+            return;
+          }
+        } else if (!document.getElementById("departmentSelect").value) {
+          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาเลือกสังกัดในราชวิทยาลัยจุฬาภรณ์", confirmButtonColor: "#f25c24" });
+          return;
+        }
+      } else if (uType === "นักศึกษา") {
+        if (!document.getElementById("institutionInput").value.trim() ||
+            !document.getElementById("genCurriculumInput").value.trim() ||
+            !document.getElementById("genYearSelect").value) {
+          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณากรอกสถาบันการศึกษา หลักสูตร/สาขา และชั้นปีให้ครบถ้วน", confirmButtonColor: "#f25c24" });
+          return;
+        }
+      } else if (!document.getElementById("workplaceInput").value.trim()) {
+        Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาระบุสถานที่ทำงานในปัจจุบัน", confirmButtonColor: "#f25c24" });
+        return;
+      }
+
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+      document.getElementById("progressBar").style.width = "100%";
+
+      const dot2 = document.getElementById("stepDot2");
+      dot2.classList.remove("bg-slate-200", "text-slate-500");
+      dot2.classList.add("bg-craOrange", "text-white", "shadow-md");
+      document.getElementById("stepLabel2").classList.replace("text-slate-400", "text-craNavy");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function prevStep() {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step1").classList.remove("hidden");
+      document.getElementById("progressBar").style.width = "0%";
+
+      const dot2 = document.getElementById("stepDot2");
+      dot2.classList.remove("bg-craOrange", "text-white", "shadow-md");
+      dot2.classList.add("bg-slate-200", "text-slate-500");
+      document.getElementById("stepLabel2").classList.replace("text-craNavy", "text-slate-400");
+    }
+
+    // ==================== 5. ส่งข้อมูลลงทะเบียน ====================
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const phoneDigits = document.getElementById("phoneInput").value.replace(/\D/g, "");
+      if (phoneDigits.length < 9) {
+        Swal.fire({ icon: "warning", title: "เบอร์โทรศัพท์ไม่ถูกต้อง", text: "กรุณากรอกเบอร์โทรศัพท์ 10 หลักให้ถูกต้อง", confirmButtonColor: "#f25c24" });
+        return;
+      }
+
+      const channels = [];
+      document.querySelectorAll('input[name="channel"]:checked').forEach((c) => {
+        if (c.value === "OTHER") {
+          const txt = document.getElementById("otherChannelInput").value.trim();
+          channels.push(txt ? `อื่นๆ (${txt})` : "อื่นๆ");
+        } else {
+          channels.push(c.value);
+        }
+      });
+
+      if (channels.length === 0) {
+        Swal.fire({ icon: "warning", title: "ยังไม่ได้เลือกช่องทาง", text: "กรุณาเลือกช่องทางที่ท่านทราบข่าวสารงานอย่างน้อย 1 ข้อ", confirmButtonColor: "#f25c24" });
+        return;
+      }
+
+      if (!document.getElementById("pdpaConsent").checked) {
+        Swal.fire({ icon: "warning", title: "กรุณายืนยันความยินยอม", text: "กรุณาติ๊กยินยอมให้ใช้ข้อมูลส่วนบุคคล", confirmButtonColor: "#f25c24" });
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmit");
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>กำลังบันทึกข้อมูล...</span>';
+
+      const uType = document.querySelector('input[name="userType"]:checked').value;
+      const finalCurriculum = document.getElementById("curriculumInput").value || document.getElementById("genCurriculumInput").value.trim();
+      const finalYear = document.getElementById("yearSelect").value || document.getElementById("genYearSelect").value;
+
+      const payload = {
+        idToken: currentIdToken,
+        prefix: getFinalPrefix(),
+        fname: document.getElementById("fnameInput").value.trim(),
+        lname: document.getElementById("lnameInput").value.trim(),
+        userType: uType,
+        craType: document.getElementById("craTypeInput").value,
+        institution: document.getElementById("institutionInput").value.trim(),
+        workplace: document.getElementById("workplaceInput").value.trim(),
+        studentId: document.getElementById("studentIdInput").value.trim(),
+        curriculum: finalCurriculum,
+        year: finalYear,
+        department: document.getElementById("departmentSelect").value,
+        phone: document.getElementById("phoneInput").value.trim(),
+        channel: channels.join(", "),
+        pdpa: "ยินยอม"
+      };
+
+      const res = await callAPI("register", payload);
+
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+
+      if (res && res.ok && res.user) {
+        await Swal.fire({
+          icon: "success",
+          title: res.user.regMode === "Walk-in" ? "ลงทะเบียนหน้างาน & เช็คอินสำเร็จ!" : "ลงทะเบียนสำเร็จ!",
+          text: res.message,
+          confirmButtonColor: "#0f2d6b",
+          confirmButtonText: "เปิดบัตรเข้างานของฉัน"
+        });
+        renderTicketView(res.user);
+        showView("viewTicket");
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "ไม่สามารถลงทะเบียนได้",
+          text: (res && res.message) ? res.message : "กรุณาลองใหม่อีกครั้ง",
+          confirmButtonColor: "#ef4444"
+        });
+      }
+    }
+
+    // ==================== 6. แสดงผลบัตร E-Ticket & คูปองโฟโต้บูธ ====================
+    function drawQR(containerId, text, darkColor) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, {
+          text: text,
+          width: 176,
+          height: 176,
+          colorDark: darkColor || "#0f2d6b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        const img = document.createElement("img");
+        img.src = `https://quickchart.io/qr?text=${encodeURIComponent(text)}&size=180`;
+        img.alt = text;
+        img.className = "w-44 h-44 mx-auto";
+        box.appendChild(img);
+      }
+    }
+
+    function renderTicketView(u) {
+      document.getElementById("ticketFullName").textContent = u.fullName || "-";
+
+      const subParts = [u.userType];
+      if (u.craType) subParts.push(u.craType);
+      if (u.curriculum) subParts.push(u.curriculum);
+      else if (u.department) subParts.push(u.department);
+      else if (u.institution) subParts.push(u.institution);
+      else if (u.workplace) subParts.push(u.workplace);
+      document.getElementById("ticketSubInfo").textContent = subParts.filter(Boolean).join(" • ");
+
+      const avatar = document.getElementById("ticketAvatar");
+      avatar.src = u.avatarUrl || (currentGoogleUser && currentGoogleUser.picture) || "https://placehold.co/96x96/f25c24/ffffff?text=CRA";
+      avatar.onerror = () => { avatar.src = "https://placehold.co/96x96/f25c24/ffffff?text=CRA"; };
+
+      document.getElementById("ticketUserId").textContent = u.userId;
+      document.getElementById("ticketModePill").textContent = u.regMode === "Walk-in" ? "Walk-in หน้างาน" : "ลงทะเบียนล่วงหน้า";
+
+      const isCheckedIn = u.checkinStatus === "เช็คอินแล้ว";
+      const chkBadge = document.getElementById("ticketCheckinBadge");
+      const helperTxt = document.getElementById("checkinHelperText");
+
+      drawQR("checkinQrBox", u.userId, "#0f2d6b");
+
+      if (isCheckedIn) {
+        chkBadge.textContent = "✓ เช็คอินเข้าร่วมงานแล้ว";
+        chkBadge.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-200";
+        helperTxt.innerHTML = `<span class="text-emerald-700 font-bold">เช็คอินเรียบร้อยแล้ว</span> เมื่อ ${u.checkinTime || "-"} (ไม่ต้องเช็คอินซ้ำ)`;
+      } else {
+        chkBadge.textContent = "⏳ รอเช็คอินหน้างาน";
+        chkBadge.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200";
+        helperTxt.textContent = "กรุณานำ QR Code นี้มาแสดงที่จุดลงทะเบียนหน้างาน Convention Hall ชั้น 6 เพื่อเช็คอินและรับคูปองโฟโต้บูธ";
+      }
+
+      const pBadge = document.getElementById("photoStatusBadge");
+      const lockedBox = document.getElementById("photoLockedBox");
+      const readyBox = document.getElementById("photoReadyBox");
+      const usedBox = document.getElementById("photoUsedBox");
+
+      lockedBox.classList.add("hidden");
+      readyBox.classList.add("hidden");
+      usedBox.classList.add("hidden");
+
+      if (u.photoStatus === "พร้อมใช้งาน" && isCheckedIn) {
+        pBadge.textContent = "พร้อมใช้งาน";
+        pBadge.className = "px-3 py-1 rounded-full text-[11px] font-extrabold bg-orange-100 text-craOrange border border-orange-200";
+        const couponCode = u.photoCouponId || ("PB-" + u.userId);
+        document.getElementById("ticketPhotoCode").textContent = couponCode;
+        drawQR("photoQrBox", couponCode, "#f25c24");
+        readyBox.classList.remove("hidden");
+      } else if (u.photoStatus === "ใช้สิทธิ์แล้ว") {
+        pBadge.textContent = "ใช้สิทธิ์แล้ว";
+        pBadge.className = "px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-200";
+        document.getElementById("ticketPhotoUsedTime").textContent = "ใช้สิทธิ์เมื่อ: " + (u.photoUsedTime || "-");
+        usedBox.classList.remove("hidden");
+      } else {
+        pBadge.textContent = "ล็อกอยู่";
+        pBadge.className = "px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-500 border border-slate-200";
+        lockedBox.classList.remove("hidden");
+      }
+    }
+
+    async function refreshTicketStatus() {
+      const btn = document.getElementById("btnRefreshTicket");
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>กำลังอัปเดตสถานะ...</span>';
+
+      const res = await callAPI("checkUser", { idToken: currentIdToken });
+
+      btn.disabled = false;
+      btn.innerHTML = oldHtml;
+
+      if (res && res.ok && res.registered && res.user) {
+        renderTicketView(res.user);
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: "อัปเดตสถานะล่าสุดเรียบร้อย",
+          showConfirmButton: false,
+          timer: 1800
+        });
+      } else {
+        Swal.fire({ icon: "error", title: "อัปเดตไม่สำเร็จ", text: (res && res.message) || "กรุณาเข้าสู่ระบบใหม่", confirmButtonColor: "#0f2d6b" });
+      }
+    }
+
+    // ==================== 7. เริ่มต้นทำงานเมื่อโหลดหน้า ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initCRADropdown();
+      initCurriculumDropdown();
+      initAppFromSheet();
+    });
+  </script>
+</body>
+</html>
