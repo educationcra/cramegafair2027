@@ -158,6 +158,60 @@
       border-top-color: #0f2d6b; border-radius: 50%; animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* อนิเมชันกราฟิกสไตล์ไทยสำหรับหน้าต่างยืนยันการลงทะเบียนสำเร็จ */
+    @keyframes thaiModalPop {
+      0% { opacity: 0; transform: scale(0.86) translateY(20px); }
+      65% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes thaiSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes thaiPulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    @keyframes thaiCheckDraw {
+      0% { stroke-dashoffset: 60; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes thaiPetalDrift {
+      0% { transform: translateY(-16px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(240px) translateX(18px) rotate(180deg); opacity: 0; }
+    }
+    @keyframes thaiShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .thai-modal-card {
+      animation: thaiModalPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .thai-mandala-spin {
+      animation: thaiSpinSlow 24s linear infinite;
+    }
+    .thai-glow-pulse {
+      animation: thaiPulseGlow 2.8s ease-in-out infinite;
+    }
+    .thai-check-path {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: thaiCheckDraw 0.65s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .thai-petal {
+      position: absolute;
+      top: -10px;
+      pointer-events: none;
+      animation: thaiPetalDrift linear infinite;
+    }
+    .thai-gold-shimmer {
+      background: linear-gradient(110deg, #b45309 0%, #f59e0b 30%, #fde68a 50%, #f25c24 72%, #b45309 100%);
+      background-size: 220% auto;
+      animation: thaiShimmer 3.8s linear infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen page-bg-base text-slate-800 relative flex flex-col">
@@ -547,7 +601,7 @@
               <label class="block text-sm font-semibold mb-1.5 text-slate-700">
                 <i class="fi fi-sr-structure text-slate-400 mr-1.5 align-middle"></i>สังกัด <span class="text-red-500">*</span>
               </label>
-              <select name="department" id="departmentSelect" class="w-full input-field rounded-xl p-3 text-sm">
+              <select name="department" id="departmentSelect" onchange="handleDepartmentChange(this.value)" class="w-full input-field rounded-xl p-3 text-sm">
                 <option value="">-- เลือกสังกัด --</option>
                 <option value="สำนักงานราชวิทยาลัยจุฬาภรณ์">สำนักงานราชวิทยาลัยจุฬาภรณ์</option>
                 <option value="วิทยาลัยวิทยาศาสตร์การแพทย์เจ้าฟ้าจุฬาภรณ์">วิทยาลัยวิทยาศาสตร์การแพทย์เจ้าฟ้าจุฬาภรณ์</option>
@@ -556,9 +610,12 @@
                 <option value="คณะพยาบาลศาสตร์อัครราชกุมารี">คณะพยาบาลศาสตร์อัครราชกุมารี</option>
                 <option value="คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ">คณะเทคโนโลยีวิทยาศาสตร์สุขภาพ</option>
                 <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
-                <option value="โครงการจัดตั้งคณะวิศวกรรมศาสตร์">โครงการจัดตั้งคณะวิศวกรรมศาสตร์</option>
-                <option value="โครงการจัดตั้งนวัตกรรมอาหารและโภชนาการ">โครงการจัดตั้งนวัตกรรมอาหารและโภชนาการ</option>
+                <option value="คณะวิศวกรรมศาสตร์">คณะวิศวกรรมศาสตร์</option>
+                <option value="คณะนวัตกรรมอาหารและโภชนาการ">คณะนวัตกรรมอาหารและโภชนาการ</option>
+                <option value="โครงการจัดตั้งคณะเภสัชศาสตร์">โครงการจัดตั้งคณะเภสัชศาสตร์</option>
+                <option value="OTHER">อื่นๆ (โปรดระบุ)</option>
               </select>
+              <input type="text" id="departmentOtherInput" class="hidden w-full input-field rounded-xl p-3 text-sm mt-2 fade-in" placeholder="โปรดระบุสังกัดของคุณ..." />
             </div>
 
             <!-- สถาบันการศึกษา (นักศึกษาสถาบันอื่น) -->
@@ -840,6 +897,134 @@
     </section>
 
   </main>
+
+  <!-- ==================== MODAL: กราฟิกยืนยันการลงทะเบียนสำเร็จสไตล์ไทยร่วมสมัย ==================== -->
+  <div id="thaiSuccessModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-craNavy/65 backdrop-blur-md">
+    <div class="thai-modal-card relative w-full max-w-md rounded-[2rem] bg-gradient-to-b from-[#fffdf8] via-white to-[#fff7ed] border-2 border-amber-300/80 shadow-[0_30px_70px_-15px_rgba(15,45,107,0.55)] overflow-hidden text-center">
+
+      <!-- แถบลายทอง-น้ำเงินด้านบน -->
+      <div class="h-2 w-full thai-gold-shimmer"></div>
+
+      <!-- พื้นหลังกลีบดอกไม้สีทองและประกายไทยลอยโปรยเบาๆ -->
+      <div id="thaiPetalLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+      <!-- ลายประจำยาม / กนกมุมการ์ด 4 มุม (SVG ลายไทย) -->
+      <svg viewBox="0 0 64 64" class="w-12 h-12 absolute top-3 left-3 text-amber-500/45 pointer-events-none" fill="none" aria-hidden="true">
+        <path d="M6 6 C22 6 34 12 44 22 C30 22 22 30 22 44 C12 34 6 22 6 6 Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14"/>
+        <path d="M6 6 L28 28 M12 6 C18 6 22 10 24 14 M6 12 C6 18 10 22 14 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg viewBox="0 0 64 64" class="w-12 h-12 absolute top-3 right-3 text-amber-500/45 pointer-events-none transform -scale-x-100" fill="none" aria-hidden="true">
+        <path d="M6 6 C22 6 34 12 44 22 C30 22 22 30 22 44 C12 34 6 22 6 6 Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14"/>
+        <path d="M6 6 L28 28 M12 6 C18 6 22 10 24 14 M6 12 C6 18 10 22 14 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg viewBox="0 0 64 64" class="w-11 h-11 absolute bottom-3 left-3 text-craNavy/20 pointer-events-none transform -scale-y-100" fill="none" aria-hidden="true">
+        <path d="M6 6 C22 6 34 12 44 22 C30 22 22 30 22 44 C12 34 6 22 6 6 Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+        <circle cx="15" cy="15" r="2" fill="currentColor"/>
+      </svg>
+      <svg viewBox="0 0 64 64" class="w-11 h-11 absolute bottom-3 right-3 text-craNavy/20 pointer-events-none transform -scale-x-100 -scale-y-100" fill="none" aria-hidden="true">
+        <path d="M6 6 C22 6 34 12 44 22 C30 22 22 30 22 44 C12 34 6 22 6 6 Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+        <circle cx="15" cy="15" r="2" fill="currentColor"/>
+      </svg>
+
+      <!-- เนื้อหากลางกล่อง -->
+      <div class="relative z-10 px-6 pt-8 pb-7 space-y-4">
+
+        <!-- ตราสัญลักษณ์ลายไทยดอกบัว + รัศมีประจำยามหมุนนุ่มนวล + เครื่องหมายถูกวาดเส้น -->
+        <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+          <!-- แสงรัศมีสีทอง -->
+          <div class="thai-glow-pulse absolute inset-2 rounded-full bg-gradient-to-tr from-amber-300/60 via-orange-200/50 to-yellow-200/60 blur-md"></div>
+
+          <!-- วงกลีบประจำยามลายไทยหมุนช้าๆ -->
+          <svg viewBox="0 0 160 160" class="thai-mandala-spin absolute inset-0 w-full h-full text-amber-500" fill="none" aria-hidden="true">
+            <g transform="translate(80,80)">
+              <circle r="66" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.7"/>
+              <g fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.4">
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(45)"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(90)"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(135)"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(180)"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(225)"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(270)"/>
+                <path d="M0 -74 C7 -60 10 -50 0 -42 C-10 -50 -7 -60 0 -74 Z" transform="rotate(315)"/>
+              </g>
+              <g fill="#f25c24" opacity="0.55">
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(22.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(67.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(112.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(157.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(202.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(247.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(292.5)"/>
+                <circle cx="0" cy="-58" r="2.2" transform="rotate(337.5)"/>
+              </g>
+            </g>
+          </svg>
+
+          <!-- เหรียญตรงกลางสีน้ำเงิน-ทองพร้อมเครื่องหมายถูกแอนิเมชัน -->
+          <div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-craNavy via-craBlue to-[#1d4ed8] border-[3px] border-amber-300 shadow-lg flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" aria-hidden="true">
+              <path id="thaiSuccessCheckPath" class="thai-check-path" d="M12 24.5 L20.5 33 L36.5 16" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- เส้นคั่นลายกระจังไทยขนาดเล็ก -->
+        <div class="flex items-center justify-center gap-2 text-amber-500/80">
+          <span class="h-[1.5px] w-10 bg-gradient-to-r from-transparent to-amber-400"></span>
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
+            <path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z"/>
+          </svg>
+          <span class="h-[1.5px] w-10 bg-gradient-to-l from-transparent to-amber-400"></span>
+        </div>
+
+        <!-- หัวข้อและข้อความต้อนรับ -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-extrabold tracking-widest uppercase text-craOrange">CRA MEGA FAIR 2027</p>
+          <h3 id="thaiSuccessTitle" class="text-2xl sm:text-[26px] font-extrabold text-craNavy leading-tight">
+            ลงทะเบียนสำเร็จ!
+          </h3>
+          <p id="thaiSuccessDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
+            ขอขอบคุณที่ร่วมเป็นส่วนหนึ่งของงาน CRA MEGA FAIR 2027
+          </p>
+        </div>
+
+        <!-- แถบป้ายชื่อ & รหัสประจำตัวกรอบทอง -->
+        <div class="rounded-2xl p-[1.5px] bg-gradient-to-r from-amber-300 via-craOrange to-amber-300 shadow-sm">
+          <div class="rounded-[14px] bg-white/95 px-4 py-3 space-y-1">
+            <div id="thaiSuccessName" class="text-sm sm:text-base font-extrabold text-craNavy truncate">-</div>
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-orange-50 border border-orange-200/80">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">User ID</span>
+              <span id="thaiSuccessUserId" class="text-sm font-extrabold text-craOrange tracking-wider tabular-nums">MF27-0000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบแจ้งสิทธิ์ Photobooth -->
+        <div id="thaiSuccessPerkPill" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold w-full">
+          <i class="fi fi-sr-camera text-craOrange text-sm leading-none"></i>
+          <span id="thaiSuccessPerkText">เตรียมนำ QR เช็คอินหน้างานเพื่อรับคูปอง Photobooth ฟรี!</span>
+        </div>
+
+        <!-- ปุ่มเปิดบัตรเข้างาน -->
+        <div class="pt-1">
+          <button
+            type="button"
+            onclick="closeThaiSuccessModal()"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-craNavy via-craBlue to-craNavy hover:from-craOrange hover:to-orange-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-craNavy/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+          >
+            <i class="fi fi-sr-ticket-alt text-base leading-none"></i>
+            <span>เปิดบัตรเข้างาน (E-Pass) ของฉัน</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- แถบสีน้ำเงิน-ทองฐานการ์ด -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-craNavy via-amber-400 to-craOrange"></div>
+    </div>
+  </div>
 
   <script>
     // ==================== การตั้งค่าการเชื่อมต่อ ====================
@@ -1124,6 +1309,8 @@
         google.accounts.id.disableAutoSelect();
       }
       document.getElementById("regForm").reset();
+      handlePrefixChange("");
+      handleDepartmentChange("");
       prevStep();
       toggleFields();
       closeGoogleSlide();
@@ -1156,6 +1343,26 @@
     function getFinalPrefix() {
       const sel = document.getElementById("prefixSelect").value;
       if (sel === "OTHER") return document.getElementById("prefixOtherInput").value.trim();
+      return sel;
+    }
+
+    function handleDepartmentChange(val) {
+      const otherInput = document.getElementById("departmentOtherInput");
+      if (!otherInput) return;
+      if (val === "OTHER") {
+        otherInput.classList.remove("hidden");
+        otherInput.required = true;
+        otherInput.focus();
+      } else {
+        otherInput.classList.add("hidden");
+        otherInput.required = false;
+        otherInput.value = "";
+      }
+    }
+
+    function getFinalDepartment() {
+      const sel = document.getElementById("departmentSelect").value;
+      if (sel === "OTHER") return document.getElementById("departmentOtherInput").value.trim();
       return sel;
     }
 
@@ -1197,6 +1404,7 @@
       document.getElementById("curriculumTriggerText").textContent = "-- เลือกหลักสูตร --";
       document.getElementById("curriculumTriggerText").className = "text-sm text-slate-500";
       document.getElementById("curriculumInput").value = "";
+      handleDepartmentChange("");
 
       if (!type) {
         container.classList.add("hidden");
@@ -1232,6 +1440,7 @@
         f.classList.add("hidden");
         f.querySelectorAll("input, select").forEach((i) => { i.required = false; });
       });
+      handleDepartmentChange("");
 
       if (craType === "นักศึกษา") {
         fSid.classList.remove("hidden");
@@ -1400,8 +1609,8 @@
             Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาเลือกหลักสูตรและชั้นปี", confirmButtonColor: "#f25c24" });
             return;
           }
-        } else if (!document.getElementById("departmentSelect").value) {
-          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาเลือกสังกัดในราชวิทยาลัยจุฬาภรณ์", confirmButtonColor: "#f25c24" });
+        } else if (!getFinalDepartment()) {
+          Swal.fire({ icon: "warning", title: "ข้อมูลไม่ครบถ้วน", text: "กรุณาเลือกหรือระบุสังกัดในราชวิทยาลัยจุฬาภรณ์", confirmButtonColor: "#f25c24" });
           return;
         }
       } else if (uType === "นักศึกษา") {
@@ -1489,7 +1698,7 @@
         studentId: document.getElementById("studentIdInput").value.trim(),
         curriculum: finalCurriculum,
         year: finalYear,
-        department: document.getElementById("departmentSelect").value,
+        department: getFinalDepartment(),
         phone: document.getElementById("phoneInput").value.trim(),
         channel: channels.join(", "),
         pdpa: "ยินยอม"
@@ -1501,15 +1710,8 @@
       btn.innerHTML = originalHtml;
 
       if (res && res.ok && res.user) {
-        await Swal.fire({
-          icon: "success",
-          title: res.user.regMode === "Walk-in" ? "ลงทะเบียนหน้างาน & เช็คอินสำเร็จ!" : "ลงทะเบียนสำเร็จ!",
-          text: res.message,
-          confirmButtonColor: "#0f2d6b",
-          confirmButtonText: "เปิดบัตรเข้างานของฉัน"
-        });
         renderTicketView(res.user);
-        showView("viewTicket");
+        showThaiSuccessModal(res.user, res.message);
       } else {
         Swal.fire({
           icon: "error",
@@ -1518,6 +1720,67 @@
           confirmButtonColor: "#ef4444"
         });
       }
+    }
+
+    // ==================== 5.5 หน้าต่างยืนยันการลงทะเบียนสำเร็จสไตล์ไทย + อนิเมชัน ====================
+    function showThaiSuccessModal(user, message) {
+      const modal = document.getElementById("thaiSuccessModal");
+      const titleEl = document.getElementById("thaiSuccessTitle");
+      const descEl = document.getElementById("thaiSuccessDesc");
+      const nameEl = document.getElementById("thaiSuccessName");
+      const idEl = document.getElementById("thaiSuccessUserId");
+      const perkText = document.getElementById("thaiSuccessPerkText");
+      const petalLayer = document.getElementById("thaiPetalLayer");
+
+      const isWalkIn = user && user.regMode === "Walk-in";
+      titleEl.textContent = isWalkIn ? "ลงทะเบียน & เช็คอินสำเร็จ!" : "ลงทะเบียนสำเร็จ!";
+      descEl.textContent = message || (isWalkIn
+        ? "ยินดีต้อนรับสู่งาน CRA MEGA FAIR 2027 เช็คอินอัตโนมัติเรียบร้อยแล้ว"
+        : "ยินดีต้อนรับสู่งาน CRA MEGA FAIR 2027 พบกันวันพุธที่ 3 กุมภาพันธ์ 2570");
+      nameEl.textContent = (user && user.fullName) ? user.fullName : "-";
+      idEl.textContent = (user && user.userId) ? user.userId : "MF27-0000";
+      perkText.textContent = isWalkIn
+        ? "ปลดล็อกคูปอง Photobooth ฟรีแล้ว! แสดง QR ที่บูธได้ทันที"
+        : "นำ QR เช็คอินหน้างานชั้น 6 เพื่อปลดล็อกคูปอง Photobooth ฟรี!";
+
+      // สร้างกลีบดอกไม้และประกายลายไทยสีทอง-ส้มโปรยลงมาอย่างนุ่มนวล
+      petalLayer.innerHTML = "";
+      const colors = ["#f59e0b", "#f25c24", "#fbbf24", "#fde68a", "#0f2d6b"];
+      for (let i = 0; i < 16; i++) {
+        const span = document.createElement("span");
+        span.className = "thai-petal";
+        const size = 9 + Math.floor(Math.random() * 9);
+        const left = Math.floor(Math.random() * 94) + 3;
+        const duration = (3.4 + Math.random() * 2.8).toFixed(2);
+        const delay = (Math.random() * 2.2).toFixed(2);
+        const color = colors[i % colors.length];
+        span.style.left = left + "%";
+        span.style.animationDuration = duration + "s";
+        span.style.animationDelay = delay + "s";
+        // สลับระหว่างรูปกลีบดอกพิกุล/ดอกบัวกับรูปเพชรลายไทย
+        if (i % 2 === 0) {
+          span.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="${color}" opacity="0.85"><path d="M10 1 C13 6 15 9 10 19 C5 9 7 6 10 1 Z"/></svg>`;
+        } else {
+          span.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="${color}" opacity="0.75"><path d="M10 2 L12.5 7.5 L18 10 L12.5 12.5 L10 18 L7.5 12.5 L2 10 L7.5 7.5 Z"/></svg>`;
+        }
+        petalLayer.appendChild(span);
+      }
+
+      // รีเซ็ตอนิเมชันวาดเส้นเครื่องหมายถูกทุกครั้งที่เปิด
+      const checkPath = document.getElementById("thaiSuccessCheckPath");
+      if (checkPath) {
+        checkPath.classList.remove("thai-check-path");
+        void checkPath.getBoundingClientRect();
+        checkPath.classList.add("thai-check-path");
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeThaiSuccessModal() {
+      const modal = document.getElementById("thaiSuccessModal");
+      if (modal) modal.classList.add("hidden");
+      showView("viewTicket");
     }
 
     // ==================== 6. แสดงผลบัตร E-Ticket & คูปองโฟโต้บูธ ====================
