@@ -20,9 +20,6 @@
   <!-- QRCode.js สำหรับสร้าง QR Code คมชัดทันทีในเบราว์เซอร์ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <!-- DotLottie Web Component สำหรับแสดงอนิเมชันกราฟิก .lottie -->
-  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
-
   <!-- Flaticon UIcons -->
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css" />
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
@@ -52,23 +49,25 @@
     div:where(.swal2-container) { font-family: 'Noto Sans Thai', sans-serif !important; }
     div:where(.swal2-popup) { border-radius: 22px !important; }
 
-    .hero-bg {
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(242, 92, 36, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 88% 15%, rgba(84, 159, 218, 0.26) 0%, transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(242, 92, 36, 0.16) 0%, transparent 42%),
-        linear-gradient(135deg, #0b2254 0%, #0f2d6b 48%, #1b3d7a 100%);
+    /* สีพื้นหลังสำรองระหว่างโหลดภาพพื้นหลัง */
+    .page-bg-base {
+      background-color: #f4f7fb;
     }
-    .grid-overlay {
-      background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-      background-size: 34px 34px;
+
+    /* อนิเมชันเคลื่อนไหวลอยนุ่มๆ ให้ล้อกับหน้าแรก */
+    @keyframes floatCharacter {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-9px) scale(1.015); }
+    }
+    .float-character {
+      animation: floatCharacter 5s ease-in-out infinite;
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 24px 55px -16px rgba(11, 34, 84, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 55px -16px rgba(15, 45, 107, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
 
     .input-field {
@@ -115,7 +114,7 @@
       width: 22px;
       height: 22px;
       border-radius: 9999px;
-      background: #0f2d6b;
+      background: #e2e8f0;
     }
     .ticket-divider::before { left: -32px; }
     .ticket-divider::after { right: -32px; }
@@ -129,6 +128,27 @@
     .fade-in { animation: fadeIn 0.35s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* เอฟเฟกต์สไลด์สลับระหว่างปุ่มเลือกเมนูกับปุ่ม Sign in with Google */
+    .auth-slider-viewport {
+      overflow: hidden;
+      width: 100%;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-slider-track {
+      display: flex;
+      align-items: flex-start;
+      width: 200%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .auth-slider-track.show-google {
+      transform: translateX(-50%);
+    }
+    .auth-slide {
+      width: 50%;
+      flex-shrink: 0;
+    }
+
     .spinner {
       width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.35);
       border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
@@ -140,116 +160,199 @@
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
-<body class="min-h-screen hero-bg text-slate-800 relative flex flex-col">
-  <div class="fixed inset-0 grid-overlay pointer-events-none"></div>
+<body class="min-h-screen page-bg-base text-slate-800 relative flex flex-col">
+  <!-- ภาพพื้นหลังลายไทยและแลนด์มาร์ก (ตรึงเต็มหน้าจอ) -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <img
+      id="regBgImg"
+      referrerpolicy="no-referrer"
+      alt="พื้นหลังงาน CRA MEGA FAIR 2027"
+      class="w-full h-full object-cover object-bottom select-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/55 to-white/25"></div>
+  </div>
 
   <!-- ===================== แถบด้านบน ===================== -->
-  <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
-    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur transition">
+  <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-4 pb-1 flex items-center justify-between gap-3">
+    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-craNavy/90 hover:bg-craNavy border border-white/20 text-white text-xs sm:text-sm font-bold shadow-md backdrop-blur transition">
       <i class="fi fi-sr-arrow-small-left text-lg leading-none mt-0.5"></i>
       <span>กลับหน้าหลัก</span>
     </a>
-    <div class="text-right text-white">
-      <div class="text-xs sm:text-sm font-extrabold tracking-tight">CRA MEGA FAIR <span class="text-craOrangeLight">2027</span></div>
-      <div class="text-[10px] sm:text-xs text-blue-200">3 ก.พ. 2570 • 08.30 – 17.00 น.</div>
+    <div class="flex items-center gap-2.5 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl px-3 py-1.5 shadow-sm">
+      <img id="regHeaderLogoImg" referrerpolicy="no-referrer" alt="โลโก้ CRA MEGA FAIR 2027" class="w-8 h-8 object-contain shrink-0" />
+      <div class="text-right leading-tight">
+        <div class="text-xs sm:text-sm font-extrabold tracking-tight text-craNavy">CRA MEGA FAIR <span class="text-craOrange">2027</span></div>
+        <div class="text-[10px] sm:text-xs text-slate-500 font-semibold">3 ก.พ. 2570 • 08.30 – 17.00 น.</div>
+      </div>
     </div>
   </header>
 
-  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 py-4 sm:py-6 flex flex-col justify-center">
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 pt-2 pb-10 sm:py-5 flex flex-col justify-center">
 
-    <!-- ==================== VIEW 1: SIGN IN WITH GOOGLE ==================== -->
-    <section id="viewAuth" class="glass-card rounded-[2rem] p-6 sm:p-10 text-center space-y-6 fade-in overflow-hidden relative">
-      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-craNavy via-craOrange to-amber-400"></div>
+    <!-- ==================== VIEW 1: SIGN IN WITH GOOGLE (วางอิสระบนพื้นหลัง ไม่มีกรอบการ์ดซ้อน) ==================== -->
+    <section id="viewAuth" class="w-full max-w-2xl mx-auto text-center space-y-4 fade-in relative">
 
-      <div class="space-y-3 pt-1">
-        <!-- แถบแสดงโหมดปัจจุบัน (Pre-Register หรือ Walk-in) -->
-        <div id="modeBadgeAuth" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-craNavy border border-blue-200 text-xs font-bold">
-          <span class="w-2 h-2 rounded-full bg-craOrange animate-pulse"></span>
-          <span id="modeBadgeText">กำลังตรวจสอบสถานะการลงทะเบียน...</span>
+      <!-- โลโก้งาน + ป้ายสถานะ + หัวข้อ -->
+      <div class="space-y-2">
+        <div class="flex flex-col items-center gap-2">
+          <img
+            id="regEventLogoImg"
+            referrerpolicy="no-referrer"
+            alt="โลโก้งาน CRA MEGA FAIR 2027"
+            class="h-16 sm:h-20 w-auto max-w-[240px] object-contain drop-shadow-sm select-none"
+          />
+          <!-- แถบแสดงโหมดปัจจุบัน (Pre-Register หรือ Walk-in) -->
+          <div id="modeBadgeAuth" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 text-craNavy border border-blue-200/90 shadow-sm backdrop-blur text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-craOrange animate-pulse"></span>
+            <span id="modeBadgeText">กำลังตรวจสอบสถานะการลงทะเบียน...</span>
+          </div>
         </div>
 
         <h1 class="text-2xl sm:text-4xl font-extrabold text-craNavy tracking-tight leading-tight">
-          ลงทะเบียนเข้าร่วมงาน<br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-craOrange to-amber-500">CRA MEGA FAIR 2027</span>
+          ลงทะเบียนเข้าร่วมงาน
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-craOrange to-amber-500">CRA MEGA FAIR 2027</span>
         </h1>
-        <p class="text-xs sm:text-sm font-semibold text-slate-500">“Unlock Your Career. Expand Your Mind.”</p>
+        <p class="text-xs sm:text-sm font-bold text-slate-600">“Unlock Your Career. Expand Your Mind.”</p>
       </div>
 
-      <!-- อนิเมชันกราฟิก Lottie ขนาดใหญ่แบบ Responsive -->
-      <div class="relative w-full max-w-[320px] sm:max-w-[440px] md:max-w-[520px] h-64 sm:h-80 md:h-[360px] mx-auto my-2 flex items-center justify-center">
-        <dotlottie-wc
-          src="https://lottie.host/dd0236ad-0250-458f-ab86-5850906084ef/TZOwgIQtCn.lottie"
-          autoplay
-          loop
-          class="w-full h-full block"
-          style="width: 100%; height: 100%;"
-        ></dotlottie-wc>
+      <!-- ภาพตัวละครทั้ง 3 โซนพร้อมอนิเมชันเคลื่อนไหว (ขยายให้ใหญ่เด่นชัด) -->
+      <div class="relative w-full max-w-[390px] sm:max-w-[470px] mx-auto -my-1 flex items-center justify-center">
+        <img
+          id="regCharactersImg"
+          referrerpolicy="no-referrer"
+          alt="ตัวละคร 3 โซน CRA Job Fair, CRA Book Fair และ CRA Fair"
+          class="relative z-10 w-full h-auto max-h-[330px] sm:max-h-[390px] object-contain drop-shadow-[0_18px_28px_rgba(15,45,107,0.2)] float-character select-none"
+        />
       </div>
 
-      <!-- สรุปวัน เวลา สถานที่ -->
-      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 text-left space-y-2.5 text-xs sm:text-sm text-slate-700">
-        <div class="flex items-start gap-2.5">
-          <i class="fi fi-sr-calendar text-craOrange text-base mt-0.5 shrink-0"></i>
-          <div><strong class="text-craNavy">วันจัดงาน:</strong> วันพุธที่ 3 กุมภาพันธ์ 2570 &nbsp;|&nbsp; <strong class="text-craNavy">เวลา:</strong> 08.30 – 17.00 น.</div>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <i class="fi fi-sr-marker text-craOrange text-base mt-0.5 shrink-0"></i>
-          <div><strong class="text-craNavy">สถานที่:</strong> ณ ห้องประชุม Convention Hall ชั้น 6 อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์ เขตหลักสี่ กรุงเทพมหานคร</div>
-        </div>
-      </div>
-
-      <!-- แบนเนอร์สิทธิพิเศษ Photobooth -->
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-500 via-craOrange to-amber-500 p-[2px] shadow-lg shadow-orange-500/20">
-        <div class="bg-gradient-to-r from-orange-50 via-white to-amber-50 rounded-[14px] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-craOrange to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/30">
-              <i class="fi fi-sr-camera text-lg leading-none"></i>
+      <!-- การ์ดรายละเอียดวันจัดงาน + สิทธิพิเศษ Photobooth (วางสูงกว่าปุ่ม 2 ปุ่ม) -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 text-left space-y-3">
+        <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+          <div class="flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-orange-50 text-craOrange flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fi fi-sr-calendar text-sm leading-none"></i>
             </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-craOrange text-white text-[11px] font-extrabold tracking-wide shadow-sm">
-              <i class="fi fi-sr-sparkles text-xs leading-none"></i>
-              <span>พิเศษ!</span>
-            </span>
+            <div class="leading-snug">
+              <strong class="text-craNavy">วันจัดงาน:</strong> วันพุธที่ 3 กุมภาพันธ์ 2570
+              <span class="inline-block text-slate-300 mx-1.5">|</span>
+              <strong class="text-craNavy">เวลา:</strong> 08.30 – 17.00 น.
+            </div>
           </div>
-          <div class="text-center sm:text-left">
-            <p class="text-sm sm:text-base font-extrabold text-craNavy leading-snug">
+          <div class="flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-blue-50 text-craNavy flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fi fi-sr-marker text-sm leading-none"></i>
+            </span>
+            <div class="leading-snug">
+              <strong class="text-craNavy">สถานที่:</strong> ณ ห้องประชุม Convention Hall ชั้น 6 อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์ เขตหลักสี่ กรุงเทพมหานคร
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบสิทธิพิเศษ Photobooth กระชับรวมอยู่ในการ์ดรายละเอียด -->
+        <div class="pt-3 border-t border-slate-200/80 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-craOrange to-amber-500 text-white flex items-center justify-center shadow-sm shadow-orange-500/30 shrink-0">
+            <i class="fi fi-sr-camera text-base leading-none"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-extrabold text-craNavy leading-snug">
               ผู้ลงทะเบียนจะรับคูปอง <span class="text-craOrange">Photobooth</span> ภายในงานฟรี!
             </p>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+            <p class="text-[11px] text-slate-500 leading-snug">
               รับสิทธิ์ทันทีหลังเช็คอินหน้างาน ผ่านระบบบัตรเข้างานออนไลน์ (1 บัญชี / 1 สิทธิ์)
             </p>
           </div>
         </div>
       </div>
 
-      <!-- ปุ่ม Sign in with Google -->
-      <div class="pt-2 space-y-3">
-        <p class="text-xs sm:text-sm font-bold text-slate-700">
-          เข้าสู่ระบบด้วยบัญชี Google เพื่อลงทะเบียน หรือเปิดดูบัตรเข้างาน / คูปองของคุณ
-        </p>
+      <!-- ส่วนปุ่มเลือกเมนู & สไลด์เข้าสู่ระบบด้วย Google (ลอยอิสระอยู่นอกการ์ด) -->
+      <div id="authSliderViewport" class="auth-slider-viewport">
+        <div id="authSliderTrack" class="auth-slider-track">
 
-        <div id="googleBtnWrap" class="flex justify-center min-h-[48px] items-center">
-          <div id="gBtnLoader" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold">
-            <span class="spinner-dark"></span>
-            <span>กำลังเตรียมปุ่มเข้าสู่ระบบ Google...</span>
+          <!-- สไลด์ที่ 1: ปุ่มแยก ลงทะเบียนผู้ใช้ใหม่ / เข้าสู่ระบบดูคูปอง (ไม่อยู่ภายในการ์ด) -->
+          <div id="authSlideMenu" class="auth-slide py-1 px-0.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- ปุ่มที่ 1: ลงทะเบียนผู้ใช้ใหม่ -->
+              <button
+                type="button"
+                onclick="openGoogleSlide('register')"
+                class="group relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-craOrange to-orange-600 hover:from-orange-600 hover:to-red-600 text-white shadow-xl shadow-orange-900/20 transition-all hover:-translate-y-0.5 active:scale-[0.98] flex items-center gap-3.5 text-left"
+              >
+                <span class="w-11 h-11 rounded-xl bg-white/20 border border-white/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <i class="fi fi-sr-user-add text-xl leading-none"></i>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[10px] uppercase tracking-wider text-orange-100 font-bold">สำหรับผู้มาใหม่</span>
+                  <span class="block text-sm sm:text-base font-extrabold leading-tight mt-0.5">ลงทะเบียนผู้ใช้ใหม่</span>
+                </span>
+                <i class="fi fi-sr-angle-small-right text-xl opacity-80 group-hover:translate-x-1 transition-transform shrink-0"></i>
+              </button>
+
+              <!-- ปุ่มที่ 2: เข้าสู่ระบบดูคูปอง -->
+              <button
+                type="button"
+                onclick="openGoogleSlide('login')"
+                class="group relative overflow-hidden rounded-2xl p-4 bg-white/95 hover:bg-white border-2 border-craNavy/20 hover:border-craNavy text-craNavy shadow-xl shadow-craNavy/10 transition-all hover:-translate-y-0.5 active:scale-[0.98] flex items-center gap-3.5 text-left backdrop-blur"
+              >
+                <span class="w-11 h-11 rounded-xl bg-blue-50 text-craNavy border border-blue-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <i class="fi fi-sr-ticket-alt text-xl leading-none"></i>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">ลงทะเบียนไว้แล้ว</span>
+                  <span class="block text-sm sm:text-base font-extrabold leading-tight mt-0.5">เข้าสู่ระบบดูคูปอง</span>
+                </span>
+                <i class="fi fi-sr-angle-small-right text-xl text-slate-400 group-hover:text-craNavy group-hover:translate-x-1 transition-all shrink-0"></i>
+              </button>
+            </div>
           </div>
-          <div id="gSignInBtn"></div>
-        </div>
 
-        <!-- แสดงสถานะกำลังตรวจสอบบัญชี Google -->
-        <div id="authLoading" class="hidden inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-craNavy text-white text-xs sm:text-sm font-bold shadow">
-          <span class="spinner"></span>
-          <span>กำลังตรวจสอบข้อมูลบัญชีของคุณ...</span>
-        </div>
+          <!-- สไลด์ที่ 2: ส่วนลงชื่อเข้าใช้ด้วย Google -->
+          <div id="authSlideGoogle" class="auth-slide py-1 px-0.5">
+            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="closeGoogleSlide()"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-600 transition active:scale-95"
+                >
+                  <i class="fi fi-sr-arrow-small-left text-base leading-none mt-0.5"></i>
+                  <span>ย้อนกลับ</span>
+                </button>
+                <span id="googleSlideIntentBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-craOrange text-[11px] font-extrabold">
+                  ลงทะเบียนผู้ใช้ใหม่
+                </span>
+              </div>
 
-        <!-- ข้อความแจ้งเตือนกรณีผู้ดูแลระบบยังไม่ได้กรอก GOOGLE_CLIENT_ID ในแท็บ Settings -->
-        <div id="clientIdNotice" class="hidden max-w-md mx-auto p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs text-left leading-relaxed">
-          <strong>หมายเหตุสำหรับผู้ดูแลระบบ:</strong> กรุณาตรวจสอบว่าใส่ <code>API_URL</code> ในไฟล์นี้แล้ว และกรอก <code>GOOGLE_CLIENT_ID</code> ในแท็บ <strong>Settings</strong> ของ Google Sheets เรียบร้อยแล้ว
+              <p id="googleSlidePrompt" class="text-xs sm:text-sm font-bold text-craNavy">
+                กรุณากดปุ่มด้านล่างเพื่อลงชื่อเข้าใช้ด้วยบัญชี Google
+              </p>
+
+              <div id="googleBtnWrap" class="flex justify-center min-h-[46px] items-center">
+                <div id="gBtnLoader" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-slate-500 text-xs font-semibold">
+                  <span class="spinner-dark"></span>
+                  <span>กำลังเตรียมปุ่มเข้าสู่ระบบ Google...</span>
+                </div>
+                <div id="gSignInBtn"></div>
+              </div>
+
+              <!-- แสดงสถานะกำลังตรวจสอบบัญชี Google -->
+              <div id="authLoading" class="hidden mx-auto inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-craNavy text-white text-xs sm:text-sm font-bold shadow">
+                <span class="spinner"></span>
+                <span>กำลังตรวจสอบข้อมูลบัญชีของคุณ...</span>
+              </div>
+
+              <!-- ข้อความแจ้งเตือนกรณีผู้ดูแลระบบยังไม่ได้กรอก GOOGLE_CLIENT_ID ในแท็บ Settings -->
+              <div id="clientIdNotice" class="hidden max-w-md mx-auto p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs text-left leading-relaxed">
+                <strong>หมายเหตุสำหรับผู้ดูแลระบบ:</strong> กรุณาตรวจสอบว่าใส่ <code>API_URL</code> ในไฟล์นี้แล้ว และกรอก <code>GOOGLE_CLIENT_ID</code> ในแท็บ <strong>Settings</strong> ของ Google Sheets เรียบร้อยแล้ว
+              </div>
+
+              <p class="text-[11px] text-slate-400">
+                ระบบใช้บัญชี Google เพื่อผูกสิทธิ์บัตรเข้างานและคูปองโฟโต้บูธ (1 บัญชี / 1 สิทธิ์)
+              </p>
+            </div>
+          </div>
+
         </div>
       </div>
-
-      <p class="text-[11px] text-slate-400 pt-2">
-        ระบบใช้บัญชี Google เพื่อผูกสิทธิ์บัตรเข้างานและคูปองโฟโต้บูธ (1 บัญชี / 1 สิทธิ์)
-      </p>
     </section>
 
     <!-- ==================== VIEW 2: REGISTRATION FORM ==================== -->
@@ -730,9 +833,9 @@
       </div>
 
       <!-- ข้อมูลสถานที่จัดงาน -->
-      <div class="text-center text-blue-100/90 text-xs space-y-1 pb-4">
-        <div>📍 ห้องประชุม Convention Hall ชั้น 6 อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</div>
-        <div>วันพุธที่ 3 กุมภาพันธ์ 2570 เวลา 08.30 – 17.00 น.</div>
+      <div class="bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl px-4 py-3 text-center text-slate-700 text-xs space-y-1 shadow-sm">
+        <div class="font-bold text-craNavy">📍 ห้องประชุม Convention Hall ชั้น 6 อาคารกรมพระศรีสวางควัฒน โรงพยาบาลจุฬาภรณ์</div>
+        <div class="text-slate-600">วันพุธที่ 3 กุมภาพันธ์ 2570 เวลา 08.30 – 17.00 น.</div>
       </div>
     </section>
 
@@ -743,13 +846,99 @@
     // [สำคัญ] ใส่แค่ Web App URL ที่ Deploy จาก Code.gs เท่านั้น
     // ส่วน GOOGLE_CLIENT_ID ระบบจะดึงจากแท็บ "Settings" ใน Google Sheets อัตโนมัติ!
     const CONFIG = {
-      API_URL: "https://script.google.com/macros/s/AKfycbwjqbJ0xQWkS_t1GJ6buWgC7iqVF747_XmCfqF-cKy3wWP2hr_8z3Gbl45_JJKEFG4J/exec"
+      API_URL: "https://script.google.com/macros/s/AKfycbwjqbJ0xQWkS_t1GJ6buWgC7iqVF747_XmCfqF-cKy3wWP2hr_8z3Gbl45_JJKEFG4J/exec",
+      LOGO_FILE_ID: "18Rd9JILtkbSnJODTAXEKXh-g52xU7CjB",
+      BG_FILE_ID: "1qdHFQUuomXmAA5qbA6AIZMlGdP2gltsR",
+      CHARACTERS_FILE_ID: "1EKHJLPCQ1xKNNG6fIJRcnLTNn8n2bCfw"
     };
+
+    // โหลดรูปภาพจาก Google Drive พร้อมระบบ Fallback อัตโนมัติ (ใช้ =s0 เพื่อคงพื้นหลังโปร่งใส)
+    function loadDriveImageWithFallback(imgEl, fileId, fallbackPlaceholder) {
+      if (!imgEl || !fileId) return;
+      const urls = [
+        `https://lh3.googleusercontent.com/d/${fileId}=s0`,
+        `https://drive.google.com/thumbnail?id=${fileId}&sz=w2000`,
+        `https://drive.google.com/uc?export=view&id=${fileId}`
+      ];
+      if (fallbackPlaceholder) urls.push(fallbackPlaceholder);
+
+      let idx = 0;
+      const next = () => {
+        if (idx < urls.length) imgEl.src = urls[idx++];
+        else imgEl.onerror = null;
+      };
+      imgEl.addEventListener("error", next);
+      next();
+    }
+
+    function initRegVisuals() {
+      loadDriveImageWithFallback(
+        document.getElementById("regHeaderLogoImg"),
+        CONFIG.LOGO_FILE_ID,
+        ""
+      );
+      loadDriveImageWithFallback(
+        document.getElementById("regEventLogoImg"),
+        CONFIG.LOGO_FILE_ID,
+        ""
+      );
+      loadDriveImageWithFallback(
+        document.getElementById("regBgImg"),
+        CONFIG.BG_FILE_ID,
+        ""
+      );
+      loadDriveImageWithFallback(
+        document.getElementById("regCharactersImg"),
+        CONFIG.CHARACTERS_FILE_ID,
+        "https://placehold.co/560x400/e0f2fe/0f2d6b?text=CRA+MEGA+FAIR+2027"
+      );
+    }
 
     // ==================== ตัวแปรสถานะ ====================
     let currentIdToken = sessionStorage.getItem("cra27_id_token") || "";
     let currentGoogleUser = null;
     let currentEffectiveMode = "Pre-Register";
+    let authIntent = "register"; // "register" | "login"
+
+    // ปรับความสูงของกรอบสไลด์ให้พอดีกับสไลด์ที่แสดงอยู่ (ไม่เหลือพื้นที่ว่างส่วนเกิน)
+    function syncAuthSliderHeight() {
+      const viewport = document.getElementById("authSliderViewport");
+      const track = document.getElementById("authSliderTrack");
+      if (!viewport || !track) return;
+      const isGoogle = track.classList.contains("show-google");
+      const activeSlide = document.getElementById(isGoogle ? "authSlideGoogle" : "authSlideMenu");
+      if (activeSlide && activeSlide.offsetHeight > 0) {
+        viewport.style.height = activeSlide.offsetHeight + "px";
+      }
+    }
+
+    // สไลด์เปิดส่วนลงชื่อเข้าใช้ด้วย Google ตามปุ่มที่ผู้ใช้เลือก
+    function openGoogleSlide(intent) {
+      authIntent = intent === "login" ? "login" : "register";
+      const track = document.getElementById("authSliderTrack");
+      const badge = document.getElementById("googleSlideIntentBadge");
+      const prompt = document.getElementById("googleSlidePrompt");
+
+      if (authIntent === "login") {
+        badge.textContent = "เข้าสู่ระบบดูคูปอง";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-craNavy text-[11px] font-extrabold";
+        prompt.textContent = "ลงชื่อเข้าใช้ด้วยบัญชี Google เดิม เพื่อเปิดบัตร E-Pass และคูปองโฟโต้บูธ";
+      } else {
+        badge.textContent = "ลงทะเบียนผู้ใช้ใหม่";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-craOrange text-[11px] font-extrabold";
+        prompt.textContent = "ลงชื่อเข้าใช้ด้วยบัญชี Google เพื่อกรอกข้อมูลลงทะเบียนเข้าร่วมงาน";
+      }
+
+      if (track) track.classList.add("show-google");
+      syncAuthSliderHeight();
+    }
+
+    // สไลด์ย้อนกลับไปหน้าปุ่มเลือก 2 ตัวเลือก
+    function closeGoogleSlide() {
+      const track = document.getElementById("authSliderTrack");
+      if (track) track.classList.remove("show-google");
+      syncAuthSliderHeight();
+    }
 
     // ==================== 1. เชื่อมต่อ Backend API (CORS-Safe) ====================
     async function callAPI(action, payload = {}) {
@@ -876,6 +1065,16 @@
       if (res.registered && res.user) {
         renderTicketView(res.user);
         showView("viewTicket");
+        if (authIntent === "register") {
+          Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "info",
+            title: "บัญชีนี้ลงทะเบียนแล้ว เปิดบัตร E-Pass และคูปองของคุณ",
+            showConfirmButton: false,
+            timer: 2600
+          });
+        }
       } else {
         if (res.registrationOpen === false) {
           Swal.fire({
@@ -888,6 +1087,16 @@
         }
         setupFormWithGoogleProfile(currentGoogleUser);
         showView("viewForm");
+        if (authIntent === "login") {
+          Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "info",
+            title: "ยังไม่พบข้อมูลการลงทะเบียน กรุณากรอกข้อมูลเพื่อรับคูปอง",
+            showConfirmButton: false,
+            timer: 2800
+          });
+        }
       }
     }
 
@@ -917,6 +1126,7 @@
       document.getElementById("regForm").reset();
       prevStep();
       toggleFields();
+      closeGoogleSlide();
       showView("viewAuth");
     }
 
@@ -1422,9 +1632,21 @@
 
     // ==================== 7. เริ่มต้นทำงานเมื่อโหลดหน้า ====================
     window.addEventListener("DOMContentLoaded", () => {
+      initRegVisuals();
       initCRADropdown();
       initCurriculumDropdown();
       initAppFromSheet();
+
+      // ติดตามการเปลี่ยนขนาดของแต่ละสไลด์เพื่อปรับความสูงให้อัตโนมัติเสมอ
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => syncAuthSliderHeight());
+        const s1 = document.getElementById("authSlideMenu");
+        const s2 = document.getElementById("authSlideGoogle");
+        if (s1) ro.observe(s1);
+        if (s2) ro.observe(s2);
+      }
+      window.addEventListener("resize", syncAuthSliderHeight);
+      syncAuthSliderHeight();
     });
   </script>
 </body>
